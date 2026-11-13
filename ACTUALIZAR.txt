@@ -1,0 +1,89 @@
+============================================================
+ SA-COOP-ES — Cómo actualizar desde el repo original
+============================================================
+
+Tu repo:     https://github.com/N4ML355/sa-coop-es   (privado, tuyo)
+Repo origen: https://github.com/Karimov-Akbar/sa-coop  (solo lectura)
+
+Configuración actual:
+  origin   -> tu repo (aquí empujas tus cambios)
+  upstream -> repo original (aquí solo descargas)
+
+------------------------------------------------------------
+ FLUJO DE ACTUALIZACIÓN (cuando el autor saque versión nueva)
+------------------------------------------------------------
+
+1) Descargar lo nuevo del autor:
+
+       git fetch upstream
+
+2) Ver qué trae (opcional, recomendado):
+
+       git log --oneline main..upstream/main
+       git diff --stat main upstream/main
+
+3) Fusionarlo con tu trabajo:
+
+       git merge upstream/main
+
+   - Si no hay conflicto: listo, sigue al paso 4.
+   - Si hay conflicto: git te lista los archivos con conflicto.
+     Se editan a mano (busca los bloques <<<<<<< ======= >>>>>>>),
+     decide qué versión conservar y por cada archivo:
+
+         git add <archivo>
+
+     Y para terminar la fusión:
+
+         git commit
+
+4) Subir tu repo actualizado a GitHub:
+
+       git push
+
+5) Si quieres reconstruir el mod con la versión nueva:
+
+       python tools/build.py
+       python tools/build.py dist
+
+   (recuerda subir el número de versión en
+    src/common/config/version/Version.h antes de compilar)
+
+------------------------------------------------------------
+ CASOS ESPECIALES
+------------------------------------------------------------
+
+- ¿El autor reescribió historial o no quieres una fusión
+  con commits de él en tu rama? Alternativa:
+
+       git rebase upstream/main
+
+  (rehace tus commits encima de lo nuevo; si algo falla:
+   git rebase --abort)
+
+- ¿Quieres cancelar una fusión a medio hacer?
+
+       git merge --abort
+
+- ¿Actualizaste y algo salió mal antes de empujar?
+
+       git reset --hard b648970^      (no, mejor:)
+       git reset --hard origin/main   (vuelve al último estado
+                                       subido a GitHub)
+
+- Comprobar el estado en cualquier momento:
+
+       git status
+       git log --oneline -5
+
+------------------------------------------------------------
+ NOTAS
+------------------------------------------------------------
+
+- Tu trabajo (traducción + autocomplete) vive a partir del
+  commit b648970 "Spanish localization + chat command
+  autocomplete (v0.3.4)".
+- El proyecto es licencia MIT: obligación única = conservar
+  el archivo LICENSE intacto. Ya está incluido.
+- Este archivo es personal; no forma parte del proyecto
+  original y puedes borrarlo cuando quieras.
