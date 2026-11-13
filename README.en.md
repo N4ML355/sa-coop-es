@@ -13,7 +13,7 @@
   <a href="https://github.com/sponsors/Karimov-Akbar"><img src="https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
 </p>
 
-<p align="center"><a href="README.md">Русский</a> · <b>English</b></p>
+<p align="center"><a href="README.md">Español</a> · <b>English</b></p>
 
 SA:COOP is a mod for GTA San Andreas that lets two, three or four players go through the story together over the
 network. One player is the host: the game runs on their save, and they start the missions. The others connect to them
@@ -208,7 +208,7 @@ Rockstar Games Launcher, downgrade it to 1.0 US first, for example with GTA SA D
 3. Start the game. The SA:COOP window opens in the main menu, and later you can bring it up with F9. Enter your
    nickname. To switch the window to English, click EN at the top of it.
 
-The archive also contains a detailed player guide in Russian, `Инструкция.txt`.
+The archive also contains a detailed player guide in Spanish, `Instrucciones.txt`.
 
 To update, unpack the new archive over the old files. Your settings and the partners' progress stay, and you don't
 need to run `install.bat` again. All players need to update: different versions of the mod do not connect to each

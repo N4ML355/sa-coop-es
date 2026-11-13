@@ -3,367 +3,395 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Karimov-Akbar/sa-coop/releases/latest"><img src="https://img.shields.io/github/v/release/Karimov-Akbar/sa-coop" alt="Релиз"></a>
-  <a href="https://github.com/Karimov-Akbar/sa-coop/releases"><img src="https://img.shields.io/github/downloads/Karimov-Akbar/sa-coop/total" alt="Скачивания"></a>
-  <a href="https://github.com/Karimov-Akbar/sa-coop/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Karimov-Akbar/sa-coop/build.yml?branch=main" alt="Сборка"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Karimov-Akbar/sa-coop" alt="Лицензия MIT"></a>
+  <a href="https://github.com/Karimov-Akbar/sa-coop/releases/latest"><img src="https://img.shields.io/github/v/release/Karimov-Akbar/sa-coop" alt="Release"></a>
+  <a href="https://github.com/Karimov-Akbar/sa-coop/releases"><img src="https://img.shields.io/github/downloads/Karimov-Akbar/sa-coop/total" alt="Descargas"></a>
+  <a href="https://github.com/Karimov-Akbar/sa-coop/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Karimov-Akbar/sa-coop/build.yml?branch=main" alt="Build"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Karimov-Akbar/sa-coop" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/GTA_San_Andreas-1.0_US-orange" alt="GTA San Andreas 1.0 US">
-  <a href="https://t.me/cavalier_mods"><img src="https://img.shields.io/badge/%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8-Telegram-26A5E4?logo=telegram&logoColor=white" alt="Новости в Telegram"></a>
-  <a href="https://dalink.to/itscavalier"><img src="https://img.shields.io/badge/%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-DonationAlerts-F57507" alt="Поддержать проект"></a>
+  <a href="https://t.me/cavalier_mods"><img src="https://img.shields.io/badge/%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8-Telegram-26A5E4?logo=telegram&logoColor=white" alt="Noticias en Telegram"></a>
+  <a href="https://dalink.to/itscavalier"><img src="https://img.shields.io/badge/%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-DonationAlerts-F57507" alt="Apoyar el proyecto"></a>
   <a href="https://github.com/sponsors/Karimov-Akbar"><img src="https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
 </p>
 
-<p align="center"><b>Русский</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
 
-SA:COOP - мод для GTA San Andreas, с которым сюжет можно пройти вдвоём, втроём или вчетвером по сети. Один игрок
-становится хостом: игра идёт по его сохранению, и миссии запускает он. Остальные подключаются к нему и играют в том же
-мире своими персонажами, со своими деньгами, навыками и внешностью.
+SA:COOP es un mod para GTA San Andreas con el que la historia se puede pasar entre dos, tres o cuatro jugadores por
+red. Un jugador es el host: la partida va según su guardado, y él inicia las misiones. Los demás se conectan a él y
+juegan en el mismo mundo con sus propios personajes, con su propio dinero, habilidades y aspecto.
 
-![CJ и напарник в зелёной куртке у стены, которую они закрасили граффити](docs/images/hero.jpg)
+![CJ y el compañero con chaqueta verde junto a una pared que acaban de pintar con grafiti](docs/images/hero.jpg)
 
-## Что умеет мод
+## Qué hace el mod
 
-### Сюжет вместе
+### La historia juntos
 
-Миссию запускает хост, но начинается она, только когда в маркер встали все игроки. Если напарник пришёл в маркер
-первым, хост видит приглашение и по Y сразу оказывается рядом с ним. Напарники видят те же тексты, субтитры, метки на
-радаре, маркеры, гоночные чекпоинты и таймеры, причём тексты идут на языке их собственной игры. Реплики, которые
-персонажи говорят в миссиях вне катсцен, они тоже слышат. Оружие, которое миссия выдаёт CJ, получают и напарники.
-Если сюжет отбирает у CJ всё оружие, напарники рядом с хостом тоже его теряют. Награду за миссию получают все. Враги
-нападают на всех, и ранить их может каждый.
+La misión la inicia el host, pero solo empieza cuando todos los jugadores estáis en el marcador. Si el compañero
+llegó antes al marcador, el host ve la invitación y con Y aparece enseguida a su lado. Los compañeros ven los mismos
+textos, subtítulos, marcas del radar, marcadores, puntos de control de carrera y temporizadores, y los textos van en
+el idioma de la partida de cada uno. También oyen las frases que los personajes dicen en las misiones fuera de las
+cinemáticas. Las armas que la misión da a CJ las reciben también los compañeros. Si la historia le quita a CJ todas
+las armas, los compañeros junto al host también las pierden. La recompensa de la misión la cobran todos. Los enemigos
+atacan a todos, y cualquiera puede herirlos.
 
-Если после катсцены миссия переносит CJ в другое место, напарник оказывается рядом с хостом. Ограничения миссии на
-розыск действуют на напарника рядом с хостом, а вдали от него розыск идёт как обычно. Звёзды, которые миссия даёт CJ,
-получает и напарник рядом с хостом. Ворота и здания, которые миссия открывает или меняет, меняются и у напарника.
-Части карты, которые миссия добавляет, тоже появляются у всех, например поле конопли в «Are You Going To San
-Fierro?». Снимки, которые нужны миссии, может делать и напарник. Убитый во время миссии напарник возвращается рядом с
-хостом. Сцены миссий на движке игры напарник смотрит той же камерой, что и хост.
+Si tras una cinemática la misión lleva a CJ a otro sitio, el compañero aparece junto al host. Los límites de nivel de
+búsqueda de la misión afectan al compañero que está junto al host, y lejos de él la búsqueda va como siempre. Las
+estrellas que la misión da a CJ las recibe también el compañero que está junto al host. Las puertas y edificios que
+la misión abre o cambia cambian también para el compañero. Las partes del mapa que la misión añade aparecen para
+todos, por ejemplo el campo de marihuana de «Are You Going To San Fierro?». Las fotos que pide la misión puede
+hacerlas también el compañero. Un compañero muerto durante la misión vuelve junto al host. Las escenas de misión
+sobre el motor del juego las ve el compañero con la misma cámara que el host.
 
-Напарник участвует в самих миссиях. Он ставит заряды в «Dam and Blast» и жучок в «Amphibious Assault», везёт
-мотоцикл на фуру в «Cop Wheels» и бросает ящики с поезда в «Catalyst». Он видит дым, лучи прожекторов и искры миссий,
-а от его выстрелов поднимается тревога. Ящики в ограблении дома с Райдером может носить и грузить в фургон любой
-игрок. В конкурсе лоурайдеров и в танце на пляже напарник играет рядом с хостом, и его очки идут в общий счёт.
+El compañero participa en las propias misiones. Coloca las cargas en «Dam and Blast» y el micrófono en «Amphibious
+Assault», lleva la moto al camión en «Cop Wheels» y tira las cajas del tren en «Catalyst». Ve el humo, los haces de
+los focos y las chispas de las misiones, y sus disparos dan la alarma. Las cajas del robo de la casa con Ryder puede
+llevarlas y cargarlas en la furgoneta cualquier jugador. En el concurso de lowriders y en el baile de la playa el
+compañero juega junto al host, y sus puntos suman a la puntuación común.
 
-Если хост сел на мотоцикл или в машину без свободного места, напарник сразу садится в такой же транспорт. В сюжетных
-миссиях он получает свой самолёт или вертолёт, например Hydra в «Vertical Bird», а в миссиях Торено ещё и свой
-реактивный ранец. В миссиях Зеро у напарника свой пулемёт рядом с турелью хоста или своя игрушка на радиоуправлении:
-с пулемётом или, в «New Model Army», с магнитом. Если напарник далеко от магазина Зеро, игрушку он получает у его
-двери. Когда хост стреляет с вертолёта или машины, как в «The Da Nang Thang» и «Reuniting the Families», напарник
-стреляет рядом с другой стороны. Если хост дошёл до цели миссии, а напарник ещё в пути, миссия ждёт его до 45 секунд.
-
-<p align="center">
-  <img src="docs/images/jetpack.gif" width="49%" alt="Хост и напарник с реактивными ранцами взлетают из шахты в «Black Project»">
-  <img src="docs/images/rc-plane.gif" width="49%" alt="Самолётик напарника на радиоуправлении летит над улицей Сан-Фиерро в миссии Зеро">
-  <img src="docs/images/lowrider.gif" width="49%" alt="Конкурс лоурайдеров на экране напарника: прыгает его лоурайдер, за ним лоурайдер хоста">
-  <img src="docs/images/dance.gif" width="49%" alt="Хост и напарник танцуют рядом на пляже">
-</p>
-
-### Катсцены
-
-Катсцены идут у всех одновременно, и напарник в них рядом с CJ. Он ходит вместе с ним: идёт за CJ шагом, не
-перескакивает с места на место, а на месте слушает разговор и поворачивается к тому, кто говорит. Путь для 130
-катсцен рассчитан заранее по карте игры, и у второго и третьего напарника пути свои. В поездках напарник сидит с CJ в
-машине, если в ней есть место. Пропустить катсцену можно только всем вместе: один нажимает Enter, остальные
-соглашаются тем же Enter или отказываются клавишей Esc.
-
-<p align="center"><img src="docs/images/cutscenes.gif" alt="Напарник в зелёной куртке рядом с CJ в трёх катсценах"></p>
-
-### Общий мир
-
-У всех игроков одни и те же прохожие, люди внутри зданий, машины и полиция, одинаковые время суток и погода. Прохожие
-переговариваются и ругаются у всех одинаково, а полицейские заграждения с барьерами видны всем. Когда один игрок
-уезжает, прохожие и машины рядом с другим переходят в его игру и никуда не пропадают. Сбитые фонари и знаки,
-разбитые стёкла и ящики, огонь, территории банд, двери зданий, которые открывает миссия, и ворота Pay 'n' Spray и
-мастерских выглядят у всех одинаково. Подковы, устрицы, снимки и граффити засчитываются в общий мир. Новые прохожие
-и машины не появляются перед глазами другого игрока. Банды из игр разных игроков дерутся между собой, полиция
-гонится за тем, кого разыскивают, а бойцы SWAT спускаются с вертолёта по тросу у всех. Полицейские на всех экранах
-двигаются одинаково: держат пистолет двумя руками, стреляют присев и обходят цель боком. Пулемёт полицейского
-вертолёта стреляет у всех, а полицейские машины не исчезают у напарника, когда хост погиб. Тела убитых и обломки
-машин после взрывов лежат у всех в одних и тех же местах. Шары на бильярдном столе, мишени тира и другие предметы
-занятий видны другим игрокам.
-
-### Машины
-
-Каждый водит сам или садится пассажиром к другому. Пассажир стреляет из окна: правая кнопка мыши высовывает его с
-оружием, левая стреляет. Пассажир стреляет так и из РПГ и самонаводящейся ракетницы, только без наведения на цель.
-Водитель тоже целится и стреляет куда угодно, пока держит правую кнопку мыши, в том числе на мотоцикле. Радио в
-машине у всех одно: станцию переключает водитель, а пассажиры слышат ту же песню с того же места. Тюнинг и
-повреждения видны другим игрокам. Работают шасси и сопла самолётов, башни танка и пожарной машины, гидравлика, гудок,
-прожектор полицейского вертолёта, прицепы, эвакуатор и тягач в аэропорту. Взрывы, ракеты, гранаты, выстрелы танка,
-вода из пожарной машины, стрельба NPC из машин, поезда и радиоуправляемые модели видны всем. Машину в гараже у дома
-может оставить и забрать любой игрок, а хранит её мир хоста.
+Si el host se sube a una moto o a un coche sin sitio libre, el compañero entra enseguida en un vehículo igual. En las
+misiones de historia recibe su avión o su helicóptero, por ejemplo el Hydra en «Vertical Bird», y en las misiones de
+Toreno además su jetpack. En las misiones de Zero el compañero tiene su ametralladora junto a la torreta del host o
+su juguete de radiocontrol: con ametralladora o, en «New Model Army», con imán. Si el compañero está lejos de la
+tienda de Zero, el juguete lo recibe en su puerta. Cuando el host dispara desde el helicóptero o el coche, como en
+«The Da Nang Thang» y «Reuniting the Families», el compañero dispara al otro lado. Si el host llegó al objetivo de la
+misión y el compañero sigue de camino, la misión lo espera hasta 45 segundos.
 
 <p align="center">
-  <img src="docs/images/drift.gif" width="49%" alt="Чёрная спортивная машина срывается с места и идёт в занос на повороте">
-  <img src="docs/images/drive-by.gif" width="49%" alt="CJ за рулём и напарник рядом, потом из окон машины стреляют на ходу">
+  <img src="docs/images/jetpack.gif" width="49%" alt="El host y el compañero suben por el pozo con jetpacks en «Black Project»">
+  <img src="docs/images/rc-plane.gif" width="49%" alt="El avioncito de radiocontrol del compañero vuela sobre una calle de San Fierro en una misión de Zero">
+  <img src="docs/images/lowrider.gif" width="49%" alt="El concurso de lowriders en la pantalla del compañero: salta su lowrider, detrás el del host">
+  <img src="docs/images/dance.gif" width="49%" alt="El host y el compañero bailan uno al lado del otro en la playa">
 </p>
 
-### Своя прокачка
+### Cinemáticas
 
-Еда и спортзал, навыки оружия, одежда, стрижки, тату и деньги у каждого свои. Навыки вождения машины, мотоцикла,
-велосипеда и самолёта общие: у всех самый высокий навык среди игроков. Статистика в меню тоже общая. Подработка или испытание,
-пройденные одним игроком, засчитываются всем вместе с наградой. Список экспорта в порту общий: машина, сданная одним,
-вычёркивается у всех, а деньги за неё получают все. Что игрок делает в закусочной, спортзале, парикмахерской или
-тату-салоне, другие видят у себя, как и поднос с едой, сигарету, телефон у уха, прыжок с парашютом, стиль боя,
-выученный в спортзале, присед с кувырками, перезарядку и проход в двери магазинов. Если игрок сменит модель
-персонажа, например скинселектором, другие тоже увидят новую модель.
+Las cinemáticas van a la vez para todos, y el compañero está en ellas junto a CJ. Camina con él: sigue a CJ paso a
+paso, no salta de sitio en sitio, y quieto escucha la conversación y se gira hacia quien habla. El camino de 130
+cinemáticas está calculado de antemano según el mapa del juego, y el segundo y el tercer compañero tienen caminos
+propios. En los viajes el compañero va con CJ en el coche si hay sitio. La cinemática solo se puede saltar entre
+todos: uno pulsa Enter y los demás aceptan con el mismo Enter o se niegan con Esc.
 
-Друг приходит в мир хоста своим CJ, в той одежде и с теми тату, что у него в его игре. Если он подключился из главного
-меню, облик берётся из его последнего сохранения. Когда хост сохраняет игру, прогресс друга сохраняется у хоста тоже.
-Уроки и медали автошколы и других школ, уровни подработок, спортзал, уникальные трюки и бизнесы напарника остаются при
-нём и после того, как мир хоста загружается заново. Когда хост загружает сохранение, оружие напарника возвращается к
-тому, что было при этом сохранении.
+<p align="center"><img src="docs/images/cutscenes.gif" alt="El compañero con chaqueta verde junto a CJ en tres cinemáticas"></p>
 
-![Напарник в своей одежде боксирует в спортзале](docs/images/boxing.jpg)
+### Mundo común
 
-### Урон по напарнику
+Todos los jugadores tienen los mismos peatones, la gente dentro de los edificios, los coches y la policía, la misma
+hora del día y el mismo clima. Los peatones charlan y se pelean igual para todos, y las barricadas policiales con
+sus barreras las ve todo el mundo. Cuando un jugador se aleja, los peatones y coches cercanos al otro pasan a su
+partida y no desaparecen. Las farolas y señales derribadas, los cristales y cajas rotos, el fuego, los territorios
+de banda, las puertas de edificios que abre la misión y las puertas de Pay 'n' Spray y de los talleres se ven igual
+para todos. Las herraduras, las ostras, las fotos y los grafitis cuentan para el mundo común. Los peatones y coches
+nuevos ya no aparecen delante de los ojos del otro jugador. Las bandas de las partidas de distintos jugadores se
+pelean entre sí, la policía persigue al buscado y los SWAT bajan del helicóptero con cuerda para todos. Los
+policías se mueven igual en todas las pantallas: sostienen la pistola con dos manos, disparan agachados y rodean el
+objetivo de lado. El arma del helicóptero de policía dispara para todos, y los coches de policía no desaparecen del
+compañero cuando el host muere. Los cadáveres y los restos de coches tras las explosiones quedan en los mismos
+sitios para todos. Las bolas de la mesa de billar, los blancos del polígono y otros objetos de las actividades los
+ven los demás jugadores.
 
-Хост может разрешить урон по напарнику галочкой в окне F9, перед тем как создать игру. Тогда игроки ранят
-и убивают друг друга пулями, кулаками, взрывами, огнём и машиной. Без галочки они друг для друга неуязвимы,
-и тихое убийство ножом со спины тоже не срабатывает.
-Сбитый с ног игрок падает и поднимается на всех экранах. Рядом есть галочка «Общая жизнь»: с ней гибель
-любого из вас проваливает сюжетную миссию хоста. Без неё погибший хост через пару секунд встаёт рядом с напарником,
-и миссия идёт дальше. Провалится она, только если погибли все.
+### Coches
 
-### Русский и английский
-
-Окно SA:COOP, чат и подсказки есть на русском и английском. Язык переключается вверху окна F9, и каждый
-выбирает его себе сам: у хоста может быть русский, а у напарника английский.
-
-### Анимации
-
-Клавиша U открывает окно анимаций. В нём 250 анимаций: эмоции, позы, действия и танцы из игры, 16 анимаций вдвоём
-(рукопожатия, приветствия банды, рука на плечо, сделка, подарок, спор, поцелуй) и 88 анимаций из паков других
-авторов, среди них танцы из Fortnite, брейк и паркур. Во вкладках основные анимации, как на RP-серверах SA-MP: сесть,
-лечь, курить, есть, телефон, жесты. Выбранная анимация сразу показывается в окне на копии вашего CJ, а другие игроки
-видят её на вашем персонаже. Анимацию вдвоём напарник принимает клавишей Y, и его CJ встаёт напротив вашего. Позы,
-стойки, танцы и сидения держатся, пока не нажмёте пробел или F. Короткие анимации останавливает любое движение. Свои
-анимации из файлов .ifp кладутся в папку `coop/anims`: другой игрок видит их, если у него лежит такой же файл.
-Анимации паков мод привозит сам, они грузятся отдельно и ничего в игре не заменяют.
-
-<p align="center"><img src="docs/images/animations.gif" alt="Окно анимаций с копией CJ, потом CJ танцует на Грув-стрит"></p>
-
-### Подработки и занятия вместе
-
-Подработки (такси, скорая, пожарные, полиция, сутенёр, курьер), гонки, школы, тир, грузоперевозки и карьер каждый
-проходит в своей игре. Подработку в машине начинает тот, кто за рулём. Подработку, гонку, стадион, карьер, смену парковщика или
-тир можно пройти вместе: в первые 20 секунд после начала нажмите Y, и другим игрокам придёт приглашение (Y: да,
-N: нет). Согласившиеся видят её метки, чекпоинты, таймеры и подсказки, могут ехать рядом и помогать, например тушить
-машины или стрелять по преступникам, а в конце получают столько же денег. Уровни подработки остаются у того, кто её
-начал, а награду за полное прохождение получают все. Поездки такси, украденное, рейсы грузовиков и задания карьера
-для награды считаются общими.
-
-В совместной гонке, в том числе сюжетной, соревнуется и второй игрок: у него свои чекпоинты и своё место на экране.
-Кто едет с гонщиком, видит его место в гонке. Бильярд вдвоём идёт на деньги: проигравший отдаёт ставку победителю. В
-школу можно идти вдвоём разом: пока вы учитесь, машины другого не видно и она не мешает.
+Cada uno conduce o va de copiloto con otro. El copiloto dispara desde la ventanilla: el botón derecho del ratón lo
+asoma con el arma, y el izquierdo dispara. El copiloto dispara así también con el RPG y el lanzacohetes
+teledirigido, solo que sin apuntado automático. El conductor también apunta y dispara donde quiera mientras mantiene
+el botón derecho del ratón, incluso en moto. La radio del coche es una para todos: la estación la cambia el
+conductor, y los copilotos oyen la misma canción desde el mismo sitio. El tuning y los daños los ven los demás
+jugadores. Funcionan el tren de aterrizaje y las toberas de los aviones, las torretas del tanque y del camión de
+bomberos, la hidráulica, la bocina, el foco del helicóptero de policía, los remolques, la grúa y el tractor del
+aeropuerto. Las explosiones, cohetes, granadas, cañonazos de tanque, el agua del camión de bomberos, los disparos de
+NPC desde coches, los trenes y los juguetes de radiocontrol los ve todo el mundo. El coche del garaje de la casa lo
+puede dejar y coger cualquier jugador, y lo guarda el mundo del host.
 
 <p align="center">
-  <img src="docs/images/firefighters.gif" width="49%" alt="Две пожарные машины игроков тушат горящую машину">
-  <img src="docs/images/ambulance.gif" width="49%" alt="Скорая напарника привозит больного к больнице, рядом стоит вторая скорая">
-  <img src="docs/images/courier.gif" width="49%" alt="Напарник на BMX развозит пакеты курьером по Лос-Сантосу">
-  <img src="docs/images/pool.gif" width="49%" alt="Хост и напарник играют в бильярд">
+  <img src="docs/images/drift.gif" width="49%" alt="Un coche deportivo negro arranca y derrapa en la curva">
+  <img src="docs/images/drive-by.gif" width="49%" alt="CJ al volante y el compañero al lado; después disparan desde las ventanillas en marcha">
 </p>
 
-Занятие можно превратить в соревнование. В первые 20 секунд после начала нажмите U, и другим игрокам придёт вызов
-(Y: да, N: нет). Кто первым согласится, играет то же самое в своей игре. Пока соревнование идёт, вверху экрана видны
-результаты обоих, а в конце каждый узнаёт, кто победил. Соревноваться можно в баскетболе, бильярде, блэкджеке, рулетке,
-колесе фортуны, танцах в клубе, конкурсе лоурайдеров, на стадионах, в гонках и триатлоне.
+### Progreso propio
+
+La comida y el gimnasio, las habilidades de armas, la ropa, los cortes de pelo, los tatuajes y el dinero son de cada
+uno. Las habilidades de conducción de coche, moto, bici y avión son comunes: todos tienen la mejor habilidad entre
+los jugadores. La estadística del menú también es común. Un trabajo o un reto jugado por un jugador cuenta para
+todos con su recompensa. La lista de exportación del puerto es común: el coche entregado por uno se tacha para
+todos, y el dinero lo cobran todos. Lo que un jugador hace en el restaurante, el gimnasio, la peluquería o el
+estudio de tatuajes lo ven los demás, igual que la bandeja de comida, el cigarro, el teléfono en la oreja, el salto
+en paracaídas, el estilo de lucha aprendido en el gimnasio, el salto con volteretas, la recarga y el paso por las
+puertas de las tiendas. Si un jugador cambia el modelo de su personaje, por ejemplo con un selector de skins, los
+demás también ven el modelo nuevo.
+
+El amigo llega al mundo del host con su propio CJ, con la ropa y los tatuajes que tiene en su partida. Si se conectó
+desde el menú principal, el aspecto se toma de su último guardado. Cuando el host guarda la partida, el progreso del
+amigo se guarda también en el host. Las lecciones y medallas de la autoescuela y de las otras escuelas, los niveles
+de los trabajos, el gimnasio, los saltos únicos y los negocios del compañero se quedan con él después de que el
+mundo del host se vuelva a cargar. Cuando el host carga un guardado, las armas del compañero vuelven a ser las de
+ese guardado.
+
+![El compañero con su ropa boxea en el gimnasio](docs/images/boxing.jpg)
+
+### Daño entre compañeros
+
+El host puede permitir el daño entre compañeros con la casilla de la ventana F9 antes de crear la partida. Entonces
+los jugadores se hieren y matan con balas, puños, explosiones, fuego y coches. Sin la casilla sois inmunes el uno al
+otro, y el asesinato silencioso con cuchillo por la espalda tampoco funciona. El jugador derribado cae y se levanta
+en todas las pantallas. Al lado está la casilla «Vida compartida»: con ella, la muerte de cualquiera de vosotros
+hace fallar la misión de historia del host. Sin ella, el host muerto se levanta a los pocos segundos junto al
+compañero, y la misión sigue. Solo fracasa si mueren todos.
+
+### Español e inglés
+
+La ventana SA:COOP, el chat y las pistas están en español y en inglés. El idioma se cambia arriba de la ventana F9,
+y cada uno elige el suyo: el host puede tener el español y el compañero el inglés.
+
+### Animaciones
+
+La tecla U abre la ventana de animaciones. Tiene 250 animaciones: emociones, poses, acciones y bailes del juego,
+16 animaciones a dúo (apretones de manos, saludos de banda, mano en el hombro, trato, regalo, discusión, beso) y 88
+animaciones de packs de otros autores, entre ellas bailes de Fortnite, breakdance y parkour. En las pestañas están
+las animaciones básicas, como en los servidores RP de SA-MP: sentarse, tumbarse, fumar, comer, teléfono, gestos. La
+animación elegida se muestra enseguida en la ventana sobre una copia de tu CJ, y los demás la ven en tu personaje.
+La animación a dúo la acepta el compañero con Y, y su CJ se pone enfrente del tuyo. Las poses, posturas, bailes y
+sentados se mantienen hasta que pulses espacio o F. Las animaciones cortas las detiene cualquier movimiento. Tus
+animaciones propias de archivos .ifp se ponen en la carpeta `coop/anims`: el otro las ve si tiene el mismo archivo.
+Las animaciones de los packs las trae el propio mod, se cargan aparte y no sustituyen nada del juego.
+
+<p align="center"><img src="docs/images/animations.gif" alt="La ventana de animaciones con una copia de CJ; después CJ baila en Grove Street"></p>
+
+### Trabajos y actividades juntos
+
+Los trabajos (taxi, ambulancia, bomberos, policía, chulo, repartidor), las carreras, las escuelas, el polígono, el
+transporte de carga y la cantera los juega cada uno en su partida. Un trabajo en vehículo lo empieza quien conduce.
+Un trabajo, una carrera, un estadio, la cantera, el turno de aparcacoches o el polígono se pueden jugar juntos: en
+los primeros 20 segundos desde que empieza pulsa Y, y a los demás jugadores les llegará la invitación (Y: sí,
+N: no). Quien acepte ve sus marcas, puntos de control, temporizadores y pistas, puede ir al lado y ayudar, por
+ejemplo apagar coches ardiendo o disparar a los criminales, y al final cobra el mismo dinero. Los niveles del
+trabajo se quedan con quien lo empezó, y la recompensa por completarlo la cobran todos. Los viajes de taxi, lo
+robado, las rutas del camión y los encargos de la cantera cuentan como comunes para la recompensa.
+
+En la carrera conjunta, incluida la de la historia, compite también el segundo jugador: tiene sus propios puntos de
+control y su propio puesto en pantalla. Quien va con el corredor ve su puesto en la carrera. El billar a dúo se
+juega con dinero: quien pierde le da la apuesta al ganador. A la escuela se puede ir dos a la vez: mientras
+aprendéis, el coche del otro no se ve y no estorba.
 
 <p align="center">
-  <img src="docs/images/club.gif" width="49%" alt="Соревнование в танцах: хост и напарник танцуют в клубе, вверху очки обоих">
-  <img src="docs/images/8-track.gif" width="49%" alt="Соревнование на стадионе 8-Track: напарник в гонке, вверху табло, потом машина хоста">
+  <img src="docs/images/firefighters.gif" width="49%" alt="Los dos camiones de bomberos de los jugadores apagan un coche ardiendo">
+  <img src="docs/images/ambulance.gif" width="49%" alt="La ambulancia del compañero lleva al enfermo al hospital; al lado hay una segunda ambulancia">
+  <img src="docs/images/courier.gif" width="49%" alt="El compañero reparte paquetes en BMX por Los Santos">
+  <img src="docs/images/pool.gif" width="49%" alt="El host y el compañero juegan al billar">
 </p>
 
-### Остальное
+Una actividad se puede convertir en competición. En los primeros 20 segundos desde que empieza pulsa U, y a los
+demás jugadores les llegará el reto (Y: sí, N: no). Quien acepte primero juega lo mismo en su partida. Mientras la
+competición va, arriba de la pantalla se ven los resultados de ambos, y al final cada uno sabe quién ganó. Se puede
+competir en baloncesto, billar, blackjack, ruleta, rueda de la fortuna, baile del club, concurso de lowriders,
+estadios, carreras y triatlón.
 
-Есть текстовый чат и голос, причём чем дальше напарник, тем тише его слышно. Метку на карте другие игроки видят у
-себя на радаре, а купленный дом появляется у всех. Над головой напарника видны его здоровье, броня, оружие и звёзды
-розыска, а когда он ведёт игрушку на радиоуправлении, всё это видно над игрушкой. Войну за территорию рядом с хостом
-ведёт хост, а провоцировать её убийствами бандитов можно вместе. Напарник дальше 100 м от хоста может начать свою
-войну, и хост увидит в чате, за какой район она идёт и чем кончилась. Чит-коды на погоду, трафик, прохожих и скорость
-игры действуют у всех, а на оружие, деньги и здоровье только у того, кто их ввёл. Тематические коды вроде пляжной
-вечеринки меняют прохожих у всех, а одежду и катану получает только тот, кто ввёл код.
+<p align="center">
+  <img src="docs/images/club.gif" width="49%" alt="Competición de baile: el host y el compañero bailan en el club, arriba los puntos de ambos">
+  <img src="docs/images/8-track.gif" width="49%" alt="Competición en el estadio 8-Track: el compañero corre con el marcador arriba; después el coche del host">
+</p>
 
-![Чат игроков и подпись над другим игроком со здоровьем и оружием](docs/images/chat.jpg)
+### Lo demás
 
-## Установка
+Hay chat de texto y de voz, y cuanto más lejos está el compañero, más bajo se oye. La marca del mapa la ven los
+demás en su radar, y la casa comprada aparece para todos. Sobre la cabeza del compañero se ven su salud, su chaleco,
+su arma y sus estrellas de búsqueda, y cuando conduce el juguete de radiocontrol, todo eso se ve sobre el juguete.
+La guerra por el territorio junto al host la lleva el host, y provocarla matando bandidos se puede juntos. El
+compañero a más de 100 m del host puede empezar su propia guerra, y el host verá en el chat por qué territorio va y
+cómo acabó. Los trucos de clima, tráfico, peatones y velocidad del juego funcionan para todos, y los de armas,
+dinero y salud solo para quien los escribió. Los códigos temáticos como la fiesta de la playa cambian los peatones
+de todos, pero la ropa y la katana las recibe solo quien escribió el código.
 
-Нужна GTA San Andreas версии 1.0 US, чистая или сборка с модами. Если игра куплена в Steam или Rockstar Games
-Launcher, её сначала надо откатить до 1.0 US, например программой GTA SA Downgrader.
+![El chat de los jugadores y el rótulo sobre otro jugador con su salud y su arma](docs/images/chat.jpg)
 
-1. Скачайте архив `SA-COOP.zip` со страницы [Releases](../../releases) и распакуйте его в папку игры, чтобы
-   `coop.asi`, `install.bat` и папка `coop` оказались рядом с `gta_sa.exe`.
-2. Запустите `install.bat`. В чистой игре он поставит загрузчик ASI-плагинов, а в сборке, где загрузчик уже
-   есть (например, из Widescreen Fix), ничего не изменит.
-3. Запустите игру. Окно SA:COOP откроется в главном меню, а потом его можно вызвать клавишей F9. Впишите ник.
+## Instalación
 
-Подробная инструкция для игроков лежит в архиве в файле `Инструкция.txt`.
+Hace falta GTA San Andreas versión 1.0 US, limpia o una build con mods. Si el juego es de Steam o de Rockstar Games
+Launcher, primero hay que volver a la 1.0 US, por ejemplo con GTA SA Downgrader.
 
-Чтобы обновиться, распакуйте новый архив поверх старых файлов. Настройки и прогресс напарника останутся, а
-`install.bat` второй раз запускать не нужно. Обновиться нужно всем игрокам: разные версии мода друг к другу не
-подключаются.
+1. Descarga el archivo `SA-COOP.zip` de la página de [Releases](../../releases) y descomprímelo en la carpeta del
+   juego, de modo que `coop.asi`, `install.bat` y la carpeta `coop` queden junto a `gta_sa.exe`.
+2. Ejecuta `install.bat`. En un juego limpio instala el cargador de plugins ASI, y en una build que ya lo tenga
+   (por ejemplo, de Widescreen Fix) no cambia nada.
+3. Inicia el juego. La ventana SA:COOP se abre en el menú principal y luego se abre con la tecla F9. Escribe tu nick.
+   Para pasar la ventana al inglés, pulsa EN arriba.
 
-## Как играть
+La guía detallada para jugadores va en el archivo `Instrucciones.txt` del archivo comprimido.
 
-Хост нажимает F9, открывает вкладку «Создать игру», выбирает сохранение и нажимает «Создать сервер». Если он уже
-в игре, сервер создаётся из текущей игры. Рядом с паролем хост выбирает, сколько будет игроков: 2, 3 или 4. Галочка
-«Урон по напарнику» над кнопкой разрешает игрокам ранить друг друга. Через пару секунд в окне появится код вида
-`XXXX-XXXX-XXXX`. Его нужно отправить друзьям. В коде зашит внешний IP хоста, поэтому отправляйте его только тем, с кем
-играете.
+Para actualizar, descomprime el archivo nuevo sobre los archivos viejos. Los ajustes y el progreso de los
+compañeros se quedan, y no hace falta ejecutar `install.bat` otra vez. Todos los jugadores deben actualizar:
+versiones distintas del mod no se conectan entre sí.
 
-Друг на вкладке «Подключиться» вставляет код и нажимает «Подключиться». После этого у него загружается мир хоста.
-Язык переключается вверху окна, там, где RU и EN.
+## Cómo jugar
 
-<p align="center"><img src="docs/images/menu.jpg" alt="Окно SA:COOP: вкладка «Создать игру», выбрано 4 игрока" width="600"></p>
+El host pulsa F9, abre la pestaña «Crear partida», elige un guardado y pulsa «Iniciar el servidor». Si ya está dentro
+del juego, el servidor se crea con la partida actual. Junto a la contraseña el host elige cuántos jugarán: 2, 3 o 4.
+La casilla «Daño entre compañeros» sobre el botón permite herirse entre jugadores. A los pocos segundos la ventana
+mostrará un código tipo `XXXX-XXXX-XXXX`. Hay que enviárselo a los amigos. El código lleva dentro la IP externa del
+host, así que envíaselo solo a quienes jueguen contigo.
 
-Сюжет можно начать и с самого начала: последний пункт в списке сохранений называется «Новая игра». Пролог хост
-проходит один, а друг подключается сразу и ждёт. Когда CJ сядет на велосипед, друг появится рядом с ним, и для
-него тоже найдётся велосипед. Деньги, оружие, навыки и внешность друга в новой игре тоже начинаются с нуля. Когда
-хост вернётся к старому сохранению, у друга будет всё, что он набрал в той игре. Оружие друга при загрузке сохранения
-становится таким, каким было при этом сохранении.
+El amigo, en la pestaña «Unirse a una partida», pega el código y pulsa «Unirse a una partida». Después se le carga
+el mundo del host. El idioma se cambia arriba de la ventana, donde pone ES y EN.
 
-Hamachi и Radmin не нужны. Сервер сам открывает порт через UPnP или пробивает NAT. Если у провайдеров не проходит
-ни то, ни другое, хост может включить ретранслятор строкой `turn` в `coop\server.ini`, как описано в инструкции.
+<p align="center"><img src="docs/images/menu.jpg" alt="La ventana SA:COOP: pestaña «Crear partida» con 4 jugadores elegidos" width="600"></p>
 
-Когда хост создаёт игру, мод проверяет брандмауэр Windows. Если тот не пустит друзей к серверу, Windows спросит
-разрешение на изменения, и после «Да» мод разрешит `coop-server.exe` во всех сетях. Без этого друг видит «Сервер не
-отвечает», даже по локальной сети. Если антивирус удалил или заблокировал `coop.asi` или `coop-server.exe`,
-добавьте папку игры в исключения и распакуйте архив заново.
+La historia se puede empezar desde el principio: la última opción de la lista de guardados se llama «Partida nueva».
+El prólogo lo juega el host solo, y el amigo se conecta enseguida y espera. Cuando CJ se suba a la bici, el amigo
+aparecerá a su lado, y también habrá una bici para él. El dinero, las armas, las habilidades y el aspecto del amigo
+en la partida nueva también empiezan de cero. Cuando el host vuelva a un guardado antiguo, el amigo tendrá todo lo
+que ganó en esa partida. Las armas del amigo, al cargar un guardado, vuelven a ser las de ese guardado.
 
-## Клавиши
+No hacen falta Hamachi ni Radmin. El servidor abre su puerto por UPnP o atraviesa la NAT. Si con vuestros
+proveedores no pasa ni lo uno ni lo otro, el host puede activar un relé con la línea `turn` en `coop\server.ini`,
+como describe la guía.
 
-| Клавиша | Что делает |
+Cuando el host crea la partida, el mod comprueba el Firewall de Windows. Si este no dejara entrar a los amigos al
+servidor, Windows pedirá permiso para cambios, y tras «Sí» el mod permitirá `coop-server.exe` en todas las redes.
+Sin eso el amigo ve «El servidor no responde», incluso por red local. Si el antivirus borró o bloqueó `coop.asi` o
+`coop-server.exe`, añade la carpeta del juego a las exclusiones y descomprime el archivo de nuevo.
+
+## Teclas
+
+| Tecla | Qué hace |
 |---|---|
-| F9 | окно SA:COOP |
-| T | чат: Enter отправляет сообщение, Esc закрывает |
-| B | голосовая связь, пока клавиша зажата (режим меняется в окне F9) |
-| G | сесть пассажиром в ближайшую машину через ближайшую дверь |
-| Треугольник (удерживать) | на геймпаде: сесть пассажиром |
-| Правая кнопка мыши | в машине с оружием: высунуться и целиться, стрелять левой кнопкой |
-| F2 | игроки: деньги, передача денег и оружия, а если игроков больше двух, ещё номера игроков и /tp и /tphere кнопками |
-| U | анимации: эмоции, позы, действия, танцы, анимации вдвоём и свои |
-| F7 | спрятать интерфейс и вернуть его |
-| Enter / Esc | в катсцене: предложить пропуск и согласиться / отказаться |
+| F9 | la ventana SA:COOP |
+| T | chat: Enter envía el mensaje, Esc cierra |
+| B | chat de voz mientras la tecla está pulsada (el modo se cambia en la ventana F9) |
+| G | entrar de copiloto en el coche más cercano por la puerta más cercana |
+| Triángulo (mantener) | en el mando: entrar de copiloto |
+| Botón derecho del ratón | en un coche con arma: asomarse y apuntar, disparar con el izquierdo |
+| F2 | jugadores: dinero, transferencias de dinero y armas; con más de dos jugadores, sus números y /tp y /tphere con botones |
+| U | animaciones: emociones, poses, acciones, bailes, animaciones a dúo y propias |
+| F7 | ocultar la interfaz y recuperarla |
+| Enter / Esc | en cinemática: proponer el salto y aceptar / rechazar |
 
-В чате работают команды `/help`, `/players`, `/tp` (переместиться к напарнику, если он не в здании) и `/tphere`
-(позвать напарника к себе). Если игроков больше двух, после команды пишется номер игрока: `/tp 2`, `/tphere 3`. Номера
-видны в окне F2. На `/tp` и `/tphere` напарник отвечает Y или N. Хост может выгнать игрока командой
-`/kick <ник> [причина]`, а при создании игры запретить напарникам `/tp` и `/tphere`.
-Команда `/anims` открывает окно анимаций, а `/anims` с номером сразу включает анимацию с этим номером.
+En el chat funcionan los comandos `/help`, `/players`, `/tp` (ir donde el compañero, si no está en un edificio) y
+`/tphere` (traer al compañero a tu lado). Con más de dos jugadores, tras el comando va el número del jugador:
+`/tp 2`, `/tphere 3`. Los números se ven en la ventana F2. A `/tp` y `/tphere` el compañero responde Y o N. El host
+puede expulsar a un jugador con `/kick <nick> [motivo]` y, al crear la partida, prohibir `/tp` y `/tphere` a los
+compañeros. El comando `/anims` abre la ventana de animaciones, y `/anims` con un número activa enseguida esa
+animación.
 
-<p align="center"><img src="docs/images/players.jpg" alt="Окно F2: хост и три напарника с номерами, деньгами и кнопками" width="600"></p>
+<p align="center"><img src="docs/images/players.jpg" alt="La ventana F2: el host y tres compañeros con números, dinero y botones" width="600"></p>
 
-Клавиши чата, посадки пассажиром, списка игроков и голоса меняются в окне F9, кнопка «Клавиши». Там же
-выбирается, как работает микрофон: пока клавиша зажата, включается и выключается нажатием, всегда включён или
-выключен. Это пригодится, если T мешает вводить чит-коды. В `coop\coop.ini`, в разделе `[game]`, можно убрать метку напарника с радара (`partner_blip = 0`)
-и подпись над его головой (`name_tags = 0`), например чтобы искать друг друга в перестрелке. Путь по дорогам до
-метки на карте или цели миссии, который в машине рисуется на радаре, выключает `gps = 0`.
+Las teclas de chat, de entrar de copiloto, de lista de jugadores y de voz se cambian en la ventana F9, botón
+«Teclas». Allí también se elige cómo funciona el micrófono: mientras la tecla está pulsada, se activa y desactiva
+con cada pulsación, siempre activado o desactivado. Sirve si la T estorba para escribir trucos. En `coop\coop.ini`,
+sección `[game]`, se pueden quitar la marca del compañero del radar (`partner_blip = 0`) y el rótulo sobre su cabeza
+(`name_tags = 0`), por ejemplo para encontraros en un tiroteo. El camino por las carreteras hasta la marca del mapa
+o el objetivo de la misión, que el radar dibuja en coche, lo apaga `gps = 0`.
 
-Для записи видео в оконном режиме (`windowed = 1`) есть ещё три строки. `borderless = 1` убирает у окна рамку, и
-окно размером с экран выглядит как полноэкранная игра. `window_title = ...` задаёт окну свой заголовок, по нему
-программа записи отличит одну копию игры от другой. `clean_screen = 1` в разделе `[debug]` убирает с экрана всё,
-что рисует мод: чат, подписи над игроками и окна.
+Para grabar vídeo en modo ventana (`windowed = 1`) hay tres líneas más. `borderless = 1` quita el borde de la
+ventana, y una ventana del tamaño de la pantalla parece el juego a pantalla completa. `window_title = ...` le da a la
+ventana un título propio, con el que el programa de grabación distingue una copia del juego de otra. `clean_screen =
+1` en la sección `[debug]` limpia de la pantalla todo lo que dibuja el mod: el chat, los rótulos sobre los jugadores
+y las ventanas.
 
-## Ограничения
+## Limitaciones
 
-- Сюжетные миссии и гонки Сезара идут в игре хоста: без хоста в маркере миссия не начнётся. Если игроков трое или
-  четверо, миссия начнётся, когда в маркере встанут все.
-- Бильярд и соревнования идут на двоих. Остальные в это время заняты своим или смотрят.
-- Во время сюжетной миссии хоста напарник не может сесть в поезд хоста. Вне миссий в поезд, которым не управляет
-  другой игрок, можно сесть и вести его.
-- Сюжетный прогресс (новые районы, качалки) напарник получает загрузкой мира хоста. Она идёт в маркере
-  следующей миссии или, если миссий нет, через 10 минут и занимает пару секунд, а место, оружие и прокачка
-  напарника сохраняются.
-- Профиль напарника хранится у хоста под его ником. С другим ником деньги и навыки начинаются заново.
-- Отношения с подругами у напарника не сохраняются: они идут от мира хоста. Доход от бизнеса напарника лежит
-  в общем мире, и забрать его может любой игрок, как и доход хоста.
-- Продавца Ammu-Nation, стрелков тира, крупье и других людей, которых ставят скрипты магазинов и занятий, каждая
-  игра создаёт для своего игрока сама. У разных игроков они могут выглядеть по-разному.
-- Сбитое и сломанное на улицах держится несколько минут, потом карта ставит всё на место, как в обычной игре.
-- Если хост и напарник оба за «симметричным» NAT (так бывает в мобильном интернете), без ретранслятора по коду не
-  подключиться. Тогда нужен `turn` или проброшенный у хоста порт 7788/UDP.
-- Поддерживается только `gta_sa.exe` версии 1.0 US. Сборки у игроков могут отличаться, но моды, которые
-  меняют сюжет или сохранения, нужны всем. Если `data\script\main.scm` у напарника не такой, как у хоста,
-  мир хоста у него не загрузится, и мод скажет об этом в чате.
-- Свою музыку (User Track Player) каждый слышит свою. Если водитель включил свою, пассажир слышит свою, а без
-  неё радио у него выключено.
-- Моды через modloader работают. Модели, текстуры и эффекты каждый видит свои. Машину, которую мод добавляет
-  под новым номером, видит только тот, у кого этот мод стоит.
+- Las misiones de historia y las carreras de César van en la partida del host: sin el host en el marcador la misión
+  no empieza. Con tres o cuatro jugadores, empieza cuando todos estén en el marcador.
+- El billar y las competiciones son para dos. Los demás mientras tanto están en lo suyo o miran.
+- Durante la misión de historia del host, el compañero no puede subirse al tren del host. Fuera de misiones, a un
+  tren que no conduzca otro jugador se puede subir y llevarlo.
+- El progreso de la historia (territorios nuevos, gimnasios) lo recibe el compañero con una carga del mundo del
+  host. Va en el marcador de la siguiente misión o, si no hay misiones, a los 10 minutos, dura un par de segundos y
+  el sitio, las armas y las mejoras del compañero se conservan.
+- El perfil del compañero lo guarda el host bajo su nick. Con otro nick, el dinero y las habilidades empiezan de
+  cero.
+- La relación con las novias del compañero no se guarda: viene del mundo del host. El ingreso de los negocios del
+  compañero está en el mundo común, y puede cogerlo cualquier jugador, igual que el del host.
+- El vendedor de Ammu-Nation, los tiradores del polígono, los crupiers y otras personas que colocan los scripts de
+  tiendas y actividades los crea cada partida para su jugador. Jugadores distintos pueden verlos distintos.
+- Lo derribado y roto en las calles se queda unos minutos, y después el mapa lo devuelve a su sitio, como en el
+  juego normal.
+- Si el host y el compañero están ambos tras una NAT «simétrica» (pasa con internet móvil), el código de invitación
+  no los conecta sin relé. Entonces hace falta `turn` o el puerto 7788/UDP reenviado al equipo del host.
+- Solo se admite `gta_sa.exe` versión 1.0 US. Las builds de los jugadores pueden ser distintas, pero los mods que
+  cambian la historia o los guardados hacen falta para todos. Si el `data\script\main.scm` del compañero no es igual
+  al del host, el mundo del host no se le cargará, y el mod lo dirá en el chat.
+- La propia música (User Track Player) la oye cada uno la suya. Si el conductor puso la suya, el copiloto oye la suya,
+  y sin la suya la radio le queda apagada.
+- Los mods por modloader funcionan. Modelos, texturas y efectos los ve cada uno suyos. Un coche que un mod añade con
+  un número nuevo solo lo ve quien tenga ese mod.
 
-## Ошибки и предложения
+## Errores y sugerencias
 
-Об ошибках, вылетах и идеях пишите в [Issues](../../issues/new/choose). Там откроется короткая форма: что
-случилось, как это повторить, версия мода и какая у вас игра. Также доступна [телеграмм группа](https://t.me/sacoop_forum), если возникают трудности с отправкой на Github
+Los errores, cierres e ideas se cuentan en [Issues](../../issues/new/choose). Allí se abrirá un formulario corto:
+qué pasó, cómo reproducirlo, la versión del mod y qué juego tienes. También hay un [grupo de Telegram](https://t.me/sacoop_forum) si surgen dificultades para enviarlo a GitHub.
 
-К сообщению об ошибке приложите `coop\coop.log` из папки игры того, у кого она случилась. Если игра вылетела,
-нужен ещё `coop\crash.log`, а если не получается подключиться, то `coop\server-data\server.log` хоста. Лог
-прошлого запуска лежит рядом, в `coop\coop.old.log`: он нужен, если после вылета игру уже запустили снова.
+Al informe del error adjunta `coop\coop.log` de la carpeta del juego de quien lo tuvo. Si el juego se cerró de
+golpe, hace falta también `coop\crash.log`, y si no se puede conectar, el `coop\server-data\server.log` del host. El
+log del arranque anterior queda al lado, en `coop\coop.old.log`: hace falta si tras el cierre el juego ya se volvió
+a iniciar.
 
-## Сборка из исходников
+## Compilar desde el código fuente
 
-Нужны Windows, Python 3.10 или новее и PowerShell. Компилятор (llvm-mingw) скачивается скриптом в папку
-`toolchain`:
+Hacen falta Windows, Python 3.10 o más nuevo y PowerShell. El compilador (llvm-mingw) lo descarga un script en la
+carpeta `toolchain`:
 
 ```
 powershell -ExecutionPolicy Bypass -File tools/get-toolchain.ps1
-python tools/build.py          # coop.dll, coop-server.exe и vorbisFile.dll в build/release/bin
-python tools/build.py dist     # то же и готовый архив dist/SA-COOP.zip
-python tools/fsd_check.py      # проверка зависимостей между слоями
-python tools/i18n_check.py     # проверка, что у каждого текста игры есть английский
+python tools/build.py          # coop.dll, coop-server.exe y vorbisFile.dll en build/release/bin
+python tools/build.py dist     # lo mismo y el archivo listo dist/SA-COOP.zip
+python tools/fsd_check.py      # comprueba las dependencias entre las capas
+python tools/i18n_check.py     # comprueba que cada texto del juego tenga su español
 ```
 
-Каждый пуш собирается в GitHub Actions, и архив сохраняется в артефактах сборки. Тег вида `v0.2.0` выпускает
-релиз и прикладывает к нему `SA-COOP.zip`.
+Cada push se compila en GitHub Actions, y el archivo se guarda en los artefactos de la build. Una etiqueta tipo
+`v0.2.0` publica un release con el `SA-COOP.zip` adjunto.
 
-## Как устроен проект
+## Cómo está montado el proyecto
 
-Исходники разложены по Feature-Sliced Design. Каждая из трёх программ устроена как отдельное приложение со
-слоями `app`, `pages`, `widgets`, `features`, `entities` и `shared`, а общий для них код лежит в `src/common`.
+Los fuentes están ordenados por Feature-Sliced Design. Cada uno de los tres programas es una aplicación aparte con
+las capas `app`, `pages`, `widgets`, `features`, `entities` y `shared`, y el código común para los tres está en
+`src/common`.
 
 ```
 src/
-├── client/        coop.asi, работает внутри игры
-│   ├── app/       точка входа, главный цикл, патчи игры
-│   ├── pages/     окно F9
-│   ├── widgets/   оверлей поверх игры
-│   ├── features/  сюжет и катсцены, прокачка, гаражи, голос, погода и другое
-│   ├── entities/  сессия, игрок, машина, пед, миссия, профиль
-│   └── shared/    обёртки движка, сеть, рисование и ввод, конфиг
-├── server/        coop-server.exe, сервер на 2-4 игрока
-├── loader/        vorbisFile.dll, загрузчик ASI для чистой игры
-└── common/        протокол, сеть, лог и утилиты для всех трёх
+├── client/        coop.asi, funciona dentro del juego
+│   ├── app/       punto de entrada, bucle principal, parches del juego
+│   ├── pages/     la ventana F9
+│   ├── widgets/   el overlay sobre el juego
+│   ├── features/  historia y cinemáticas, progreso, garajes, voz, clima y más
+│   ├── entities/  sesión, jugador, coche, ped, misión, perfil
+│   └── shared/    envolturas del motor, red, dibujo e entrada, configuración
+├── server/        coop-server.exe, servidor de 2 a 4 jugadores
+├── loader/        vorbisFile.dll, cargador ASI para un juego limpio
+└── common/        protocolo, red, log y utilidades para los tres
 ```
 
-Слой подключает только слои ниже себя и свой слайс. Это проверяет `tools/fsd_check.py`. Подробно о том, как
-мод устроен внутри и почему сделан именно так, написано в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Una capa solo conecta las capas por debajo de ella y su propio slice, lo que comprueba `tools/fsd_check.py`.
+Cómo funciona el mod por dentro y por qué está hecho así está descrito en
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Сторонний код
+## Código de terceros
 
-- [ENet](http://enet.bespin.org) (лицензия MIT): сетевой транспорт, `third_party/enet`.
-- [MinHook](https://github.com/TsudaKageyu/minhook) (лицензия BSD 2-Clause): перехват функций, `third_party/minhook`.
-- [Font Awesome Free](https://fontawesome.com) (лицензия CC BY 4.0): иконка микрофона голосового чата,
+- [ENet](http://enet.bespin.org) (licencia MIT): transporte de red, `third_party/enet`.
+- [MinHook](https://github.com/TsudaKageyu/minhook) (licencia BSD 2-Clause): interceptación de funciones,
+  `third_party/minhook`.
+- [Font Awesome Free](https://fontawesome.com) (licencia CC BY 4.0): el icono del micrófono del chat de voz,
   `src/client/features/voice/ui/microphone.svg`.
-- [llvm-mingw](https://github.com/mstorsjo/llvm-mingw): компилятор, скачивается при сборке.
-- Анимации вкладки «Паки» (`package/coop/packs`) взяты из модов других авторов, из каждого только новые анимации:
-  «Отдать честь» от KOT33 ([LibertyCity](https://libertycity.net/files/gta-san-andreas/94399-salute.html)), приветствие из GTA V от Alexander (Skone Modding)
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/98406-military-greeting-mod-gta-v-to-sa.html)), рэп от Aleksey_Move
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/79275-animation-rapping.html)), позы от Androsz и mrandres5555
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/132610-new-static-animations.html)), позы на земле от Ruslan Konorov
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/132637-static-animations.html)), действия из GTA LCS в переделке Mystertv и Junior_Djjr
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/140391-new-idle-animations-from-gta-lcs.html)), диско-танцы от GRAF MC
-  ([1](https://libertycity.net/files/gta-san-andreas/119882-anim-dance.html), [2](https://libertycity.net/files/gta-san-andreas/127294-anim-dance-v2.html)), танцы из Fortnite от Sergio Persson
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/168251-dances-from-fortnite-music-v.2.html)), танцы с вечеринки от ATField02_GR
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/242533-new-dance-animations.html)), брейк и трюки от Arch
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/26294-new-moves-breakdance-somersaults-and-more.html)), акробатика от Spirit
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/34680-acrostreet-and-tricking-mod-v1.html)), паркур от Paul_Cortez
-  ([вики MTA](https://wiki.multitheftauto.com/wiki/EngineLoadIFP)).
-- Адреса и структуры движка сверялись с проектами [gta-reversed](https://github.com/gta-reversed/gta-reversed)
-  и [plugin-sdk](https://github.com/DK22Pac/plugin-sdk).
+- [llvm-mingw](https://github.com/mstorsjo/llvm-mingw): el compilador, se descarga al compilar.
+- Las animaciones de la pestaña «Packs» (`package/coop/packs`) vienen de mods de otros autores; de cada uno solo sus
+  animaciones nuevas: «Saludo militar» de KOT33 ([LibertyCity](https://libertycity.net/files/gta-san-andreas/94399-salute.html)), el saludo de GTA V de Alexander (Skone Modding)
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/98406-military-greeting-mod-gta-v-to-sa.html)), el rap de Aleksey_Move
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/79275-animation-rapping.html)), las poses de Androsz y mrandres5555
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/132610-new-static-animations.html)), las poses en el suelo de Ruslan Konorov
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/132637-static-animations.html)), las acciones de GTA LCS en la versión de Mystertv y Junior_Djjr
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/140391-new-idle-animations-from-gta-lcs.html)), los bailes disco de GRAF MC
+  ([1](https://libertycity.net/files/gta-san-andreas/119882-anim-dance.html), [2](https://libertycity.net/files/gta-san-andreas/127294-anim-dance-v2.html)), los bailes de Fortnite de Sergio Persson
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/168251-dances-from-fortnite-music-v.2.html)), los bailes de fiesta de ATField02_GR
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/242533-new-dance-animations.html)), el breakdance y los trucos de Arch
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/26294-new-moves-breakdance-somersaults-and-more.html)), la acrobacia de Spirit
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/34680-acrostreet-and-tricking-mod-v1.html)), el parkour de Paul_Cortez
+  ([wiki de MTA](https://wiki.multitheftauto.com/wiki/EngineLoadIFP)).
+- Las direcciones y estructuras del motor se comprobaron con los proyectos
+  [gta-reversed](https://github.com/gta-reversed/gta-reversed) y [plugin-sdk](https://github.com/DK22Pac/plugin-sdk).
 
-## Лицензия
+## Licencia
 
-Код SA:COOP распространяется по лицензии MIT (файл [LICENSE](LICENSE)). У ENet, MinHook и иконки Font Awesome свои
-лицензии. Их тексты лежат в `third_party` и в архиве в папке `coop\licenses`.
+El código de SA:COOP se distribuye bajo la licencia MIT (archivo [LICENSE](LICENSE)). ENet, MinHook y el icono de
+Font Awesome tienen sus propias licencias. Sus textos están en `third_party` y, en el archivo comprimido, en la
+carpeta `coop\licenses`.
 
-SA:COOP не связан с Rockstar Games и Take-Two Interactive. Для игры нужна своя копия GTA San Andreas, файлов
-игры в репозитории нет.
+SA:COOP no tiene relación con Rockstar Games ni con Take-Two Interactive. Para jugar hace falta una copia propia de
+GTA San Andreas; en el repositorio no hay archivos del juego.

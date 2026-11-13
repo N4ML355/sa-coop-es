@@ -255,18 +255,18 @@ void HandleChatSubmit(const std::string& text) {
             }
             const anims::Emote* e = anims::Find((uint16_t)std::clamp(atoi(args[0].c_str()), 0, 65535));
             std::string why;
-            if (!e) ui::TheChat().AddError(Format(TR("Анимации с номером %s нет.", "There is no animation number %s."), args[0].c_str()));
+            if (!e) ui::TheChat().AddError(Format(TR("No existe la animación número %s.", "There is no animation number %s."), args[0].c_str()));
             else if (!anims::Play(*e, why)) ui::TheChat().AddError(why);
             return;
         }
         for (auto* m : Modules())
             if (m->OnCommand(cmd, args)) return;
         if (Net().Online()) Net().SendChat(text);
-        else ui::TheChat().AddError(TR("Вы не подключены к серверу.", "You are not connected to a server."));
+        else ui::TheChat().AddError(TR("No estás conectado a un servidor.", "You are not connected to a server."));
         return;
     }
     if (Net().Online()) Net().SendChat(text);
-    else ui::TheChat().AddError(TR("Вы не подключены. Окно SA:COOP открывается клавишей F9.",
+    else ui::TheChat().AddError(TR("No estás conectado. Pulsa F9 para abrir la ventana de SA:COOP.",
                                    "You are not connected. Press F9 to open the SA:COOP window."));
 }
 
@@ -328,68 +328,68 @@ std::wstring CoopDirFromModule(void* hModule) {
 }
 
 void WriteDefaultConfig(const std::wstring& path) {
-    bool ru = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_RUSSIAN;  // a new install speaks the language of Windows
+    bool es = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_SPANISH;  // a new install speaks the language of Windows (Spanish otherwise)
     std::string text =
-        std::string("; Настройки SA:COOP (файл в кодировке UTF-8). Ник, адрес и пароль проще менять в игре, в окне F9.\r\n"
+        std::string("; Ajustes de SA:COOP (archivo en codificación UTF-8). El nick, la dirección y la contraseña se cambian más fácil en el juego, en la ventana F9.\r\n"
                     "\r\n"
                     "[player]\r\n"
-                    "; Ник: до 20 символов (буквы, цифры, знаки _-.[])\r\n") +
-        (ru ? "name = Игрок\r\n" : "name = Player\r\n") +
-        "; Язык окна F9, чата и подсказок: ru или en. Переключается и в окне F9.\r\n"
-        "language = " + (ru ? "ru" : "en") + "\r\n"
+                    "; Nick: de 2 a 20 caracteres (letras, números, signos _-.[])\r\n") +
+        (es ? "name = Jugador\r\n" : "name = Player\r\n") +
+        "; Idioma de la ventana F9, del chat y de las pistas: es o en. También se cambia en la ventana F9.\r\n"
+        "language = " + (es ? "es" : "en") + "\r\n"
         "\r\n"
         "[connect]\r\n"
-        "; Поставьте 1, чтобы подключаться сразу при запуске игры, без окна F9.\r\n"
+        "; Pon 1 para conectarte nada más arrancar el juego, sin la ventana F9.\r\n"
         "auto_connect = 0\r\n"
-        "; Режим: join (подключиться к другу) или host (создать свой сервер)\r\n"
+        "; Modo: join (conectarte a tu amigo) o host (crear tu propio servidor)\r\n"
         "mode = join\r\n"
-        "; Адрес друга (IP или имя компьютера) или код приглашения вида XXXX-XXXX-XXXX\r\n"
+        "; Dirección de tu amigo (IP o nombre del equipo) o código de invitación tipo XXXX-XXXX-XXXX\r\n"
         "host = 127.0.0.1\r\n"
         "port = 7788\r\n"
         "password =\r\n"
-        "; Для хоста: номер сохранения (1–8), которое загрузится при автозапуске. Если 0, сохранение выбирается в меню.\r\n"
+        "; Para el host: número de partida guardada (1–8) que se cargará al arrancar automáticamente. Si es 0, la partida se elige en el menú.\r\n"
         "load_slot = 0\r\n"
-        "; Для хоста: поставьте 1, чтобы игроки могли ранить и убивать друг друга. Это галочка в окне F9.\r\n"
+        "; Para el host: pon 1 para que los jugadores puedan herir y matarse entre ellos. Es la casilla de la ventana F9.\r\n"
         "friendly_fire = 0\r\n"
-        "; Для хоста: поставьте 0, чтобы напарники не могли перемещаться командами /tp и /tphere. Это галочка в окне F9.\r\n"
+        "; Para el host: pon 0 para que los compañeros no puedan moverse con los comandos /tp y /tphere. Es la casilla de la ventana F9.\r\n"
         "partner_teleport = 1\r\n"
-        "; Для хоста: поставьте 1, чтобы гибель напарника проваливала сюжетную миссию хоста. Это галочка в окне F9.\r\n"
+        "; Para el host: pon 1 para que la muerte de un compañero haga fallar la misión de historia del host. Es la casilla de la ventana F9.\r\n"
         "shared_life = 0\r\n"
         "\r\n"
         "[game]\r\n"
-        "; Поставьте 1, чтобы играть в окне.\r\n"
+        "; Pon 1 para jugar en ventana.\r\n"
         "windowed = 0\r\n"
-        "; Игра не встаёт на паузу, когда окно не в фокусе. Для совместной игры это нужно.\r\n"
+        "; El juego no se pausa cuando la ventana pierde el foco. Para la partida cooperativa hace falta.\r\n"
         "run_in_background = 1\r\n"
-        "; Меню паузы не останавливает мир, чтобы напарник мог играть дальше.\r\n"
+        "; El menú de pausa no detiene el mundo, para que el compañero pueda seguir jugando.\r\n"
         "no_pause_menu = 1\r\n"
         "skip_intro = 1\r\n"
-        "; Поставьте 0, чтобы радар в машине не рисовал путь до метки и цели миссии (например, с модом на радар).\r\n"
+        "; Pon 0 para que el radar del coche no dibuje el camino hasta la marca y el objetivo de la misión (por ejemplo, con un mod de radar).\r\n"
         "gps = 1\r\n"
         "\r\n"
         "[voice]\r\n"
         "enabled = 1\r\n"
-        "; Клавиша голосовой связи (код клавиши Windows, 66 = B)\r\n"
+        "; Tecla del chat de voz (código de tecla de Windows, 66 = B)\r\n"
         "push_to_talk_key = 66\r\n"
-        "; Поставьте 1, чтобы микрофон работал всегда, без клавиши.\r\n"
+        "; Pon 1 para que el micrófono funcione siempre, sin tecla.\r\n"
         "always_on = 0\r\n"
-        "; Поставьте 1, чтобы нажатие клавиши включало микрофон, а следующее выключало.\r\n"
+        "; Pon 1 para que una pulsación active el micrófono y la siguiente lo desactive.\r\n"
         "toggle = 0\r\n"
-        "; Громкость напарника и усиление микрофона. Значение 1.0 оставляет их без изменений.\r\n"
+        "; Volumen del compañero y ganancia del micrófono. El valor 1.0 los deja sin cambios.\r\n"
         "volume = 1.0\r\n"
         "mic_gain = 1.0\r\n"
-        "; Чем дальше напарник, тем тише его слышно, но совсем он не пропадает.\r\n"
+        "; Cuanto más lejos esté el compañero, más bajo se oye, pero nunca desaparece del todo.\r\n"
         "proximity = 1\r\n"
         "\r\n"
         "[keys]\r\n"
-        "; Коды клавиш Windows: чат (84 = T), сесть пассажиром (71 = G), список игроков (113 = F2). Их проще\r\n"
-        "; поменять в окне F9, кнопка «Клавиши».\r\n"
+        "; Códigos de teclas de Windows: chat (84 = T), entrar de copiloto (71 = G), lista de jugadores (113 = F2). Se cambian más\r\n"
+        "; fácil en la ventana F9, botón «Teclas».\r\n"
         "chat = 84\r\n"
         "enter_as_passenger = 71\r\n"
         "player_list = 113\r\n"
         "\r\n"
         "[debug]\r\n"
-        "; Отладочная информация на экране и подробный лог. Включайте, если вас попросили прислать лог.\r\n"
+        "; Información de depuración en pantalla y log detallado. Actívalo si te piden enviar el log.\r\n"
         "overlay = 0\r\n"
         "verbose_log = 0\r\n";
     WriteFileBytes(path, text.data(), text.size());
@@ -704,10 +704,10 @@ void Init(void* hModule) {
     if (*(uint32_t*)0x82457C != 0x94BF) {
         LOGE("Unsupported gta_sa.exe (size %u). SA:COOP requires GTA SA 1.0 US.", (unsigned)fad.nFileSizeLow);
         MessageBoxW(nullptr,
-                    TR(L"SA:COOP работает только с GTA San Andreas версии 1.0 US.\n"
-                       L"Если игра из Steam или Rockstar Games Launcher, откатите её до 1.0 US\n"
-                       L"программой GTA SA Downgrader.\n\n"
-                       L"Пока мод выключен.",
+                    TR(L"SA:COOP solo funciona con GTA San Andreas 1.0 US.\n"
+                       L"Si tu juego viene de Steam o de Rockstar Games Launcher, vuelve a la versión 1.0 US\n"
+                       L"con GTA SA Downgrader.\n\n"
+                       L"Por ahora el mod queda desactivado.",
                        L"SA:COOP works only with GTA San Andreas 1.0 US.\n"
                        L"If your game comes from Steam or the Rockstar Games Launcher, downgrade it to 1.0 US\n"
                        L"with GTA SA Downgrader.\n\n"
@@ -749,7 +749,7 @@ void Init(void* hModule) {
         for (auto* m : Modules()) m->OnSessionEnd();
     };
     net.onPeerJoin = [](uint8_t id) {
-        ui::TheChat().AddSystem(Format(TR("%s подключается...", "%s is connecting..."), Net().PeerName(id).c_str()));
+        ui::TheChat().AddSystem(Format(TR("%s se está conectando...", "%s is connecting..."), Net().PeerName(id).c_str()));
         for (auto* m : Modules()) m->OnPeerJoin(id);
     };
     net.onPeerLeave = [](uint8_t id) {
@@ -765,7 +765,7 @@ void Init(void* hModule) {
     net.onWorldNone = [] { flow::OnWorldNone(); };
     net.onInvite = [](const std::string& code) {
         if (Net().IsHost())
-            ui::TheChat().AddSystem(Format(TR("Код для друга: %s. Скопировать его можно в окне F9.",
+            ui::TheChat().AddSystem(Format(TR("Código para tu amigo: %s. Puedes copiarlo en la ventana F9.",
                                               "Code for your friend: %s. You can copy it in the F9 window."),
                                            code.c_str()));
     };

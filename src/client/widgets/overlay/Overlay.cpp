@@ -28,10 +28,10 @@ void RenderOverlay() {
     // status line, bottom-right
     std::string line;
     if (net.Online()) {
-        line = Format(TR("SA:COOP · %s · %u мс", "SA:COOP · %s · %u ms"),
-                      net.IsHost() ? TR("хост", "host") : TR("напарник", "partner"), net.Rtt());
+        line = Format(TR("SA:COOP · %s · %u ms", "SA:COOP · %s · %u ms"),
+                      net.IsHost() ? TR("host", "host") : TR("compañero", "partner"), net.Rtt());
     } else if (frontend) {
-        line = TR("SA:COOP " COOP_VERSION_STR " · F9: совместная игра", "SA:COOP " COOP_VERSION_STR " · F9: co-op");
+        line = TR("SA:COOP " COOP_VERSION_STR " · F9: partida cooperativa", "SA:COOP " COOP_VERSION_STR " · F9: co-op");
     }
     if (!line.empty())
         g.Text(FONT_SMALL, g.Width() - 16 * s, g.Height() - g.LineHeight(FONT_SMALL) - 10 * s, line, 0xC0FFFFFF,
@@ -43,19 +43,19 @@ void RenderOverlay() {
     float boardBottom = 0.0f;
     contest::BoardView b;
     if (!frontend && !core::ConnectMenuVisible() && contest::Board(b)) {
-        const char* verdict = b.verdict == 1    ? TR("ПОБЕДА", "YOU WIN")
-                              : b.verdict == -1 ? TR("ПОРАЖЕНИЕ", "YOU LOSE")
-                              : b.verdict == 2  ? TR("НИЧЬЯ", "A DRAW")
+        const char* verdict = b.verdict == 1    ? TR("VICTORIA", "YOU WIN")
+                              : b.verdict == -1 ? TR("DERROTA", "YOU LOSE")
+                              : b.verdict == 2  ? TR("EMPATE", "A DRAW")
                                                 : nullptr;
         uint32_t verdictColor = b.verdict == 1 ? w::kSaGreen : b.verdict == -1 ? w::kSaRed : w::kSaBlue;
         // centred on top, up to 40% of the screen wide: its long texts wrap there. Moved right of the chat's column for
         // them, it stood off the middle, and kept clear of that column it looked squeezed (29.10). Drawn after the chat
         // (Core), it hides the ends of the chat's longest lines while it is there.
         float pad = 14 * s, gap = 4 * s, rowH = g.LineHeight(FONT_NORMAL) + gap, inner = std::max(g.Width() * 0.4f - 2 * pad, 200 * s);
-        std::vector<std::wstring> title{Utf8ToWide(Format(TR("Соревнование · %s", "Contest · %s"), b.title.c_str()))};
+        std::vector<std::wstring> title{Utf8ToWide(Format(TR("Competición · %s", "Contest · %s"), b.title.c_str()))};
         if (g.TextWidthW(FONT_MENU_SMALL, title[0]) > inner) {  // the activity on its own lines (a triathlon's long name)
             title = g.Wrap(FONT_MENU_SMALL, Utf8ToWide(b.title), inner);
-            title.insert(title.begin(), Utf8ToWide(TR("Соревнование", "Contest")));
+            title.insert(title.begin(), Utf8ToWide(TR("Competición", "Contest")));
         }
         std::vector<std::wstring> wait, how;
         if (!b.wait.empty()) wait = g.Wrap(FONT_SMALL, Utf8ToWide(b.wait), inner);

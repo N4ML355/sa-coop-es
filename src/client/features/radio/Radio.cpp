@@ -293,9 +293,9 @@ void PassengerUpdate() {
     } else if (!g_toldUserTracks) {
         g_toldUserTracks = true;
         ui::TheChat().AddSystem(Ref<uint16_t>(kUserTracksCount)
-                                    ? TR("Водитель слушает свою музыку, а у вас играет ваша.",
+                                    ? TR("El conductor escucha su música y tú la tuya.",
                                          "The driver listens to their own music, and yours plays for you.")
-                                    : TR("Водитель слушает свою музыку. Своей музыки у вас нет, и радио выключено.",
+                                    : TR("El conductor escucha su música. Tú no tienes la tuya, así que la radio está apagada.",
                                          "The driver listens to their own music. You have none of your own, so the radio is off."));
     }
     int8_t want = s.station;
@@ -377,7 +377,7 @@ void __fastcall HookCheckForStationRetune(void* radio, void* edx) {
     if (!RemoteDriver()) return g_origRetune(radio, edx);
     if ((Field<int32_t>(radio, kStationsListed) || Field<int32_t>(radio, kStationsListDown)) && !g_toldButtons) {
         g_toldButtons = true;
-        ui::TheChat().AddSystem(TR("Радио переключает водитель.", "The driver changes the radio station."));
+        ui::TheChat().AddSystem(TR("Quien cambia la radio es el conductor.", "The driver changes the radio station."));
     }
     Field<int32_t>(radio, kStationsListed) = Field<int32_t>(radio, kStationsListDown) = 0;
     Field<int32_t>(radio, kScriptRequest) = Field<int32_t>(radio, kMenuRequest) = -1;

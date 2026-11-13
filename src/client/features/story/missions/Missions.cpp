@@ -325,31 +325,31 @@ struct JobNames {
 };
 JobNames NamesOf(const std::string& name) {
     auto is = [&](const char* s) { return !_stricmp(name.c_str(), s); };
-    if (is("taxiodd")) return {TR("совместное задание в такси", "a joint taxi job"), TR("совместного задания в такси", "the joint taxi job")};
-    if (is("ambulan")) return {TR("совместное задание скорой", "a joint paramedic job"), TR("совместного задания скорой", "the joint paramedic job")};
+    if (is("taxiodd")) return {TR("un trabajo de taxi conjunto", "a joint taxi job"), TR("el trabajo de taxi conjunto", "the joint taxi job")};
+    if (is("ambulan")) return {TR("un trabajo de ambulancia conjunto", "a joint paramedic job"), TR("el trabajo de ambulancia conjunto", "the joint paramedic job")};
     if (is("firetru"))
-        return {TR("совместное задание пожарного", "a joint firefighter job"), TR("совместного задания пожарного", "the joint firefighter job")};
-    if (is("copcar")) return {TR("совместное задание полиции", "a joint vigilante job"), TR("совместного задания полиции", "the joint vigilante job")};
-    if (is("pimp")) return {TR("совместное задание сутенёра", "a joint pimp job"), TR("совместного задания сутенёра", "the joint pimp job")};
+        return {TR("un trabajo de bomberos conjunto", "a joint firefighter job"), TR("el trabajo de bomberos conjunto", "the joint firefighter job")};
+    if (is("copcar")) return {TR("un trabajo de policía conjunto", "a joint vigilante job"), TR("el trabajo de policía conjunto", "the joint vigilante job")};
+    if (is("pimp")) return {TR("un trabajo de chulo conjunto", "a joint pimp job"), TR("el trabajo de chulo conjunto", "the joint pimp job")};
     if (is("freight"))
-        return {TR("совместное задание на поезде", "a joint freight train job"), TR("совместного задания на поезде", "the joint freight train job")};
-    if (is("bcour")) return {TR("совместную доставку", "a joint courier job"), TR("совместной доставки", "the joint courier job")};
+        return {TR("un trabajo de tren de mercancías conjunto", "a joint freight train job"), TR("el trabajo de tren de mercancías conjunto", "the joint freight train job")};
+    if (is("bcour")) return {TR("un reparto conjunto", "a joint courier job"), TR("el reparto conjunto", "the joint courier job")};
     if (is("mtbiker"))
-        return {TR("совместный заезд на Чилиад", "a joint Mount Chiliad ride"), TR("совместного заезда на Чилиад", "the joint Mount Chiliad ride")};
-    if (is("stunt")) return {TR("совместные трюки", "joint stunts"), TR("совместных трюков", "the joint stunts")};
-    if (is("burgjb")) return {TR("совместное ограбление", "a joint burglary"), TR("совместного ограбления", "the joint burglary")};
+        return {TR("una bajada conjunta del Monte Chiliad", "a joint Mount Chiliad ride"), TR("la bajada conjunta del Monte Chiliad", "the joint Mount Chiliad ride")};
+    if (is("stunt")) return {TR("acrobacias conjuntas", "joint stunts"), TR("las acrobacias conjuntas", "the joint stunts")};
+    if (is("burgjb")) return {TR("un robo conjunto", "a joint burglary"), TR("el robo conjunto", "the joint burglary")};
     if (is("truck"))
-        return {TR("совместную грузоперевозку", "a joint trucking job"), TR("совместной грузоперевозки", "the joint trucking job")};
-    if (is("tria")) return {TR("совместный триатлон", "a joint triathlon"), TR("совместного триатлона", "the joint triathlon")};
-    if (is("kicksta")) return {TR("совместный Kickstart", "a joint Kickstart"), TR("совместного Kickstart", "the joint Kickstart")};
-    if (is("blood")) return {TR("совместный Blood Ring", "a joint Blood Ring"), TR("совместного Blood Ring", "the joint Blood Ring")};
-    if (is("quarry")) return {TR("совместную работу в карьере", "a joint quarry job"), TR("совместной работы в карьере", "the joint quarry job")};
+        return {TR("un transporte de carga conjunto", "a joint trucking job"), TR("el transporte de carga conjunto", "the joint trucking job")};
+    if (is("tria")) return {TR("un triatlón conjunto", "a joint triathlon"), TR("el triatlón conjunto", "the joint triathlon")};
+    if (is("kicksta")) return {TR("un Kickstart conjunto", "a joint Kickstart"), TR("el Kickstart conjunto", "the joint Kickstart")};
+    if (is("blood")) return {TR("un Blood Ring conjunto", "a joint Blood Ring"), TR("el Blood Ring conjunto", "the joint Blood Ring")};
+    if (is("quarry")) return {TR("un trabajo conjunto en la cantera", "a joint quarry job"), TR("el trabajo conjunto en la cantera", "the joint quarry job")};
     if (is("valet"))
-        return {TR("совместную смену парковщика", "a joint valet shift"), TR("совместной смены парковщика", "the joint valet shift")};
+        return {TR("un turno conjunto de aparcacoches", "a joint valet shift"), TR("el turno conjunto de aparcacoches", "the joint valet shift")};
     if (is("shrange"))
-        return {TR("совместную стрельбу в тире", "a joint shooting range round"),
-                TR("совместной стрельбы в тире", "the joint shooting range round")};
-    return {TR("совместную гонку", "a joint race"), TR("совместной гонки", "the joint race")};  // cprace
+        return {TR("una ronda conjunta en el polígono", "a joint shooting range round"),
+                TR("la ronda conjunta en el polígono", "the joint shooting range round")};
+    return {TR("una carrera conjunta", "a joint race"), TR("la carrera conjunta", "the joint race")};  // cprace
 }
 std::string JobTo(const std::string& name) { return SideJob(name) ? NamesOf(name).to : name; }
 std::string JobOf(const std::string& name) { return SideJob(name) ? NamesOf(name).of : name; }
@@ -357,78 +357,70 @@ std::string JobOf(const std::string& name) { return SideJob(name) ? NamesOf(name
 // and the one who called it (both take the other's name). Null for the rest.
 const char* JoinerHint(const std::string& name) {
     if (name == "taxiodd")
-        return TR("Рядом с игроком %s у вас будет своё такси, и подработка в нём начнётся сама. Ваши пассажиры появятся, когда вы "
-                  "отъедете подальше. Деньги за всех пассажиров получаете оба.",
+        return TR("Junto a %s tendrás tu propio taxi, y el trabajo empezará solo. Tus pasajeros aparecerán cuando te alejes un poco. Los dos cobráis todos los pasajes.",
                   "You get a taxi of your own next to %s, and its job starts by itself. Your fares turn up once you drive a bit "
                   "farther off. You both get the money for every fare.");
     if (name == "ambulan")
-        return TR("Рядом с игроком %s у вас будет своя скорая. Больные садятся к любому из вас: остановитесь рядом с больным и "
-                  "отвезите его в больницу.",
+        return TR("Junto a %s tendrás tu propia ambulancia. Los enfermos suben a cualquiera de las dos: para junto al enfermo y llévalo al hospital.",
                   "You get an ambulance of your own next to %s. The patients get into either one: stop next to a patient and take "
                   "them to hospital.");
     if (name == "firetru")
-        return TR("Рядом с игроком %s у вас будет своя пожарная машина. Тушите огонь вместе: потушенное вами засчитывается.",
+        return TR("Junto a %s tendrás tu propio camión de bomberos. Apagad el fuego juntos: lo que apagues cuenta.",
                   "You get a fire truck of your own next to %s. Put out the fires together: the ones you put out count.");
     if (name == "copcar")
-        return TR("Рядом с игроком %s у вас будет своя полицейская машина. Ловите преступников вместе: убитые вами засчитываются.",
+        return TR("Junto a %s tendrás tu propio coche de policía. Cazad a los criminales juntos: los que mates cuentan.",
                   "You get a police car of your own next to %s. Hunt the criminals together: the ones you kill count.");
     if (name == "burgjb")
-        return TR("Дома для ограбления открыты и для вас. Выносите вещи и кладите их у задних дверей фургона игрока %s (F): они "
-                  "засчитываются в общую добычу.",
+        return TR("Las casas para robar también están abiertas para ti. Saca cosas y déjalas junto a la puerta trasera de la furgoneta de %s (F): cuentan para el botín de ambos.",
                   "The burglary houses are open to you too. Carry things out and put them down at the back of %s's van (F): they "
                   "count for the loot of both.");
     if (name == "kicksta")
-        return TR("Вы окажетесь на стадионе рядом с игроком %s, и у вас будет свой мотоцикл. Короны, которые берёте вы, идут в общий счёт.",
+        return TR("Aparecerás en el estadio junto a %s, con tu propia moto. Las coronas que cojas suman para la puntuación de ambos.",
                   "You get to the stadium next to %s, on a bike of your own. The coronas you take count for the score of both.");
     if (name == "blood")
-        return TR("Вы окажетесь на арене рядом с игроком %s в такой же машине. Контрольные точки, до которых доезжаете вы, тоже "
-                  "добавляют время.",
+        return TR("Aparecerás en la arena junto a %s, en un coche igual al suyo. Los puntos de control que alcances también añaden tiempo.",
                   "You get to the arena next to %s in a car like theirs. The checkpoints you reach add time too.");
     if (name == "quarry")
-        return TR("Когда игрок %s сядет в бульдозер или самосвал, рядом с вами появится такой же. Засчитываются камни и бомбы, "
-                  "которые вы столкнёте бульдозером, и ваши удары по самосвалу подрывников. Самосвал с грузом не задевайте: груз "
-                  "упадёт или взорвётся.",
+        return TR("Cuando %s se suba a la bulldozer o al dumper, aparecerá otro igual a tu lado. Cuentan las rocas y bombas que empujes con tu bulldozer y tus embestidas al dumper de los explosivistas. No toques el dumper cargado: la carga caería o explotaría.",
                   "Once %s gets into the bulldozer or the dumper, you get one like it. The rocks and bombs you push with your "
                   "bulldozer count, and so do your rams on the bombers' dumper. Keep clear of the loaded dumper: its load falls off "
                   "or blows up.");
     if (name == "valet")
-        return TR("Машину гостя может отогнать любой из вас: остановите её на отмеченном месте, и она засчитается в смену игрока "
-                  "%s. Деньги за смену получаете оба.",
+        return TR("Cualquiera de los dos puede llevar el coche del cliente: aparca en la plaza marcada y contará para el turno de %s. Los dos cobráis el dinero del turno.",
                   "Either of you can park the guest's car: stop it on the marked bay, and it counts for %s's shift. You both get "
                   "the shift's money.");
     if (name == "shrange")
-        return TR("Вы встанете в кабинку тира рядом с игроком %s и получите то же оружие. Стреляйте по мишеням прямо перед "
-                  "кабинкой: ваши попадания идут в общий счёт.",
+        return TR("Estarás en la cabina del polígono junto a %s con la misma arma. Dispara a los blancos justo delante de la cabina: tus aciertos suman para ambos.",
                   "You stand in the range booth next to %s with the same gun. Shoot the targets right in front of the booth: "
                   "your hits count for both of you.");
     return nullptr;
 }
 const char* CallerHint(const std::string& name) {
     if (name == "burgjb")
-        return TR("%s тоже выносит вещи из домов и кладёт их в ваш фургон.", "%s carries things out of the houses into your van too.");
+        return TR("%s también saca cosas de las casas y las deja en tu furgoneta.", "%s carries things out of the houses into your van too.");
     if (name == "taxiodd")
-        return TR("%s получает своё такси и возит своих пассажиров: деньги за всех пассажиров получаете оба.",
+        return TR("%s tiene su propio taxi y lleva a sus propios pasajeros: los dos cobráis todos los pasajes.",
                   "%s gets their own taxi and drives their own fares: you both get the money for every fare.");
     if (name == "ambulan")
-        return TR("%s получает свою скорую: больные садятся к любому из вас.", "%s gets their own ambulance: the patients get into either one.");
+        return TR("%s tiene su propia ambulancia: los enfermos suben a cualquiera de los dos.", "%s gets their own ambulance: the patients get into either one.");
     if (name == "firetru")
-        return TR("%s получает свою пожарную машину и тушит огонь вместе с вами.", "%s gets their own fire truck and puts out the fires with you.");
+        return TR("%s tiene su propio camión de bomberos y apaga el fuego contigo.", "%s gets their own fire truck and puts out the fires with you.");
     if (name == "copcar")
-        return TR("%s получает свою полицейскую машину и ловит преступников вместе с вами.",
+        return TR("%s tiene su propio coche de policía y caza a los criminales contigo.",
                   "%s gets their own police car and hunts the criminals with you.");
     if (name == "kicksta")
-        return TR("%s получает свой мотоцикл и тоже собирает короны в ваш счёт.", "%s gets a bike of their own and takes coronas for your score too.");
+        return TR("%s tiene su propia moto y también junta coronas para vuestra puntuación.", "%s gets a bike of their own and takes coronas for your score too.");
     if (name == "blood")
-        return TR("%s получает такую же машину и тоже добавляет вам время на контрольных точках.",
+        return TR("%s tiene un coche igual al tuyo y también os añade tiempo en los puntos de control.",
                   "%s gets a car like yours and adds time at the checkpoints too.");
     if (name == "quarry")
-        return TR("%s получает такой же бульдозер или самосвал и толкает камни и бомбы вместе с вами.",
+        return TR("%s tiene una bulldozer o un dumper como el tuyo y empuja rocas y bombas contigo.",
                   "%s gets a bulldozer or a dumper like yours and pushes the rocks and bombs with you.");
     if (name == "valet")
-        return TR("%s тоже отгоняет машины гостей: они засчитываются в вашу смену. Не уходите от отеля, иначе смена закончится.",
+        return TR("%s también aparca los coches de los clientes: cuentan para vuestro turno. No te alejes del hotel, o el turno terminará.",
                   "%s parks the guests' cars too: they count for your shift. Do not leave the hotel, or the shift ends.");
     if (name == "shrange")
-        return TR("%s стреляет рядом с вами по вашим мишеням, и попадания идут в общий счёт.",
+        return TR("%s dispara a vuestros blancos a tu lado, y los aciertos suman para ambos.",
                   "%s shoots at your targets next to you, and the hits count for both of you.");
     return nullptr;
 }
@@ -1082,7 +1074,7 @@ void GunnerOn(CPlayerPed* me, int car) {
     memcpy(&p[2], &o.x, 4), memcpy(&p[3], &o.y, 4), memcpy(&p[4], &o.z, 4), p[5] = side, memcpy(&p[6], &g_gunner.range, 4);
     p[7] = g_gunner.weapon;
     SendPersonOnCar(true, p);
-    ui::TheChat().AddSystem(TR("Вы второй стрелок рядом с хостом. Клавиша посадки в машину снимет вас.",
+    ui::TheChat().AddSystem(TR("Eres el segundo artillero junto al host. La tecla de entrar al vehículo te baja.",
                                "You are the second gunner next to the host. The enter key takes you off."));
     LOGI("Second gunner: on the host's vehicle at %.2f,%.2f,%.2f side %d, weapon %d", o.x, o.y, o.z, side, g_gunner.weapon);
 }
@@ -1130,7 +1122,7 @@ void SharedLifeUpdate() {
         if (!s || !StoryMission(s)) continue;
         Field<uint8_t>(s, 0xD4) = 1;  // m_DoneDeathArrest
         Cmd(0x045C).Run();            // FAIL_CURRENT_MISSION
-        ui::TheChat().AddSystem(Format(TR("Игрок %s погиб: миссия провалена.", "%s died: mission failed."), Net().PeerName(id).c_str()));
+        ui::TheChat().AddSystem(Format(TR("%s murió: misión fallida.", "%s died: mission failed."), Net().PeerName(id).c_str()));
         LOGI("Shared life: player %d died, %.8s fails", id, Field<char[8]>(s, 0x08));
     }
 }
@@ -1166,7 +1158,7 @@ void __fastcall HookKillPlayer(void* info, void* edx) {
     if (const RemotePlayer* rp = s && StoryMission(s) ? LivingPartner(g_down.by) : nullptr) {
         if (!g_down.on) {
             g_down = {true, rp->id, NowMs(), 0};
-            ui::TheChat().AddSystem(TR("Вы погибли. Сейчас вы встанете рядом с напарником.", "You died. You will get up next to your partner."));
+            ui::TheChat().AddSystem(TR("Habéis muerto. Ahora aparecerás junto a tu compañero.", "You died. You will get up next to your partner."));
             LOGI("Down in the mission (%.8s): getting up beside player %d", Field<char[8]>(s, 0x08), rp->id);
         }
         return;
@@ -2162,7 +2154,7 @@ void HandleMissionWeapon(uint8_t from, Reader& r) {
         Cmd(0x048F).I(h).Run();  // REMOVE_ALL_CHAR_WEAPONS
         g_missionWeapons.clear();
         g_replaced.clear();  // nothing of ours to give back
-        ui::TheChat().AddSystem(TR("Вместе с CJ хоста вы тоже остались без оружия.", "Like the host's CJ, you lost all your weapons."));
+        ui::TheChat().AddSystem(TR("Como el CJ del host, te has quedado sin armas.", "Like the host's CJ, you lost all your weapons."));
         LOGI("The host's mission took all of CJ's weapons: ours too");
         return;
     }
@@ -4103,7 +4095,7 @@ void HandleMissionStart(uint8_t from, Reader& r) {
     std::string name = r.Str(16);
     if (!r.Ok() || from != Net().HostId() || Net().IsHost()) return;
     g_side.hostLeads = false;
-    if (!g_partnerMission) ui::TheChat().AddSystem(Format(TR("%s начал миссию.", "%s started a mission."), Net().PeerName(from).c_str()));
+    if (!g_partnerMission) ui::TheChat().AddSystem(Format(TR("%s empezó una misión.", "%s started a mission."), Net().PeerName(from).c_str()));
     g_partnerMission = true;
     g_hostMission = name;
     LOGI("Host mission started (%s)", name.c_str());
@@ -4149,7 +4141,7 @@ void PartnerMissionCleanup() {
 
 void HandleMissionEnd(uint8_t from, Reader&) {
     if (from != Net().HostId() || Net().IsHost()) return;
-    if (g_partnerMission) ui::TheChat().AddSystem(TR("Миссия закончилась.", "The mission is over."));
+    if (g_partnerMission) ui::TheChat().AddSystem(TR("La misión terminó.", "The mission is over."));
     g_partnerMission = false;
     g_partnerMissionEndedAt = NowMs();
     PartnerMissionCleanup();
@@ -4160,7 +4152,7 @@ void HandleReward(uint8_t from, Reader& r) {
     int32_t money = r.I32();
     if (!r.Ok() || from != Net().HostId() || Net().IsHost() || !core::IsPlayerReady() || !flow::InHostWorld() || money <= 0 || money > 10000000) return;
     PlayerInfos()[0].money += money;
-    ui::TheChat().AddSystem(Format(TR("Награда за миссию: $%d.", "Mission reward: $%d."), money));
+    ui::TheChat().AddSystem(Format(TR("Recompensa de la misión: $%d.", "Mission reward: $%d."), money));
 }
 
 // The destination markers drawn during the last frames. The other game draws them only within 1 s of the latest list
@@ -4235,7 +4227,7 @@ void ShowMissionMarks() {
 
 // ---------------------------------------------------------------- shared side activities: the call and its answers
 std::string OtherName() {
-    if (Net().Peers().size() > 1) return TR("напарников", "your partners");
+    if (Net().Peers().size() > 1) return TR("vuestros compañeros", "your partners");
     return Net().Peers().empty() ? std::string() : Net().PeerName(Net().Peers().begin()->first);
 }
 bool CanCall() {  // not from our own taxi job in the other's (Side::parallel)
@@ -4371,7 +4363,7 @@ void BoardSide() {
             HoldUntilFloor(at);
             Cmd(0x0173).I(GetPedRef(me)).F(b[3]).Run();  // SET_CHAR_HEADING
             g_side.boardUntil = 0;
-            ui::TheChat().AddSystem(Format(TR("Вы рядом с игроком %s.", "You are next to %s."), Net().PeerName(g_side.owner).c_str()));
+            ui::TheChat().AddSystem(Format(TR("Estás junto a %s.", "You are next to %s."), Net().PeerName(g_side.owner).c_str()));
             return;
         }
         return;
@@ -4405,11 +4397,11 @@ void BoardSide() {
     if (ride == Players::Ride::OwnVehicle && job == "taxiodd") g_side.taxiAt = NowMs() + 1500;
     std::string who = Net().PeerName(g_side.owner);
     if (ride == Players::Ride::Seat)
-        ui::TheChat().AddSystem(Format(TR("Вы в машине игрока %s.", "You are in %s's vehicle."), who.c_str()));
+        ui::TheChat().AddSystem(Format(TR("Estás en el vehículo de %s.", "You are in %s's vehicle."), who.c_str()));
     else if (ride == Players::Ride::OwnVehicle)
-        ui::TheChat().AddSystem(Format(TR("Вы за рулём такой же машины, как у игрока %s.", "You drive one like %s's."), who.c_str()));
+        ui::TheChat().AddSystem(Format(TR("Conduces un coche como el de %s.", "You drive one like %s's."), who.c_str()));
     else
-        ui::TheChat().AddSystem(Format(TR("Вы рядом с игроком %s.", "You are next to %s."), who.c_str()));
+        ui::TheChat().AddSystem(Format(TR("Estás junto a %s.", "You are next to %s."), who.c_str()));
 }
 
 // Joined a taxi job and seated at the wheel of a taxi of our own: our own job starts by itself, as R3 starts it at 2
@@ -4648,7 +4640,7 @@ void HandleSide(uint8_t from, Reader& r) {
         g_side.with.push_back(from), g_side.offered = false;
         ForgetSent();  // all it has now goes to the newcomer
         if (name == "kicksta" || name == "blood") contest::Drop();  // one score for both now
-        ui::TheChat().AddSystem(Format(TR("%s принимает приглашение на %s.", "%s accepts your invitation to %s."), who.c_str(),
+        ui::TheChat().AddSystem(Format(TR("%s acepta tu invitación a %s.", "%s accepts your invitation to %s."), who.c_str(),
                                        JobTo(name).c_str()));
         // what the one who joined is told, the one who called is too: it gets a vehicle of the job and works too
         if (const char* hint = CallerHint(name)) ui::TheChat().AddSystem(Format(hint, who.c_str()));
@@ -4656,16 +4648,16 @@ void HandleSide(uint8_t from, Reader& r) {
     } else if (op == SIDE_DECLINE) {
         if (name != g_side.name || !g_side.offered) return;
         g_side.offered = false;
-        ui::TheChat().AddSystem(Format(TR("%s отклоняет приглашение на %s.", "%s declines your invitation to %s."), who.c_str(),
+        ui::TheChat().AddSystem(Format(TR("%s rechaza tu invitación a %s.", "%s declines your invitation to %s."), who.c_str(),
                                        JobTo(name).c_str()));
     } else if (op == SIDE_END) {
         if (!SideJoined() || from != g_side.owner) return;
         DropJoined();
-        ui::TheChat().AddSystem(Format(TR("Конец %s.", "That is the end of %s."), JobOf(name).c_str()));
+        ui::TheChat().AddSystem(Format(TR("Fin de %s.", "That is the end of %s."), JobOf(name).c_str()));
         if (money > 0 && money <= 10000000) {
             PlayerInfos()[0].money += money;
             g_side.received += money;  // our own taxi job goes on: not its money
-            ui::TheChat().AddSystem(Format(TR("Награда за задание: $%d.", "Reward for the job: $%d."), money));
+            ui::TheChat().AddSystem(Format(TR("Recompensa del trabajo: $%d.", "Reward for the job: $%d."), money));
         }
         LOGI("%s's side activity over (%s), $%d", who.c_str(), name.c_str(), money);
     } else if (op == SIDE_DROP) {
@@ -4677,8 +4669,8 @@ void HandleSide(uint8_t from, Reader& r) {
         if ((!owner && !helper) || money <= 0 || money > 10000000) return;
         PlayerInfos()[0].money += money;
         g_side.received += money;
-        ui::TheChat().AddSystem(owner ? Format(TR("За задание: +$%d.", "For the job: +$%d."), money)
-                                      : Format(TR("За пассажиров игрока %s: +$%d.", "For %s's fares: +$%d."), who.c_str(), money));
+        ui::TheChat().AddSystem(owner ? Format(TR("Por el trabajo: +$%d.", "For the job: +$%d."), money)
+                                      : Format(TR("Por los pasajeros de %s: +$%d.", "For %s's fares: +$%d."), who.c_str(), money));
         LOGI("%s's side activity paid us $%d", who.c_str(), money);
     } else if (op == SIDE_RESYNC) {
         if (!SideHelps(from)) return;
@@ -4687,7 +4679,7 @@ void HandleSide(uint8_t from, Reader& r) {
     } else if (op == SIDE_LOOT) {
         if (!SideHelps(from)) return;
         if (int things = jobs::Stashed())
-            ui::TheChat().AddSystem(Format(TR("%s кладёт вещь в фургон. Вещей в фургоне: %d.", "%s puts a thing into the van. Things in it: %d."),
+            ui::TheChat().AddSystem(Format(TR("%s deja una cosa en la furgoneta. Cosas en la furgoneta: %d.", "%s puts a thing into the van. Things in it: %d."),
                                            who.c_str(), things));
     } else if (op == SIDE_TAKEN || op == SIDE_ALARM) {  // a joint burglary's house: the same in both games (Jobs.cpp)
         Vec3 p = r.Vec();
@@ -4703,7 +4695,7 @@ void HandleSide(uint8_t from, Reader& r) {
     } else if (op == SIDE_LEAVE) {
         if (!SideHelps(from)) return;
         std::erase(g_side.with, from);
-        ui::TheChat().AddSystem(Format(TR("%s выходит из %s.", "%s leaves %s."), who.c_str(), JobOf(name).c_str()));
+        ui::TheChat().AddSystem(Format(TR("%s sale de %s.", "%s leaves %s."), who.c_str(), JobOf(name).c_str()));
         LOGI("%s left our side activity (%s)", who.c_str(), name.c_str());
     }
 }
@@ -4857,7 +4849,7 @@ public:
 
     void OnSessionStart() override {
         if (!Net().IsHost())
-            ui::TheChat().AddSystem(TR("Сюжетные миссии запускает хост, а вы проходите их вместе с ним.",
+            ui::TheChat().AddSystem(TR("El host inicia las misiones de la historia, y las jugáis juntos.",
                                        "The host starts the story missions, and you play them together."));
     }
     void OnPeerLeave(uint8_t id) override {
@@ -5223,7 +5215,7 @@ std::string CutsceneSkipText(std::string& hint) {
     uint8_t me = Net().MyId();
     if (!g_skipOpen) {
         bool no = g_skipNo != 0xFF && g_skipNo != me && g_skipNoMs && NowMs() - g_skipNoMs < 3000;
-        return no ? Format(TR("%s хочет досмотреть", "%s wants to keep watching"), Net().PeerName(g_skipNo).c_str()) : "";
+        return no ? Format(TR("%s quiere seguir viendo", "%s wants to keep watching"), Net().PeerName(g_skipNo).c_str()) : "";
     }
     std::vector<uint8_t> players{me};
     for (auto& [id, peer] : Net().Peers())
@@ -5236,10 +5228,10 @@ std::string CutsceneSkipText(std::string& hint) {
         list += (list.empty() ? "" : ", ") + Net().PeerName(id);
         yesCount += g_skipYes.count(id) ? 1 : 0;
     }
-    if (g_skipYes.count(me)) return wait.empty() ? "" : Format(TR("Ждём ответа %s", "Waiting for %s"), wait.c_str());
-    hint = TR("Enter - пропустить, Esc - смотреть дальше", "Enter: skip, Esc: keep watching");
-    return Format(yesCount > 1 ? TR("%s хотят пропустить катсцену", "%s want to skip the cutscene")
-                               : TR("%s хочет пропустить катсцену", "%s wants to skip the cutscene"),
+    if (g_skipYes.count(me)) return wait.empty() ? "" : Format(TR("Esperando la respuesta de %s", "Waiting for %s"), wait.c_str());
+    hint = TR("Enter: saltar, Esc: seguir viendo", "Enter: skip, Esc: keep watching");
+    return Format(yesCount > 1 ? TR("%s quieren saltar la cinemática", "%s want to skip the cutscene")
+                               : TR("%s quiere saltar la cinemática", "%s wants to skip the cutscene"),
                   yes.c_str());
 }
 
@@ -5259,16 +5251,16 @@ std::string SideCallText(std::string& hint) {
     hint.clear();
     if (!Net().Online()) return "";
     if (g_side.inviteFrom != 0xFF) {
-        hint = TR("Y - да, N - нет", "Y: yes, N: no");
-        return Format(TR("%s зовёт вас на %s", "%s invites you to %s"), Net().PeerName(g_side.inviteFrom).c_str(),
+        hint = TR("Y: sí, N: no", "Y: yes, N: no");
+        return Format(TR("%s te invita a %s", "%s invites you to %s"), Net().PeerName(g_side.inviteFrom).c_str(),
                       JobTo(g_side.inviteName).c_str());
     }
     if (CanCall()) {  // a race or a triathlon may be a contest instead (Contest.cpp)
-        hint = contest::CanCall() ? TR("Y - позвать, U - соревноваться", "Y: invite, U: contest") : TR("Y - позвать", "Y: invite");
-        return Format(TR("Позвать %s на %s?", "Invite %s to %s?"), OtherName().c_str(), JobTo(g_side.name).c_str());
+        hint = contest::CanCall() ? TR("Y: invitar, U: competir", "Y: invite, U: contest") : TR("Y: invitar", "Y: invite");
+        return Format(TR("¿Invitar a %s a %s?", "Invite %s to %s?"), OtherName().c_str(), JobTo(g_side.name).c_str());
     }
     if (g_side.offered && !g_side.name.empty())
-        return Format(TR("Ждём ответа %s на приглашение", "Waiting for %s to answer"), OtherName().c_str());
+        return Format(TR("Esperando la respuesta de %s a la invitación", "Waiting for %s to answer"), OtherName().c_str());
     return jobs::LootText(hint);  // a thing in hand at the burglar's van
 }
 
@@ -5287,7 +5279,7 @@ bool SideCallKey(bool yes) {
             if (name != "freight")
                 g_side.boardUntil = NowMs() + (name == "quarry" ? 120000 : StadiumJob(name) ? 60000 : 15000), g_side.boardTryMs = 0;
             SendSide(SIDE_ACCEPT, from, name);
-            ui::TheChat().AddSystem(Format(TR("Вы приняли приглашение %s на %s.", "You accepted %s's invitation to %s."),
+            ui::TheChat().AddSystem(Format(TR("Aceptaste la invitación de %s a %s.", "You accepted %s's invitation to %s."),
                                            Net().PeerName(from).c_str(), JobTo(name).c_str()));
             // a vehicle of the job of our own next to the owner (BoardSide), and what to do with it
             if (const char* hint = JoinerHint(name)) ui::TheChat().AddSystem(Format(hint, Net().PeerName(from).c_str()));
@@ -5318,19 +5310,19 @@ std::string MissionWaitText(std::string& hint) {
     if (!Net().Online()) return "";
     if (Net().IsHost()) {
         bool many = Net().Peers().size() > 1;
-        if (g_waitSent) return many ? TR("Ждём напарников", "Waiting for your partners") : TR("Ждём напарника", "Waiting for your partner");
+        if (g_waitSent) return many ? TR("Esperando a los compañeros", "Waiting for your partners") : TR("Esperando al compañero", "Waiting for your partner");
         if (g_goalWaitSent)
-            return many ? TR("Ждём напарников у цели", "Waiting for your partners at the objective")
-                        : TR("Ждём напарника у цели", "Waiting for your partner at the objective");
+            return many ? TR("Esperando a los compañeros en el objetivo", "Waiting for your partners at the objective")
+                        : TR("Esperando al compañero en el objetivo", "Waiting for your partner at the objective");
         uint8_t id = PartnerCalling();
         if (id == 0xFF) return "";
-        hint = TR("Y - переместиться к маркеру, N - нет", "Y: go to the marker, N: no");
-        return Format(TR("%s ждёт вас у маркера миссии", "%s is waiting for you at the mission marker"), Net().PeerName(id).c_str());
+        hint = TR("Y: ir al marcador, N: no", "Y: go to the marker, N: no");
+        return Format(TR("%s te espera en el marcador de la misión", "%s is waiting for you at the mission marker"), Net().PeerName(id).c_str());
     }
     std::string host = Net().PeerName(Net().HostId());
-    if (g_hostWaits) return Format(TR("%s ждёт вас у маркера миссии", "%s is waiting for you at the mission marker"), host.c_str());
-    if (g_hostWaitsGoal) return Format(TR("%s ждёт вас у цели", "%s is waiting for you at the objective"), host.c_str());
-    if (g_atSent == PW_AT) return Format(TR("Ждём %s у маркера миссии", "Waiting for %s at the mission marker"), host.c_str());
+    if (g_hostWaits) return Format(TR("%s te espera en el marcador de la misión", "%s is waiting for you at the mission marker"), host.c_str());
+    if (g_hostWaitsGoal) return Format(TR("%s te espera en el objetivo", "%s is waiting for you at the objective"), host.c_str());
+    if (g_atSent == PW_AT) return Format(TR("Esperando a %s en el marcador de la misión", "Waiting for %s at the mission marker"), host.c_str());
     return "";
 }
 

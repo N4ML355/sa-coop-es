@@ -136,7 +136,7 @@ public:
         }
         if (m_audioOk < 0 && !m_audioOffTold) {
             m_audioOffTold = true;
-            ui::TheChat().AddError(TR("Голосовой чат выключен: звуковой драйвер Windows падает при открытии микрофона. Обновите драйвер звука.",
+            ui::TheChat().AddError(TR("El chat de voz está desactivado: el driver de sonido de Windows falla al abrir el micrófono. Actualiza el driver de audio.",
                                       "Voice chat is off: the Windows sound driver crashes when the microphone opens. Update the sound driver."));
         }
         PumpCapture();
@@ -153,7 +153,7 @@ public:
         auto& g = ui::Gfx();
         float s = g.Scale(), y = g.Height() * 0.62f;
         if (m_transmitting) {
-            g.Text(ui::FONT_SMALL, 24 * s, y, Format("{FF5050}%s{FFFFFF} %s", m_micIcon ? kMicIconUtf8 : "●", TR("Микрофон", "Mic")),
+            g.Text(ui::FONT_SMALL, 24 * s, y, Format("{FF5050}%s{FFFFFF} %s", m_micIcon ? kMicIconUtf8 : "●", TR("Micrófono", "Mic")),
                    0xFFFFFFFF, ui::TEXT_OUTLINE);
             y += g.LineHeight(ui::FONT_SMALL);
         }
@@ -377,7 +377,7 @@ private:
         }
         if (m_micFailed.exchange(false) && !m_micWarned) {
             m_micWarned = true;
-            ui::TheChat().AddError(TR("Не удалось открыть микрофон. Проверьте, что он подключён, а в Windows разрешён доступ к микрофону для классических приложений.",
+            ui::TheChat().AddError(TR("No se pudo abrir el micrófono. Comprueba que esté conectado y que Windows permita el acceso al micrófono a las aplicaciones de escritorio.",
                                       "Could not open the microphone. Check that it is plugged in and that Windows lets desktop apps use the microphone."));
         }
         std::deque<Frame> frames;
@@ -418,7 +418,7 @@ private:
         LOGI("Voice: %d frames sent, rms %.0f", m_txFrames, rms);
         if (rms < 1.0 && m_txFrames >= 100 && !m_silenceWarned) {
             m_silenceWarned = true;
-            ui::TheChat().AddError(TR("Микрофон передаёт тишину. Проверьте, что в Windows разрешён доступ к микрофону для классических приложений, а нужный микрофон выбран устройством записи по умолчанию.",
+            ui::TheChat().AddError(TR("El micrófono transmite silencio. Comprueba que Windows permita el acceso al micrófono a las aplicaciones de escritorio y que el micrófono correcto sea el dispositivo de grabación predeterminado.",
                                       "The microphone sends only silence. Check that Windows lets desktop apps use the microphone and that the right one is the default recording device."));
         }
         m_txFrames = 0;

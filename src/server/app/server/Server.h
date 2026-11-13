@@ -17,7 +17,7 @@ namespace coop::server {
 struct Config {
     std::string name = "SA:COOP server";
     std::string password;
-    std::string motd = "Добро пожаловать! Чтобы увидеть список команд, напишите /help.";
+    std::string motd = "¡Bienvenido! Para ver la lista de comandos, escribe /help.";
     bool friendlyFire = false;  // the players can hurt each other
     bool partnerTeleport = true;  // the partners may use /tp and /tphere
     bool sharedLife = false;      // a partner's death fails the host's story mission

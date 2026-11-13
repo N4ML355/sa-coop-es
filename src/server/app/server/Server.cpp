@@ -22,7 +22,7 @@ bool Server::Start(const Config& cfg) {
     m_cfg = cfg;
     if (m_cfg.maxPlayers < 1) m_cfg.maxPlayers = 1;
     if (m_cfg.maxPlayers > kMaxPlayers) {
-        LOGW("В max_players указано %d, но игра поддерживает только %d игроков. Мест будет %d.", m_cfg.maxPlayers, kMaxPlayers,
+        LOGW("En max_players hay %d, pero el juego solo admite %d jugadores. Habrá %d sitios.", m_cfg.maxPlayers, kMaxPlayers,
              kMaxPlayers);
         m_cfg.maxPlayers = kMaxPlayers;
     }
@@ -39,7 +39,7 @@ bool Server::Start(const Config& cfg) {
     // a couple of spare peers so that "server full" can be reported politely
     m_host = enet_host_create(&addr, (size_t)m_cfg.maxPlayers + 2, CH_COUNT, 0, 0);
     if (!m_host) {
-        LOGE("Не удалось открыть UDP-порт %u (занят другим процессом?)", m_cfg.port);
+        LOGE("No se pudo abrir el puerto UDP %u (¿ocupado por otro proceso?)", m_cfg.port);
         return false;
     }
     enet_host_compress_with_range_coder(m_host);
@@ -57,8 +57,8 @@ bool Server::Start(const Config& cfg) {
     }
 
     for (int i = 0; i < kMaxPlayers; ++i) m_players[i].id = (uint8_t)i;
-    LOGI("Сервер \"%s\" запущен на порту %u, мест: %d%s", m_cfg.name.c_str(), m_cfg.port, m_cfg.maxPlayers,
-         m_cfg.password.empty() ? "" : ", с паролем");
+    LOGI("Servidor \"%s\" en marcha en el puerto %u, sitios: %d%s", m_cfg.name.c_str(), m_cfg.port, m_cfg.maxPlayers,
+         m_cfg.password.empty() ? "" : ", con contraseña");
     m_running = true;
     return true;
 }
@@ -68,7 +68,7 @@ bool Server::LoadWorld(const std::wstring& path, const std::string& label) {
     if (!ReadFileBytes(path, data) || data.size() < 1024) return false;
     m_world = std::move(data);
     m_worldLabel = label;
-    LOGI("Сохранение мира загружено: %s (%u байт, crc %08X)", label.c_str(), (unsigned)m_world.size(),
+    LOGI("Guardado del mundo cargado: %s (%u bytes, crc %08X)", label.c_str(), (unsigned)m_world.size(),
          Crc32(m_world.data(), m_world.size()));
     return true;
 }
@@ -88,7 +88,7 @@ void Server::Run() {
         }
         for (auto& c : cmds) HandleCommand(nullptr, c);
         if (m_worldWantedTime && NowMs() - m_worldWantedTime > 10000) {
-            LOGW("Хост не прислал свежий мир за 10 с. Отправляю сохранённый");
+            LOGW("El host no envió un mundo fresco en 10 s. Envío el guardado");
             FlushWorldRequests(false);
         }
         if (NowMs() - m_lastPings > 2000) {
@@ -97,7 +97,7 @@ void Server::Run() {
             // drop peers that never sent HELLO
             for (auto& p : m_players)
                 if (p.used && !p.joined && NowMs() - p.connectTime > 10000)
-                    Kick(p, "клиент не прислал приветствие", "the client sent no greeting");
+                    Kick(p, "el cliente no envió el saludo", "the client sent no greeting");
         }
     }
     for (auto& p : m_players)
@@ -108,7 +108,7 @@ void Server::Run() {
     m_host = nullptr;
     net::Shutdown();
     WaitProfileWrites();  // the last profiles reach the disk before the process ends
-    LOGI("Сервер остановлен");
+    LOGI("Servidor detenido");
 }
 
 void Server::QueueConsoleCommand(const std::string& line) {
@@ -151,9 +151,9 @@ void Server::OnConnect(ENetPeer* peer) {
             break;
         }
     if (!slot) {
-        LOGW("Отказ %s: сервер заполнен", ip);
+        LOGW("Rechazo de %s: servidor lleno", ip);
         Writer w(S_REJECT);
-        w.Str("на сервере нет свободных мест");
+        w.Str("no hay sitios libres en el servidor");
         w.Str("the server is full");
         net::Send(peer, CH_RELIABLE, w);
         enet_peer_disconnect_later(peer, 0);
@@ -167,7 +167,7 @@ void Server::OnConnect(ENetPeer* peer) {
     slot->connectTime = NowMs();
     peer->data = slot;
     enet_peer_timeout(peer, 0, 15000, 20000);  // as the client's: a lossy line dropped players now and then
-    LOGI("Подключение от %s (слот %d)", ip, id);
+    LOGI("Conexión de %s (slot %d)", ip, id);
 }
 
 void Server::OnDisconnect(ENetPeer* peer, bool timeout) {
@@ -190,14 +190,14 @@ void Server::Leave(Player& p, LeaveReason why, const std::string& reason) {
     Broadcast(CH_RELIABLE, w);
     std::string msg, en;
     if (why == LEAVE_KICKED) {
-        LOGI("%s (%d) выгнан%s%s", name.c_str(), id, reason.empty() ? "" : ": ", reason.c_str());
-        msg = reason.empty() ? Format("%s выгнан с сервера.", name.c_str())
-                             : Format("%s выгнан с сервера: %s.", name.c_str(), reason.c_str());
+        LOGI("%s (%d) expulsado%s%s", name.c_str(), id, reason.empty() ? "" : ": ", reason.c_str());
+        msg = reason.empty() ? Format("%s fue expulsado del servidor.", name.c_str())
+                             : Format("%s fue expulsado del servidor: %s.", name.c_str(), reason.c_str());
         en = reason.empty() ? Format("%s was kicked from the server.", name.c_str())
                             : Format("%s was kicked from the server: %s.", name.c_str(), reason.c_str());
     } else {
-        LOGI("%s (%d) отключился%s", name.c_str(), id, why == LEAVE_TIMEOUT ? " (таймаут)" : "");
-        msg = Format(why == LEAVE_TIMEOUT ? "%s потерял связь с сервером." : "%s вышел из игры.", name.c_str());
+        LOGI("%s (%d) se desconectó%s", name.c_str(), id, why == LEAVE_TIMEOUT ? " (tiempo agotado)" : "");
+        msg = Format(why == LEAVE_TIMEOUT ? "%s perdió la conexión con el servidor." : "%s salió de la partida.", name.c_str());
         en = Format(why == LEAVE_TIMEOUT ? "%s lost connection to the server." : "%s left the game.", name.c_str());
     }
     SendChat(nullptr, kServerId, why == LEAVE_KICKED ? kColorServer : kColorInfo, msg, en);
@@ -228,7 +228,7 @@ void Server::OnPacket(ENetPeer* peer, uint8_t channel, const uint8_t* data, size
             uint32_t game = r.U32();
             // sent before the host's switch reached that partner: it belongs to the other game
             if (r.Ok() && game == m_gameId) SaveProfile(*p, blob);
-            else if (r.Ok()) LOGI("Профиль %s от другой игры хоста не записан", p->name.c_str());
+            else if (r.Ok()) LOGI("El perfil de %s es de otra partida del host y no se guardó", p->name.c_str());
             break;
         }
         case C_WORLD_BEGIN:
@@ -274,7 +274,7 @@ void Server::OnPacket(ENetPeer* peer, uint8_t channel, const uint8_t* data, size
             break;
         }
         default:
-            LOGW("Неизвестное сообщение %u от %s", id, p->name.c_str());
+            LOGW("Mensaje desconocido %u de %s", id, p->name.c_str());
             break;
     }
 }
@@ -282,7 +282,7 @@ void Server::OnPacket(ENetPeer* peer, uint8_t channel, const uint8_t* data, size
 void Server::HandleHello(Player& p, Reader& r) {
     Hello h;
     auto reject = [&](const std::string& why, const std::string& en) {
-        LOGW("Отказ \"%s\": %s", h.name.c_str(), why.c_str());
+        LOGW("Rechazo de \"%s\": %s", h.name.c_str(), why.c_str());
         Writer w(S_REJECT);
         w.Str(why);
         w.Str(en);
@@ -293,30 +293,30 @@ void Server::HandleHello(Player& p, Reader& r) {
     // the version comes first in every hello: an older client's shorter one was told "damaged data" instead
     bool read = h.Read(r);
     if (h.protocol != 0 && h.protocol != kProtocolVersion)
-        return reject(Format("у вас другая версия мода (у сервера %u, у вас %u). Версия должна быть одинаковой у обоих",
+        return reject(Format("tu versión del mod es distinta (el servidor tiene %u, tú %u). La versión tiene que ser la misma en ambos",
                              kProtocolVersion, h.protocol),
                       Format("your version of the mod differs (the server has %u, you have %u). Both players need the "
                              "same version", kProtocolVersion, h.protocol));
-    if (!read) return reject("клиент прислал повреждённые данные", "the client sent damaged data");
+    if (!read) return reject("el cliente envió datos dañados", "the client sent damaged data");
     std::string name = SanitizeNickname(h.name);
     if (name.size() < 2)
-        return reject("в нике должно быть от 2 до 20 символов (буквы, цифры, знаки _-.[])",
+        return reject("el nick necesita de 2 a 20 caracteres (letras, números, signos _-.[])",
                       "a nickname needs 2 to 20 characters (letters, digits, _-.[])");
     if (ReservedFileName(name))  // the profile is a file named after it: profiles\con.bin is a device on Windows 10
-        return reject("такой ник занят системой Windows, выберите другой", "this nickname is reserved by Windows, pick another one");
+        return reject("ese nick lo usa Windows, elige otro", "this nickname is reserved by Windows, pick another one");
     if (Player* old = FindByName(name)) {
         // the same player again while its old connection has not timed out (its game crashed, the line dropped): the
         // old one goes when it has been silent for 3 s (ENet pings a live game twice a second)
         enet_uint32 silent = old->peer ? m_host->serviceTime - old->peer->lastReceiveTime : 0;  // ENet's clock, wraps
         if (silent < 3000 || silent >= 0x80000000u)
-            return reject("игрок с таким ником уже на сервере", "a player with this nickname is already here");
+            return reject("ya hay un jugador con ese nick en el servidor", "a player with this nickname is already here");
         ENetPeer* ghost = old->peer;
-        LOGI("%s подключается снова: старое соединение закрыто", name.c_str());
+        LOGI("%s se conecta de nuevo: la conexión antigua se cerró", name.c_str());
         Leave(*old, LEAVE_TIMEOUT);
         enet_peer_reset(ghost);
     }
-    if (JoinedCount() >= m_cfg.maxPlayers) return reject("на сервере нет свободных мест", "the server is full");
-    if (!m_cfg.password.empty() && h.password != m_cfg.password) return reject("неверный пароль", "wrong password");
+    if (JoinedCount() >= m_cfg.maxPlayers) return reject("no hay sitios libres en el servidor", "the server is full");
+    if (!m_cfg.password.empty() && h.password != m_cfg.password) return reject("contraseña incorrecta", "wrong password");
 
     p.name = name;
     p.joined = true;
@@ -357,8 +357,8 @@ void Server::HandleHello(Player& p, Reader& r) {
 
     SendProfile(p);
     SendInvite(&p);
-    LOGI("%s вошёл как игрок %d%s (версия %s)", p.name.c_str(), p.id, p.isHost ? " [ХОСТ]" : "", h.version.c_str());
-    SendChat(nullptr, kServerId, kColorInfo, Format("%s зашёл в игру%s.", p.name.c_str(), p.isHost ? " (хост)" : ""),
+    LOGI("%s entró como jugador %d%s (versión %s)", p.name.c_str(), p.id, p.isHost ? " [HOST]" : "", h.version.c_str());
+    SendChat(nullptr, kServerId, kColorInfo, Format("%s entró en la partida%s.", p.name.c_str(), p.isHost ? " (host)" : ""),
              Format("%s joined the game%s.", p.name.c_str(), p.isHost ? " (host)" : ""));
     // with a reserved host nickname the role waits for that player
     if (wel.hostId == 255 && !p.isHost && m_cfg.hostName.empty()) EnsureHost();
@@ -397,59 +397,59 @@ void Server::HandleCommand(Player* p, const std::string& text) {
     bool admin = !p || p->isHost;
 
     if (cmd == "help" || cmd == "?") {
-        reply(kColorServer, "Команды: /players, /pm <id> <текст>, /me <действие>",
+        reply(kColorServer, "Comandos: /players, /pm <id> <texto>, /me <acción>",
               "Commands: /players, /pm <id> <text>, /me <action>");
         if (admin)
-            reply(kColorServer, "Для хоста: /kick <ник или номер> [причина], /say <текст>",
+            reply(kColorServer, "Para el host: /kick <nick o número> [motivo], /say <texto>",
                   "For the host: /kick <nickname or number> [reason], /say <text>");
         if ((admin || m_cfg.partnerTeleport) && m_cfg.maxPlayers > 2)
-            reply(kColorServer, "В игре: /tp <номер> (переместиться к игроку), /tphere <номер> (позвать игрока к себе). Номера видны в окне F2. Игрок отвечает Y или N",
+            reply(kColorServer, "En la partida: /tp <número> (ir donde el jugador), /tphere <número> (traer al jugador a tu lado). Los números se ven en la ventana F2. El jugador responde Y o N",
                   "In the game: /tp <number> (go to a player), /tphere <number> (bring a player to you). The F2 window shows the numbers. The player answers Y or N");
         else if (admin || m_cfg.partnerTeleport)
-            reply(kColorServer, "В игре: /tp (переместиться к напарнику), /tphere (позвать напарника к себе). Напарник отвечает Y или N",
+            reply(kColorServer, "En la partida: /tp (ir donde el compañero), /tphere (traer al compañero a tu lado). El compañero responde Y o N",
                   "In the game: /tp (go to your partner), /tphere (bring your partner to you). Your partner answers Y or N");
-        reply(kColorServer, "F2: игроки, у кого сколько денег, перевод денег", "F2: the players, their money, giving money");
+        reply(kColorServer, "F2: jugadores, dinero de cada uno, transferencias de dinero", "F2: the players, their money, giving money");
     } else if (cmd == "players" || cmd == "status") {
         for (auto& o : m_players) {
             if (!o.joined) continue;
-            static const char* st[] = {"в меню", "загрузка", "в игре", "пауза"};
+            static const char* st[] = {"en menú", "cargando", "en partida", "pausa"};
             static const char* stEn[] = {"in the menu", "loading", "in the game", "paused"};
             int s = o.status < 4 ? o.status : 0;
             uint32_t ping = o.peer ? o.peer->roundTripTime : 0;
-            reply(kColorInfo, Format("[%d] %s%s, пинг %u мс, %s", o.id, o.name.c_str(), o.isHost ? " (хост)" : "", ping, st[s]),
+            reply(kColorInfo, Format("[%d] %s%s, ping %u ms, %s", o.id, o.name.c_str(), o.isHost ? " (host)" : "", ping, st[s]),
                   Format("[%d] %s%s, ping %u ms, %s", o.id, o.name.c_str(), o.isHost ? " (host)" : "", ping, stEn[s]));
         }
     } else if (cmd == "pm" && parts.size() >= 3 && p) {
         Player* to = FindById(atoi(parts[1].c_str()));
         std::string msg = rest.size() > parts[1].size() ? Trim(rest.substr(parts[1].size())) : std::string();
-        if (!to || !to->joined) return reply(kColorError, "Нет такого игрока.", "There is no such player.");
-        SendChat(to, kServerId, 0xFFFF80FF, Format("[ЛС от %s] %s", p->name.c_str(), msg.c_str()),
+        if (!to || !to->joined) return reply(kColorError, "No existe ese jugador.", "There is no such player.");
+        SendChat(to, kServerId, 0xFFFF80FF, Format("[MP de %s] %s", p->name.c_str(), msg.c_str()),
                  Format("[PM from %s] %s", p->name.c_str(), msg.c_str()));
-        reply(0xFFFF80FF, Format("[ЛС для %s] %s", to->name.c_str(), msg.c_str()),
+        reply(0xFFFF80FF, Format("[MP para %s] %s", to->name.c_str(), msg.c_str()),
               Format("[PM to %s] %s", to->name.c_str(), msg.c_str()));
     } else if (cmd == "me" && p && !rest.empty()) {
         SendChat(nullptr, kServerId, 0xC8A0FFFF, Format("* %s %s", p->name.c_str(), rest.c_str()));
     } else if (cmd == "kick") {
-        if (!admin) return reply(kColorError, "Выгнать игрока может только хост.", "Only the host can kick players.");
+        if (!admin) return reply(kColorError, "Solo el host puede expulsar a un jugador.", "Only the host can kick players.");
         if (parts.size() < 2)
-            return reply(kColorError, "Укажите игрока: /kick <ник или номер> [причина].",
+            return reply(kColorError, "Indica el jugador: /kick <nick o número> [motivo].",
                          "Name the player: /kick <nickname or number> [reason].");
         // the nickname is what the player list shows, the number comes from /players
         Player* t = FindByName(parts[1]);
         if (!t && parts[1].find_first_not_of("0123456789") == std::string::npos) t = FindById(atoi(parts[1].c_str()));
-        if (!t || !t->joined) return reply(kColorError, "Нет такого игрока.", "There is no such player.");
-        if (t == p) return reply(kColorError, "Себя выгнать нельзя.", "You cannot kick yourself.");
+        if (!t || !t->joined) return reply(kColorError, "No existe ese jugador.", "There is no such player.");
+        if (t == p) return reply(kColorError, "No puedes expulsarte a ti mismo.", "You cannot kick yourself.");
         std::string reason = Trim(rest.substr(parts[1].size()));
         while (!reason.empty() && reason.back() == '.') reason.pop_back();  // the message adds its own period
         Kick(*t, reason);
     } else if (cmd == "say" && admin && !rest.empty()) {
-        SendChat(nullptr, kServerId, kColorServer, "[Сервер] " + rest, "[Server] " + rest);
+        SendChat(nullptr, kServerId, kColorServer, "[Servidor] " + rest, "[Server] " + rest);
     } else if (cmd == "quit" && !p) {
         Stop();
     } else if (cmd == "tp" || cmd == "tphere" || cmd == "voice" || cmd == "save" || cmd == "skin") {
         // handled by the game client locally; nothing to do on the server
     } else {
-        reply(kColorError, "Такой команды нет. Чтобы увидеть список команд, напишите /help.",
+        reply(kColorError, "Ese comando no existe. Para ver la lista de comandos, escribe /help.",
               "There is no such command. Type /help to see the commands.");
     }
 }
@@ -479,12 +479,12 @@ void Server::HandleWorldEnd(Player& p) {
     if (p.upload.empty()) return;
     uint32_t crc = Crc32(p.upload.data(), p.upload.size());
     if (crc != p.uploadCrc) {
-        LOGW("Сохранение мира от %s повреждено (crc %08X != %08X)", p.name.c_str(), crc, p.uploadCrc);
+        LOGW("El guardado del mundo de %s está dañado (crc %08X != %08X)", p.name.c_str(), crc, p.uploadCrc);
     } else {
         m_world.swap(p.upload);
         m_worldLabel = p.uploadLabel;
         WriteFileBytes(WorldPath(), m_world.data(), m_world.size(), false);  // the network thread: no wait for the disk
-        LOGI("Хост %s обновил сохранение мира: %s (%u байт)", p.name.c_str(), m_worldLabel.c_str(),
+        LOGI("El host %s actualizó el guardado del mundo: %s (%u bytes)", p.name.c_str(), m_worldLabel.c_str(),
              (unsigned)m_world.size());
         m_prologue = false;
         // partners who joined after the prologue in a new game of their own switch to the host's world now, and after
@@ -511,7 +511,7 @@ void Server::HostStartedNewGame() {
         m_world.clear();
         m_worldLabel.clear();
         DeleteFileW(WorldPath().c_str());
-        LOGI("Хост начал новую игру: сохранённый мир устарел и удалён");
+        LOGI("El host empezó una partida nueva: el mundo guardado quedó obsoleto y se borró");
     }
     m_prologue = true;
     m_worldWantedTime = 0;
@@ -530,7 +530,7 @@ void Server::SwitchGame(uint32_t game) {
     if (game == m_gameId) return;
     WaitProfileWrites();  // the other game's profile queued now would be read back half written
     m_gameId = game;
-    LOGI("Хост играет игру %08X: профили напарников из её папки", game);
+    LOGI("El host juega la partida %08X: perfiles de los compañeros desde su carpeta", game);
     for (auto& o : m_players)
         if (o.joined && !o.isHost) SendProfile(o);
 }
@@ -552,7 +552,7 @@ void Server::FollowersJoin() {
             Writer n(S_WORLD_NEWGAME);
             net::Send(w->peer, CH_BULK, n);
             w->follower = true;
-            LOGI("Игрок %s присоединяется к хосту после пролога", w->name.c_str());
+            LOGI("El jugador %s se une al host después del prólogo", w->name.c_str());
         }
 }
 
@@ -578,7 +578,7 @@ void Server::RequestWorld(Player& p) {
             net::Send(host->peer, CH_RELIABLE, w);
             m_worldWantedTime = NowMs();
         }
-        SendChat(&p, kServerId, kColorInfo, "Хост сохраняет мир. Подождите...", "The host is saving the world. Please wait...");
+        SendChat(&p, kServerId, kColorInfo, "El host está guardando el mundo. Espera...", "The host is saving the world. Please wait...");
         return;
     }
     // Nothing to send yet, or a host still in the menu: wait until the host loads a game and uploads it. The world
@@ -587,7 +587,7 @@ void Server::RequestWorld(Player& p) {
         m_worldWaiters.push_back(p.id);
         Writer w(S_WORLD_NONE);
         net::Send(p.peer, CH_BULK, w);
-        SendChat(&p, kServerId, kColorInfo, "Хост ещё не загрузил игру. Ждём...", "The host has not loaded a game yet. Waiting...");
+        SendChat(&p, kServerId, kColorInfo, "El host aún no cargó la partida. Esperando...", "The host has not loaded a game yet. Waiting...");
         return;
     }
     SendWorld(p);
@@ -631,7 +631,7 @@ void Server::SendWorld(Player& p) {
     }
     Writer e(S_WORLD_END);
     net::Send(p.peer, CH_BULK, e);
-    LOGI("Отправлено сохранение мира игроку %s (%u байт)", p.name.c_str(), (unsigned)m_world.size());
+    LOGI("Guardado del mundo enviado a %s (%u bytes)", p.name.c_str(), (unsigned)m_world.size());
 }
 
 // game 0 (a save from before 0.3.3, or one the host never saved with the mod) keeps the old place: the profiles folder
@@ -685,7 +685,7 @@ void Server::WriteProfiles() {
             m_profileWrites.erase(it);
         }
         EnsureDirectory(path.substr(0, path.rfind(L'\\')));
-        if (!WriteFileBytes(path, data.data(), data.size())) LOGW("Не удалось записать профиль %s", WideToUtf8(path).c_str());
+        if (!WriteFileBytes(path, data.data(), data.size())) LOGW("No se pudo escribir el perfil de %s", WideToUtf8(path).c_str());
     }
 }
 
@@ -756,9 +756,9 @@ void Server::EnsureHost() {
         Writer w(S_HOST_CHANGED);
         w.U8(o.id);
         Broadcast(CH_RELIABLE, w);
-        SendChat(nullptr, kServerId, kColorServer, Format("%s теперь хост.", o.name.c_str()),
+        SendChat(nullptr, kServerId, kColorServer, Format("%s ahora es el host.", o.name.c_str()),
                  Format("%s is the host now.", o.name.c_str()));
-        LOGI("Новый хост: %s", o.name.c_str());
+        LOGI("Nuevo host: %s", o.name.c_str());
         return;
     }
 }

@@ -103,10 +103,10 @@ void LetServerThroughFirewall(const std::wstring& exe) {
                                                 : state == firewall::State::NoRule  ? "no rule for it"
                                                                                     : "not readable");
     if ((state != firewall::State::Blocked && state != firewall::State::NoRule) || !Cfg().firewallPrompt) return;
-    ui::TheChat().AddSystem(TR("Брандмауэр Windows не пропускает друзей к серверу. Подтвердите запрос Windows, и мод разрешит coop-server.exe.",
+    ui::TheChat().AddSystem(TR("El Firewall de Windows no deja entrar a tus amigos al servidor. Acepta la ventana de Windows y el mod permitirá coop-server.exe.",
                                "Windows Firewall keeps friends from the server. Confirm the Windows prompt and the mod will allow coop-server.exe."));
     if (!firewall::AllowElevated(exe))
-        ui::TheChat().AddError(TR("Без этого разрешения друг не подключится. Разрешите coop-server.exe в брандмауэре Windows вручную.",
+        ui::TheChat().AddError(TR("Sin ese permiso tu amigo no podrá conectarse. Permite coop-server.exe en el Firewall de Windows manualmente.",
                                   "Without it your friend cannot connect. Allow coop-server.exe in Windows Firewall yourself."));
 }
 
@@ -114,24 +114,21 @@ void LetServerThroughFirewall(const std::wstring& exe) {
 // App Control, which runs no program without a digital signature (error 4551 in a player's report).
 std::string StartError(DWORD err) {
     if (err == ERROR_VIRUS_INFECTED || err == ERROR_VIRUS_DELETED || err == ERROR_ACCESS_DENIED)
-        return Format(TR("Антивирус не дал запустить coop-server.exe (ошибка %lu). Добавьте папку игры в исключения антивируса.",
+        return Format(TR("El antivirus impidió iniciar coop-server.exe (error %lu). Añade la carpeta del juego a las exclusiones del antivirus.",
                          "An antivirus kept coop-server.exe from starting (error %lu). Add the game folder to the antivirus exclusions."),
                       err);
     if (err >= 4550 && err <= 4583)
-        return Format(TR("Windows не дал запустить сервер (ошибка %lu). Интеллектуальное управление приложениями не пускает "
-                         "программы без цифровой подписи, а у coop-server.exe её нет. К другу можно подключиться и так: для "
-                         "этого сервер не нужен.",
+        return Format(TR("Windows impidió iniciar el servidor (error %lu). El Control de aplicaciones inteligente no ejecuta programas sin firma digital, y coop-server.exe no la tiene. Aun así puedes conectarte a tu amigo: para eso no hace falta el servidor.",
                          "Windows kept the server from starting (error %lu). Smart App Control runs no program without a "
                          "digital signature, and coop-server.exe has none. You can still join a friend: that needs no server."),
                       err);
     if (err == ERROR_ACCESS_DISABLED_BY_POLICY)
-        return Format(TR("Запуск coop-server.exe запрещён правилами Windows (ошибка %lu): групповой политикой, AppLocker или "
-                         "родительским контролем.",
+        return Format(TR("Las reglas de Windows impiden iniciar coop-server.exe (error %lu): una directiva de grupo, AppLocker o el control parental.",
                          "Windows rules forbid starting coop-server.exe (error %lu): a group policy, AppLocker or parental "
                          "controls."),
                       err);
     if (err == ERROR_FILE_NOT_FOUND || err == ERROR_PATH_NOT_FOUND || err == ERROR_BAD_EXE_FORMAT)
-        return Format(TR("Файл coop\\coop-server.exe пропал или повреждён (ошибка %lu). Распакуйте архив мода заново.",
+        return Format(TR("El archivo coop\\coop-server.exe falta o está dañado (error %lu). Descomprime el archivo del mod de nuevo.",
                          "The file coop\\coop-server.exe is missing or damaged (error %lu). Unpack the mod again."),
                       err);
     wchar_t* text = nullptr;
@@ -139,16 +136,15 @@ std::string StartError(DWORD err) {
                    (wchar_t*)&text, 0, nullptr);
     std::string why = text ? Trim(WideToUtf8(text)) : std::string();
     if (text) LocalFree(text);
-    if (why.empty()) return Format(TR("Не удалось запустить сервер (ошибка %lu).", "Could not start the server (error %lu)."), err);
-    return Format(TR("Не удалось запустить сервер (ошибка %lu: %s).", "Could not start the server (error %lu: %s)."), err, why.c_str());
+    if (why.empty()) return Format(TR("No se pudo iniciar el servidor (error %lu).", "Could not start the server (error %lu)."), err);
+    return Format(TR("No se pudo iniciar el servidor (error %lu: %s).", "Could not start the server (error %lu: %s)."), err, why.c_str());
 }
 
 bool StartServerProcess(const std::wstring& worldPath, bool newGame) {
     auto& cfg = Cfg();
     std::wstring exe = cfg.coopDir + L"coop-server.exe";
     if (!FileExists(exe)) {
-        Fail(TR("Нет файла coop\\coop-server.exe. Скорее всего, его удалил антивирус: добавьте папку игры в исключения "
-                "антивируса и распакуйте архив мода заново.",
+        Fail(TR("Falta el archivo coop\\coop-server.exe. Lo más probable es que el antivirus lo haya borrado: añade la carpeta del juego a las exclusiones del antivirus y descomprime el archivo del mod de nuevo.",
                 "The file coop\\coop-server.exe is missing. Most likely an antivirus removed it: add the game folder to the "
                 "antivirus exclusions and unpack the mod again."));
         return false;
@@ -224,20 +220,20 @@ void OnOnline() {
     auto& net = Net();
     if (net.IsHost()) {
         if (g_hostSlot > 0 && !core::IsInGame()) {
-            ui::TheChat().AddSystem(Format(TR("Загружаем сохранение из слота %d...", "Loading the save from slot %d..."), g_hostSlot));
+            ui::TheChat().AddSystem(Format(TR("Cargando la partida guardada del slot %d...", "Loading the save from slot %d..."), g_hostSlot));
             if (!core::LoadSaveFile(core::SlotPath(g_hostSlot))) {
-                Fail(Format(TR("Не удалось загрузить сохранение из слота %d.", "Could not load the save from slot %d."), g_hostSlot));
+                Fail(Format(TR("No se pudo cargar la partida guardada del slot %d.", "Could not load the save from slot %d."), g_hostSlot));
                 return;
             }
             SetPhase(Phase::LoadingWorld);
         } else if (g_hostSlot < 0 && !core::IsInGame()) {
-            ui::TheChat().AddSystem(TR("Сервер создан. Начинаем новую игру...", "The server is up. Starting a new game..."));
+            ui::TheChat().AddSystem(TR("Servidor creado. Empezamos una partida nueva...", "The server is up. Starting a new game..."));
             core::StartNewGame();
             SetPhase(Phase::LoadingWorld);
         } else {
             SetPhase(core::IsInGame() ? Phase::Playing : Phase::Idle);
             if (!core::IsInGame())
-                ui::TheChat().AddSystem(TR("Сервер создан. Начните новую игру или загрузите сохранение.",
+                ui::TheChat().AddSystem(TR("Servidor creado. Empieza una partida nueva o carga una guardada.",
                                            "The server is up. Start a new game or load a save."));
             else g_worldUploadPending = true;  // give the server a fresh world
         }
@@ -246,7 +242,7 @@ void OnOnline() {
         // what was waiting from a session that dropped is older than the world asked for now (it was loaded over it)
         g_pendingWorld.clear();
         g_hasSpot = false;
-        ui::TheChat().AddSystem(TR("Запрашиваем мир у хоста...", "Asking the host for the world..."));
+        ui::TheChat().AddSystem(TR("Pidiendo el mundo al host...", "Asking the host for the world..."));
         Writer w(C_WORLD_REQUEST);
         net.Send(CH_BULK, w);
         SetPhase(Phase::WaitingWorld);
@@ -260,7 +256,7 @@ void SaveConnectSettings() {
     Ini ini;
     ini.Load(cfg.iniPath);
     ini.Set("player", "name", cfg.nickname);
-    ini.Set("player", "language", cfg.english ? "en" : "ru");
+    ini.Set("player", "language", cfg.english ? "en" : "es");
     ini.Set("connect", "mode", cfg.wantsHost ? "host" : "join");  // the menu opens on the same tab next time
     ini.Set("connect", "host", cfg.host);
     ini.SetInt("connect", "port", cfg.port);
@@ -291,27 +287,27 @@ std::string StatusText() {
     auto& net = Net();
     switch (g_phase) {
         case Phase::Idle:
-            if (net.Online()) return net.IsHost() ? TR("Сервер работает", "Server running") : TR("Подключено", "Connected");
-            return g_error.empty() ? TR("Нет подключения", "Not connected") : g_error;
+            if (net.Online()) return net.IsHost() ? TR("Servidor en marcha", "Server running") : TR("Conectado", "Connected");
+            return g_error.empty() ? TR("Sin conexión", "Not connected") : g_error;
         case Phase::StartingServer:
-            return TR("Запускаем сервер...", "Starting the server...");
+            return TR("Iniciando el servidor...", "Starting the server...");
         case Phase::Connecting: {
-            if (g_isHosting) return TR("Запускаем сервер...", "Starting the server...");
+            if (g_isHosting) return TR("Iniciando el servidor...", "Starting the server...");
             nat::Endpoint ep;
             uint8_t key = 0;
-            if (nat::ParseInviteCode(g_hostAddr, ep, key)) return TR("Подключаемся по коду...", "Connecting by code...");
-            return Format(TR("Подключаемся к %s:%u...", "Connecting to %s:%u..."), g_hostAddr.c_str(), g_port);
+            if (nat::ParseInviteCode(g_hostAddr, ep, key)) return TR("Conectando por código...", "Connecting by code...");
+            return Format(TR("Conectando a %s:%u...", "Connecting to %s:%u..."), g_hostAddr.c_str(), g_port);
         }
         case Phase::WaitingWorld: {
             float p = net.WorldProgress();
-            if (p >= 0) return Format(TR("Получаем мир хоста: %d%%", "Receiving the host's world: %d%%"), (int)(p * 100));
-            return g_prologueWait ? TR("Хост проходит пролог", "The host plays the prologue")
-                                  : TR("Ждём мир от хоста...", "Waiting for the host's world...");
+            if (p >= 0) return Format(TR("Recibiendo el mundo del host: %d%%", "Receiving the host's world: %d%%"), (int)(p * 100));
+            return g_prologueWait ? TR("El host está jugando el prólogo", "The host plays the prologue")
+                                  : TR("Esperando el mundo del host...", "Waiting for the host's world...");
         }
         case Phase::LoadingWorld:
-            return TR("Загружаем мир...", "Loading the world...");
+            return TR("Cargando el mundo...", "Loading the world...");
         case Phase::Playing:
-            return net.IsHost() ? TR("Вы хост", "You are the host") : TR("Вы в мире хоста", "You are in the host's world");
+            return net.IsHost() ? TR("Eres el host", "You are the host") : TR("Estás en el mundo del host", "You are in the host's world");
     }
     return "";
 }
@@ -395,12 +391,12 @@ std::vector<SaveSlotInfo> ListSaveSlots() {
             FILETIME local;
             FileTimeToLocalFileTime(&fad.ftLastWriteTime, &local);
             FileTimeToSystemTime(&local, &st);
-            info.title = Format(TR("Слот %d · %02d.%02d.%04d, %02d:%02d", "Slot %d · %02d.%02d.%04d, %02d:%02d"), s, st.wDay,
+            info.title = Format(TR("Slot %d · %02d.%02d.%04d, %02d:%02d", "Slot %d · %02d.%02d.%04d, %02d:%02d"), s, st.wDay,
                                 st.wMonth, st.wYear, st.wHour, st.wMinute);
             if (ascii) info.title += " · " + name;
             else if (const char* title = TitleInSave(data)) info.title += std::string(" · ") + title;
         } else {
-            info.title = Format(TR("Слот %d · пусто", "Slot %d · empty"), s);
+            info.title = Format(TR("Slot %d · vacío", "Slot %d · empty"), s);
         }
         out.push_back(info);
     }
@@ -422,7 +418,7 @@ void Host(int slot, uint16_t port, const std::string& password) {
     if (slot > 0) {
         world = core::SlotPath(slot);
         if (!FileExists(world)) {
-            Fail(Format(TR("Слот %d пуст.", "Slot %d is empty."), slot));
+            Fail(Format(TR("El slot %d está vacío.", "Slot %d is empty."), slot));
             return;
         }
     } else if (slot == 0 && core::IsPlayerReady()) {
@@ -456,7 +452,7 @@ void Join(const std::string& hostArg, uint16_t port, const std::string& password
     cfg.password = password;
     SaveConnectSettings();
     if (core::IsInGame()) {
-        ui::TheChat().AddSystem(TR("Подключаемся. Вместо текущей игры загрузится мир хоста.",
+        ui::TheChat().AddSystem(TR("Conectando. Se cargará el mundo del host en lugar de tu partida actual.",
                                    "Connecting. The host's world will load instead of your current game."));
     }
     Net().Connect(host, port, cfg.nickname, password, false);
@@ -471,7 +467,7 @@ void Leave() {
     g_isHosting = g_follower = g_prologueWait = g_worldNone = g_progressUpload = g_hasSpot = false;
     g_pendingWorld.clear();
     SetPhase(Phase::Idle);
-    ui::TheChat().AddSystem(TR("Вы вышли из совместной игры.", "You left the co-op game."));
+    ui::TheChat().AddSystem(TR("Has salido de la partida cooperativa.", "You left the co-op game."));
 }
 
 namespace {
@@ -566,9 +562,7 @@ void Update() {
     switch (g_phase) {
         case Phase::StartingServer:
             if (!ServerProcessAlive()) {
-                Fail(TR("Сервер не запустился: порт уже занят, или его остановил антивирус. Подробности в файле "
-                        "coop\\server-data\\server.log (если игра стоит в Program Files, то в %LOCALAPPDATA%\\SA-COOP\\server-data), "
-                        "а если он пустой, добавьте папку игры в исключения антивируса.",
+                Fail(TR("El servidor no arrancó: el puerto ya está ocupado o un antivirus lo detuvo. Detalles en coop\\server-data\\server.log (si el juego está en Program Files, en %LOCALAPPDATA%\\SA-COOP\\server-data); si está vacío, añade la carpeta del juego a las exclusiones del antivirus.",
                         "The server did not start: the port is taken, or an antivirus stopped it. See coop\\server-data\\server.log "
                         "(%LOCALAPPDATA%\\SA-COOP\\server-data for a game in Program Files), and if it is empty, add the game "
                         "folder to the antivirus exclusions."));
@@ -592,7 +586,7 @@ void Update() {
             break;
         case Phase::WaitingWorld:
             if (NowMs() - g_phaseTime > 120000 && net.WorldProgress() < 0 && !g_prologueWait && !g_worldNone)
-                Fail(TR("Хост так и не прислал мир.", "The host never sent the world."));
+                Fail(TR("El host nunca envió el mundo.", "The host never sent the world."));
             break;
         case Phase::LoadingWorld:
             break;
@@ -623,7 +617,7 @@ void Update() {
                 g_pendingWorld.clear();
                 SaveSpot();
                 SaveProfileNow();  // money, skills and look as they are now go on top of the new world
-                ui::TheChat().AddSystem(TR("Хост продвинулся по сюжету. Загружаем его мир, вы останетесь на своём месте...",
+                ui::TheChat().AddSystem(TR("El host avanzó en la historia. Cargando su mundo; tú te quedas en tu sitio...",
                                            "The host moved on in the story. Loading their world, you stay where you are..."));
                 LoadHostWorld(data);
                 if (g_phase != Phase::LoadingWorld) game::script::Cmd(0x016A).I(300).I(1).Run();  // it failed: back from black
@@ -686,13 +680,13 @@ void OnHostInPrologue() {
     g_pendingWorld.clear();  // the old game's progress is no world to load any more
     g_hasSpot = false;
     g_phaseTime = NowMs();
-    ui::TheChat().AddSystem(TR("Хост проходит пролог. Вы появитесь рядом с ним, когда CJ сядет на велосипед.",
+    ui::TheChat().AddSystem(TR("El host está jugando el prólogo. Aparecerás a su lado cuando CJ se suba a la bicicleta.",
                                "The host plays the prologue. You will appear next to them when CJ gets on the bike."));
 }
 
 void OnNewGameFromHost() {
     if (Net().IsHost()) return;
-    ui::TheChat().AddSystem(TR("Хост прошёл пролог. Загружаемся, вы появитесь рядом с ним...",
+    ui::TheChat().AddSystem(TR("El host terminó el prólogo. Cargando; aparecerás a su lado...",
                                "The host finished the prologue. Loading, you will appear next to them..."));
     g_follower = true;
     g_prologueWait = false;
@@ -768,8 +762,7 @@ bool SameMainScm(const std::vector<uint8_t>& save) {
 
 void LoadHostWorld(const std::vector<uint8_t>& data) {
     if (!SameMainScm(data)) {
-        Fail(TR("Мир хоста не загрузится, потому что ваш файл data\\script\\main.scm не такой, как у хоста. Нужны "
-                "одинаковые версия игры и моды, которые меняют сюжет.",
+        Fail(TR("El mundo del host no se podrá cargar porque tu archivo data\\script\\main.scm no es igual al del host. Necesitáis la misma versión del juego y los mismos mods que cambien la historia.",
                 "The host's world cannot load because your data\\script\\main.scm differs from the host's. You both "
                 "need the same game version and the same mods that change the story."));
         return;
@@ -795,14 +788,14 @@ void LoadHostWorld(const std::vector<uint8_t>& data) {
         LOGI("The world save goes to %s instead: %s", WideToUtf8(path).c_str(), written ? "written" : "failed too");
     }
     if (!written) {
-        Fail(TR("Не удалось записать сохранение мира на диск.", "Could not write the world save to disk."));
+        Fail(TR("No se pudo guardar el mundo en el disco.", "Could not write the world save to disk."));
         return;
     }
-    ui::TheChat().AddSystem(g_follower ? TR("Пролог позади. Загружаем мир хоста...", "The prologue is over. Loading the host's world...")
-                                       : TR("Мир хоста получен. Загружаем...", "Got the host's world. Loading..."));
+    ui::TheChat().AddSystem(g_follower ? TR("El prólogo terminó. Cargando el mundo del host...", "The prologue is over. Loading the host's world...")
+                                       : TR("Mundo del host recibido. Cargando...", "Got the host's world. Loading..."));
     g_follower = g_prologueWait = false;
     if (!core::LoadSaveFile(path)) {
-        Fail(TR("Мир хоста не загрузился. Скорее всего, у вас разные версии игры или модов.",
+        Fail(TR("El mundo del host no se cargó. Lo más probable es que tengáis versiones distintas del juego o de los mods.",
                 "The host's world did not load. Most likely your game or mod versions differ."));
         return;
     }

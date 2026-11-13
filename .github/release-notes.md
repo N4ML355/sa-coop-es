@@ -1,58 +1,62 @@
-Мод для GTA San Andreas 1.0 US, с которым сюжет можно пройти вдвоём, втроём или вчетвером по сети.
+Mod para GTA San Andreas 1.0 US con el que la historia se puede pasar entre dos, tres o cuatro jugadores por red.
 
-## Что нового
+## Novedades
 
-- **Трое и четверо.** Хост выбирает число игроков в окне F9 рядом с паролем: 2, 3 или 4. Сюжетная миссия начинается, когда в маркере стоят все, а подработки и гонки идут со всеми, кто согласился. Бильярд и соревнования остаются на двоих (#110).
-- **Напарник в катсценах ходит вместе с CJ.** Для 130 катсцен его путь рассчитан заранее по карте игры: он идёт за CJ шагом, не перескакивает с места на место и поворачивается к тому, кто говорит. У второго и третьего напарника свои пути.
-- **Окно анимаций, клавиша U.** В нём 250 анимаций: эмоции, позы, действия и танцы из игры, 16 анимаций вдвоём (рукопожатия, приветствия банды, рука на плечо, сделка, подарок, спор, поцелуй) и 88 анимаций из паков других авторов, среди них танцы из Fortnite, брейк и паркур. Выбранная анимация сразу видна в окне на копии вашего CJ, а другие игроки видят её на вашем персонаже. Свои файлы .ifp кладутся в папку `coop\anims`, и другой игрок видит такую анимацию, если у него лежит тот же файл.
-- **Миссии Зеро.** У напарника свой пулемёт рядом с турелью хоста или своя игрушка на радиоуправлении, а в «New Model Army» игрушка с магнитом.
-- **Второй стрелок.** В «The Da Nang Thang» и «Reuniting the Families» напарник стреляет с другой стороны вертолёта или машины.
-- **Напарник участвует в миссиях.** Он ставит заряды в «Dam and Blast» и жучок в «Amphibious Assault», везёт мотоцикл на фуру в «Cop Wheels» и бросает ящики с поезда в «Catalyst». Он видит дым, лучи прожекторов и искры миссий, а от его выстрелов поднимается тревога.
-- **Свой транспорт.** Если у хоста нет свободного места, напарник сразу садится в такой же транспорт. В сюжетных миссиях он получает свой самолёт или вертолёт, например Hydra в «Vertical Bird», а в миссиях Торено ещё и свой реактивный ранец.
-- **Миссия ждёт напарника.** Если хост дошёл до цели, а напарник ещё в пути, миссия ждёт его до 45 секунд.
-- **Общая жизнь.** С этой галочкой при создании игры гибель любого игрока проваливает миссию хоста. Без неё погибший хост через пару секунд встаёт рядом с напарником, и миссия идёт дальше.
-- **Гонки вдвоём.** В совместной гонке, в том числе сюжетной, у второго свои чекпоинты и своё место на экране. Кто едет с гонщиком, видит его место.
-- **Бильярд на деньги.** Проигравший отдаёт ставку победителю.
-- **Вместе вне миссий.** В школу можно идти вдвоём одновременно. Машину в гараже у дома оставляет и забирает любой игрок. Список экспорта в порту общий, и деньги за сданную машину получают оба. Поездки такси, украденное, рейсы грузовиков и задания карьера для наград считаются общими.
-- **Стрельба из машины.** Водитель целится и стреляет куда угодно, пока держит правую кнопку мыши, на мотоцикле тоже. Пассажир стреляет и из РПГ и самонаводящейся ракетницы, только без наведения на цель (#94).
-- **Одно радио в машине.** Станцию переключает водитель, а пассажир слышит ту же песню с того же места.
-- **Окна и клавиши.** В окне F2 можно передать другому игроку деньги и оружие, а если игроков больше двух, там же их номера и кнопки `/tp` и `/tphere`. Кнопка «Клавиши» в окне F9 меняет клавиши и режим микрофона. F7 прячет весь интерфейс. G сажает пассажиром через ближайшую дверь.
-- **Свой прогресс в каждой игре.** В новой игре деньги, оружие, навыки и внешность напарника начинаются с нуля. Когда хост вернётся к старому сохранению, у напарника будет всё, что он там набрал, а оружие станет таким, каким было при этом сохранении.
-- **Розыск в миссиях.** Звёзды, которые миссия даёт CJ, получает и напарник рядом с хостом, а вдали от хоста розыск у него свой. Если сюжет отбирает у CJ оружие, напарник рядом тоже его теряет.
+- **Tres y cuatro jugadores.** El host elige el número de jugadores en la ventana F9 junto a la contraseña: 2, 3 o 4. La misión de historia empieza cuando todos estáis en el marcador, y los trabajos y carreras van con todos los que aceptaron. El billar y las competiciones quedan para dos (#110).
+- **El compañero camina con CJ en las cinemáticas.** Para 130 cinemáticas su camino está calculado de antemano según el mapa del juego: sigue a CJ paso a paso, no salta de sitio en sitio y se gira hacia quien habla. El segundo y el tercer compañero tienen caminos propios.
+- **Ventana de animaciones, tecla U.** Tiene 250 animaciones: emociones, poses, acciones y bailes del juego, 16 animaciones a dúo (apretones de manos, saludos de banda, mano en el hombro, trato, regalo, discusión, beso) y 88 animaciones de packs de otros autores, entre ellas bailes de Fortnite, breakdance y parkour. La animación elegida se ve enseguida en la ventana sobre una copia de tu CJ, y los demás la ven en tu personaje. Los archivos .ifp propios se ponen en la carpeta `coop\anims`, y el otro jugador ve esa animación si tiene el mismo archivo.
+- **Misiones de Zero.** El compañero tiene su ametralladora junto a la torreta del host o su juguete de radiocontrol, y en «New Model Army» el juguete lleva imán.
+- **Segundo artillero.** En «The Da Nang Thang» y «Reuniting the Families» el compañero dispara desde el otro lado del helicóptero o del coche.
+- **El compañero participa en las misiones.** Coloca las cargas en «Dam and Blast» y el micrófono en «Amphibious Assault», lleva la moto al camión en «Cop Wheels» y tira las cajas del tren en «Catalyst». Ve el humo, los haces de los focos y las chispas de las misiones, y sus disparos dan la alarma.
+- **Vehículo propio.** Si el host no tiene sitio libre, el compañero entra enseguida en un vehículo igual. En las misiones de historia recibe su avión o su helicóptero, por ejemplo el Hydra en «Vertical Bird», y en las misiones de Toreno además su jetpack.
+- **La misión espera al compañero.** Si el host llegó al objetivo y el compañero sigue de camino, la misión lo espera hasta 45 segundos.
+- **Vida compartida.** Con esta casilla, al crear la partida, la muerte de cualquier jugador hace fallar la misión del host. Sin ella, el host muerto se levanta a los pocos segundos junto al compañero, y la misión sigue.
+- **Carreras a dúo.** En la carrera conjunta, incluida la de la historia, el segundo tiene sus puntos de control y su puesto en pantalla. Quien va con el corredor ve su puesto.
+- **Billar con dinero.** Quien pierde le da la apuesta al ganador.
+- **Juntos fuera de misiones.** A la escuela se puede ir dos a la vez. El coche del garaje de la casa lo deja y lo coge cualquier jugador. La lista de exportación del puerto es común, y el dinero del coche entregado lo cobran los dos. Los viajes de taxi, lo robado, las rutas del camión y los encargos de la cantera cuentan como comunes para las recompensas.
+- **Disparos desde el coche.** El conductor apunta y dispara donde quiera mientras mantiene el botón derecho del ratón, también en moto. El copiloto dispara también con el RPG y el lanzacohetes teledirigido, solo que sin apuntado automático (#94).
+- **Una radio por coche.** La estación la cambia el conductor, y el copiloto oye la misma canción desde el mismo sitio.
+- **Ventanas y teclas.** En la ventana F2 se puede dar dinero y armas al otro jugador, y con más de dos jugadores allí están sus números y los botones `/tp` y `/tphere`. El botón «Teclas» de la ventana F9 cambia las teclas y el modo del micrófono. F7 oculta toda la interfaz. G sienta de copiloto por la puerta más cercana.
+- **Progreso propio en cada partida.** En una partida nueva el dinero, las armas, las habilidades y el aspecto del compañero empiezan de cero. Cuando el host vuelva a un guardado antiguo, el compañero tendrá todo lo que ganó allí, y sus armas serán las de ese guardado.
+- **Nivel de búsqueda en las misiones.** Las estrellas que la misión da a CJ las recibe también el compañero junto al host, y lejos del host tiene su propia búsqueda. Si la historia quita a CJ las armas, el compañero cercano también las pierde.
 
-## Исправления
+## Correcciones
 
-- Игра больше не вылетает в «Small Town Bank» (#93), в Энджел Пайне и когда двое едут в одной машине (#99), при загрузке сохранения (#97) и в спортзале у сборок с модами.
-- Убран вылет напарника, когда он садится за пулемёт на машине или вертолёте.
-- С модами, которые расширяют лимиты игры, особые персонажи вроде Свита и Смоука снова видны напарнику (#105).
-- После «Air Raid» у напарника больше не остаётся бесконечный миниган (#102).
-- За угон машины другого игрока больше не дают звезду розыска (#92).
-- «Stowaway» и «Black Project» проходятся вдвоём (#106).
-- Головные уборы в катсценах на месте (#111).
-- После миссий хоста на улицах снова есть машины и люди.
-- Солдаты в «Robbing Uncle Sam», спецназ, ФБР, армия и вертолёты в миссиях хоста видны напарнику, а ящики на фургоне в этой миссии больше не висят в воздухе.
-- В «Vertical Bird» охрана авианосца замечает и напарника, а сирену слышат оба.
-- Машина у двери в помещение больше не раздваивается.
-- Пустая машина там, где у другого игрока нет земли, больше не проваливается под карту.
-- Камера водителя, который целится из машины, больше не уходит сама вперёд.
-- Копия водителя больше не стреляет из окна пустой рукой (#107).
-- У пассажира Wayfarer больше не перекашивает лицо.
-- Радио поездки не переходит в следующую машину и не сбивается у пассажира.
-- У каждого игрока своя подружка, в том числе в машине.
-- Посреди партии в бильярд или чужой подработки мир больше не загружается заново.
-- В баскетболе мяч появляется на экране, а состязание начинается само.
-- Гантели и штанга в качалке больше не двоятся.
-- В подработке полиции машина с убитым водителем больше не едет дальше: она тормозит, и тело водителя выпадает.
-- В Skimmer и Sea Sparrow на воде можно сесть вдвоём прямо из воды.
-- Кнопка, отпущенная после закрытия окна, больше не бьёт кулаком.
+- El juego ya no se cierra en «Small Town Bank» (#93), en Angel Pine y cuando dos van en un mismo coche (#99), al cargar un guardado (#97) y en el gimnasio en builds con mods.
+- Eliminado el cierre del compañero al subirse a la ametralladora de un coche o helicóptero.
+- Con mods que amplían los límites del juego, los personajes especiales como Sweet y Smoke vuelven a verse para el compañero (#105).
+- Tras «Air Raid» el compañero ya no se queda con una minigun infinita (#102).
+- Robar el coche del otro jugador ya no da estrella de búsqueda (#92).
+- «Stowaway» y «Black Project» se pasan a dúo (#106).
+- Los sombreros se quedan en su sitio en las cinemáticas (#111).
+- Tras las misiones del host, en las calles vuelve a haber coches y gente.
+- Los soldados de «Robbing Uncle Sam», los SWAT, el FBI, el ejército y los helicópteros de las misiones del host los ve el compañero, y las cajas de la furgoneta de esa misión ya no cuelgan en el aire.
+- En «Vertical Bird» la guardia del portaaviones también nota al compañero, y la sirena la oyen los dos.
+- El coche junto a la puerta de un local ya no se duplica.
+- Un coche vacío donde el otro jugador no tiene suelo ya no se cae bajo el mapa.
+- La cámara del conductor que apunta desde el coche ya no se va sola hacia delante.
+- La copia del conductor ya no dispara desde la ventanilla con la mano vacía (#107).
+- El copiloto de la Wayfarer ya no se le deforma la cara.
+- La radio del viaje no pasa al siguiente coche y no se corta para el copiloto.
+- Cada jugador tiene su novia, también en el coche.
+- A mitad de una partida de billar o del trabajo de otro, el mundo ya no se vuelve a cargar.
+- En el baloncesto el balón aparece en pantalla y la competición empieza sola.
+- Las mancuernas y la barra del gimnasio ya no se duplican.
+- En el trabajo de policía, el coche con el conductor muerto ya no sigue su camino: frena y el cuerpo del conductor cae.
+- En Skimmer y Sea Sparrow, sobre el agua, se puede entrar a dúo directamente desde el agua.
+- El botón soltado tras cerrar una ventana ya no da un puñetazo.
 
-## Установка
+## Instalación
 
-Распакуйте `SA-COOP.zip` в папку игры, чтобы `coop.asi`, `install.bat` и папка `coop` оказались рядом с `gta_sa.exe`, и запустите `install.bat`. Подробная инструкция лежит в архиве в файле `Инструкция.txt`, а описание мода в README репозитория.
+Descomprime `SA-COOP.zip` en la carpeta del juego, de modo que `coop.asi`, `install.bat` y la carpeta `coop` queden
+junto a `gta_sa.exe`, y ejecuta `install.bat`. La guía detallada va en el archivo `Instrucciones.txt` del archivo
+comprimido, y la descripción del mod en el README del repositorio.
 
-Чтобы обновиться с прошлой версии, распакуйте архив поверх старых файлов. Настройки и прогресс напарника останутся, а `install.bat` запускать второй раз не нужно. Файл `coop\cutscenes.txt` от прошлой версии больше не нужен, и его можно удалить.
+Para actualizar desde la versión anterior, descomprime el archivo sobre los archivos viejos. Los ajustes y el
+progreso de los compañeros se quedan, y no hace falta ejecutar `install.bat` otra vez. El archivo
+`coop\cutscenes.txt` de la versión anterior ya no hace falta y se puede borrar.
 
-Версии 0.3.2 и 0.3.3 друг к другу не подключаются, поэтому обновиться нужно всем игрокам.
+Las versiones 0.3.2 y 0.3.3 no se conectan entre sí, así que deben actualizar todos los jugadores.
 
 ## In English
 
@@ -106,7 +110,7 @@ A mod for GTA San Andreas 1.0 US that lets two, three or four players go through
 
 ### Installation
 
-Unpack `SA-COOP.zip` into the game folder so that `coop.asi`, `install.bat` and the `coop` folder sit next to `gta_sa.exe`, and run `install.bat`. The archive has detailed instructions in `Инструкция.txt` (Russian), and the repository's README describes the mod.
+Unpack `SA-COOP.zip` into the game folder so that `coop.asi`, `install.bat` and the `coop` folder sit next to `gta_sa.exe`, and run `install.bat`. The archive has detailed instructions in `Instrucciones.txt` (Spanish), and the repository's README describes the mod.
 
 To update from the previous version, unpack the archive over the old files. The settings and the partner's progress stay, and `install.bat` does not need to run again. The `coop\cutscenes.txt` file of the previous version is not needed any more and can be deleted.
 

@@ -1,57 +1,58 @@
-name: Ошибка или предложение
-description: Сообщить об ошибке, вылете игры или предложить идею
+name: Error o sugerencia
+description: Informar de un error, de un cierre del juego o proponer una idea
 body:
   - type: dropdown
     id: kind
     attributes:
-      label: Что случилось
+      label: Qué pasó
       options:
-        - Ошибка
-        - Вылет игры
-        - Предложение
+        - Error
+        - Cierre del juego
+        - Sugerencia
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
-      label: Описание
-      description: Что произошло и чего вы ждали. Если это предложение, опишите, что хотелось бы видеть в моде.
+      label: Descripción
+      description: Qué ocurrió y qué esperabas. Si es una sugerencia, describe qué te gustaría ver en el mod.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Как повторить
-      description: Что делали перед ошибкой. Если она повторяется, напишите шаги.
+      label: Cómo reproducirlo
+      description: Qué hacíais antes del error. Si se repite, escribe los pasos.
       placeholder: |
-        1. Хост создал сервер из сохранения.
-        2. Друг подключился по коду.
-        3. Хост встал в маркер миссии, и у друга завис экран.
+        1. El host creó el servidor desde un guardado.
+        2. El amigo se conectó con el código.
+        3. El host se puso en el marcador de la misión y la pantalla del amigo se congeló.
   - type: dropdown
     id: who
     attributes:
-      label: У кого
+      label: A quién le pasó
       options:
-        - У хоста
-        - У напарника
-        - У обоих
+        - Al host
+        - Al compañero
+        - A los dos
   - type: input
     id: version
     attributes:
-      label: Версия мода
-      description: Она написана в окне F9 справа вверху.
+      label: Versión del mod
+      description: Está escrita en la ventana F9, arriba a la derecha.
       placeholder: 0.1.0
   - type: dropdown
     id: game
     attributes:
-      label: Игра
+      label: Juego
       options:
-        - Чистая 1.0 US
-        - Сборка с модами
+        - Limpio 1.0 US
+        - Build con mods
   - type: textarea
     id: logs
     attributes:
-      label: Логи
+      label: Logs
       description: >-
-        Перетащите сюда файл `coop\coop.log` из папки игры того, у кого случилась ошибка. Если игра вылетела, нужен
-        ещё `coop\crash.log`, а если не получается подключиться, то `coop\server-data\server.log` хоста.
+        Arrastra aquí el archivo `coop\coop.log` de la carpeta del juego de quien tuvo el error. Si el juego se cerró
+        de golpe, hace falta también `coop\crash.log`, y si no se logra conectar, el `coop\server-data\server.log`
+        del host.

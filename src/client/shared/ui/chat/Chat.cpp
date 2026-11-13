@@ -7,6 +7,7 @@
 #include "common/lib/log/Log.h"
 #include "common/lib/util/Util.h"
 #include "shared/config/Config.h"
+#include "shared/ui/chat/Suggest.h"
 #include "shared/ui/input/Input.h"
 #include "shared/ui/renderer/Renderer.h"
 
@@ -36,6 +37,7 @@ void Chat::Open() {
     m_cursor = 0;
     m_histPos = -1;
     m_scroll = 0;
+    Suggest::Reset();
     In().SetKeyboardCapture(true);
 }
 
@@ -43,6 +45,7 @@ void Chat::Close() {
     if (!m_open) return;
     m_open = false;
     m_scroll = 0;
+    Suggest::Reset();
     In().SetKeyboardCapture(false);
 }
 
@@ -86,10 +89,14 @@ void Chat::ProcessInput() {
                 if (m_cursor > 0) {
                     m_input.erase(m_cursor - 1, 1);
                     --m_cursor;
+                    Suggest::Update(m_input);
                 }
                 break;
             case VK_DELETE:
-                if (m_cursor < m_input.size()) m_input.erase(m_cursor, 1);
+                if (m_cursor < m_input.size()) {
+                    m_input.erase(m_cursor, 1);
+                    Suggest::Update(m_input);
+                }
                 break;
             case VK_LEFT:
                 if (m_cursor > 0) --m_cursor;
@@ -103,15 +110,22 @@ void Chat::ProcessInput() {
             case VK_END:
                 m_cursor = m_input.size();
                 break;
+            case VK_TAB: {  // the command list: complete, Shift+Tab goes back
+                Suggest::Cycle(!st.shift, m_input, m_cursor);
+                break;
+            }
             case VK_UP:
+                if (Suggest::Move(-1, m_input, m_cursor)) break;  // a suggestion is selected: browse it
                 if (!m_history.empty()) {
                     if (m_histPos < 0) m_histPos = (int)m_history.size();
                     if (m_histPos > 0) --m_histPos;
                     m_input = m_history[m_histPos];
                     m_cursor = m_input.size();
+                    Suggest::Update(m_input);
                 }
                 break;
             case VK_DOWN:
+                if (Suggest::Move(1, m_input, m_cursor)) break;
                 if (m_histPos >= 0) {
                     ++m_histPos;
                     if (m_histPos >= (int)m_history.size()) {
@@ -121,6 +135,7 @@ void Chat::ProcessInput() {
                         m_input = m_history[m_histPos];
                     }
                     m_cursor = m_input.size();
+                    Suggest::Update(m_input);
                 }
                 break;
             case VK_PRIOR:
@@ -136,18 +151,22 @@ void Chat::ProcessInput() {
                     if (clip.size() > room) clip.resize(room);
                     m_input.insert(m_cursor, clip);
                     m_cursor += clip.size();
+                    Suggest::Update(m_input);
                 }
                 break;
             default:
                 break;
         }
     }
+    bool charsTyped = false;
     for (wchar_t c : st.chars) {
         if (st.ctrl) continue;  // Ctrl+V etc. produce control chars; already filtered
         if (m_input.size() >= kMaxInput) break;
         m_input.insert(m_input.begin() + (ptrdiff_t)m_cursor, c);
         ++m_cursor;
+        charsTyped = true;
     }
+    if (charsTyped) Suggest::Update(m_input);
     if (st.wheel) {
         m_scroll = std::clamp(m_scroll + st.wheel, 0, std::max<int>(0, (int)m_lines.size() - kVisibleLines));
     }
@@ -199,7 +218,7 @@ void Chat::Render() {
         float ih = lh + 8 * s;
         g.Rect(x - 8 * s, iy, width + 16 * s, ih, 0xB0101010);
         g.RectOutline(x - 8 * s, iy, width + 16 * s, ih, 0xFF5A82C8);
-        const wchar_t* prefix = TR(L"Сказать: ", L"Say: ");
+        const wchar_t* prefix = TR(L"Decir: ", L"Say: ");
         std::wstring shown = prefix + m_input;
         float prefixW = g.TextWidthW(FONT_NORMAL, prefix);
         // scroll the input horizontally if it is too long
@@ -209,6 +228,8 @@ void Chat::Render() {
         if (((now - m_openTime) / 500) % 2 == 0) g.Rect(x - offset + caretX, iy + 5 * s, 2 * s, lh - 2 * s, 0xFFFFFFFF);
         if (m_scroll > 0)
             g.Text(FONT_SMALL, x + width, y - 4 * s, Format("▲ %d", m_scroll), 0xFFB0B0B0, TEXT_RIGHT | TEXT_SHADOW);
+        // the predictive list of commands under the input box
+        Suggest::Draw(x, iy + ih + 6 * s, width);
     }
 }
 

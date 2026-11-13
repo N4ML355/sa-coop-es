@@ -56,7 +56,7 @@ void RefreshSlots() {
     flow::SaveSlotInfo fresh;
     fresh.slot = -1;
     fresh.exists = true;
-    fresh.title = TR("Новая игра", "New game");
+    fresh.title = TR("Partida nueva", "New game");
     g_slots.push_back(fresh);
     g_slotsTime = NowMs();
 }
@@ -82,7 +82,7 @@ void LoadFields() {
 bool ApplyNick() {
     std::string nick = SanitizeNickname(Narrow(g_nick));
     if (nick.size() < 2) {
-        g_formError = TR("В нике должно быть от 2 до 20 символов (буквы, цифры, знаки _-.[]).",
+        g_formError = TR("El nick necesita de 2 a 20 caracteres (letras, números, signos _-.[]).",
                          "A nickname needs 2 to 20 characters (letters, digits, _-.[]).");
         w::SetFocus("nick");
         return false;
@@ -203,7 +203,7 @@ void RenderConnectMenu() {
     // the language switch left of the version, the active one lit; the choice is saved at once
     float lx = vx - g.TextWidth(FONT_MENU_SMALL, "v" COOP_VERSION_STR) - 34 * s;
     for (int en = 1; en >= 0; --en) {
-        const char* label = en ? "EN" : "RU";
+        const char* label = en ? "EN" : "ES";
         float tw = g.TextWidth(FONT_MENU_SMALL, label);
         lx -= tw;
         if (w::Tab(en ? "lang1" : "lang0", lx - 6 * s, y + 32 * s, tw + 12 * s, ch + 8 * s, label, Cfg().english == (en != 0), true)) {
@@ -229,26 +229,26 @@ void RenderConnectMenu() {
 
     if (g_keysPage) {
         // ---- the mod's keys and the microphone, saved in coop.ini at once
-        g.Text(FONT_BIG, cx, cy, TR("Клавиши", "Keys"), kSaBlue, TEXT_SHADOW);
+        g.Text(FONT_BIG, cx, cy, TR("Teclas", "Keys"), kSaBlue, TEXT_SHADOW);
         cy += bh + 22 * s;
-        const char* labels[kBoundKeys] = {TR("Чат", "Chat"), TR("Сесть пассажиром", "Enter as a passenger"),
-                                          TR("Список игроков", "Player list"), TR("Микрофон", "Microphone")};
+        const char* labels[kBoundKeys] = {TR("Chat", "Chat"), TR("Entrar de copiloto", "Enter as a passenger"),
+                                          TR("Lista de jugadores", "Player list"), TR("Micrófono", "Microphone")};
         float kx = cx + cw * 0.55f;
         for (int i = 0; i < kBoundKeys; ++i) {
             g.Text(FONT_NORMAL, cx, cy + (rowH - lh) * 0.5f, labels[i], kText, TEXT_SHADOW);
             bool waiting = g_capture == i;
-            if (KeyField(kx, cy, cx + cw - kx, rowH, waiting ? TR("нажмите клавишу", "press a key") : KeyName(*BoundKeys()[i]), waiting))
+            if (KeyField(kx, cy, cx + cw - kx, rowH, waiting ? TR("pulsa una tecla", "press a key") : KeyName(*BoundKeys()[i]), waiting))
                 g_capture = waiting ? -1 : i;
             cy += rowH + 10 * s;
         }
         cy += 14 * s;
-        caption(cx, TR("Голосовая связь", "Voice chat"));
+        caption(cx, TR("Chat de voz", "Voice chat"));
         cy += ch + 6 * s;
         auto& cfg = Cfg();
         int mode = !cfg.voiceEnabled ? 3 : cfg.voiceAlwaysOn ? 2 : cfg.voiceToggle ? 1 : 0;
-        const char* modes[] = {TR("пока клавиша зажата", "while the key is held"),
-                               TR("нажатие включает и выключает", "a press turns it on and off"), TR("всегда включена", "always on"),
-                               TR("выключена", "off")};
+        const char* modes[] = {TR("mientras la tecla está pulsada", "while the key is held"),
+                               TR("una pulsación activa y desactiva", "a press turns it on and off"), TR("siempre activado", "always on"),
+                               TR("desactivado", "off")};
         if (int d = w::Selector("voice", cx, cy, cw, rowH, modes[mode])) {
             mode = (mode + d + 4) % 4;
             cfg.voiceEnabled = mode != 3;
@@ -260,55 +260,55 @@ void RenderConnectMenu() {
     } else if (online) {
         // ---- in a session: who we are, the code for the friend, the players
         bool host = net.IsHost();
-        g.Text(FONT_BIG, cx, cy, host ? TR("Сервер запущен", "Server running") : TR("Вы в игре", "Connected"), kSaBlue,
+        g.Text(FONT_BIG, cx, cy, host ? TR("Servidor en marcha", "Server running") : TR("Conectado", "Connected"), kSaBlue,
                TEXT_SHADOW);
         cy += bh + 2 * s;
-        if (!host) para(Format(TR("Сервер «%s»", "Server \"%s\""), net.ServerName().c_str()), kSaMuted, FONT_NORMAL);
+        if (!host) para(Format(TR("Servidor \"%s\"", "Server \"%s\""), net.ServerName().c_str()), kSaMuted, FONT_NORMAL);
         cy += 22 * s;
         if (host) {
-            caption(cx, TR("Код для друга", "Code for your friend"));
+            caption(cx, TR("Código para tu amigo", "Code for your friend"));
             cy += ch + 6 * s;
             // our wide capitals, not the game's pricedown: translations swap letters in that font
             // (a Russian build drew 2QMY as "2qmy")
             const std::string& code = net.InviteCode();
             if (code.empty()) {
-                g.Text(FONT_NORMAL, cx, cy, TR("Узнаём внешний адрес...", "Finding out the external address..."), kSaMuted, TEXT_SHADOW);
+                g.Text(FONT_NORMAL, cx, cy, TR("Averiguando la dirección externa...", "Finding out the external address..."), kSaMuted, TEXT_SHADOW);
                 cy += bh;
             } else {
                 g.Text(FONT_BIG, cx, cy, code, kGold, TEXT_OUTLINE);
                 cy += bh + 2 * s;
                 bool copied = NowMs() - g_copiedMs < 1500;
-                if (item("copy", cx, cy, copied ? TR("Скопировано", "Copied") : TR("Скопировать", "Copy"), true, copied))
+                if (item("copy", cx, cy, copied ? TR("Copiado", "Copied") : TR("Copiar", "Copy"), true, copied))
                     CopyToClipboard(code);
                 cy += rowH;
             }
             cy += 20 * s;
         }
-        caption(cx, host ? Format(TR("Игроки: %d из %d", "Players: %d of %d"), 1 + (int)net.Peers().size(), Cfg().maxPlayers)
-                         : Format(TR("Игроки: %d", "Players: %d"), 1 + (int)net.Peers().size()));
+        caption(cx, host ? Format(TR("Jugadores: %d de %d", "Players: %d of %d"), 1 + (int)net.Peers().size(), Cfg().maxPlayers)
+                         : Format(TR("Jugadores: %d", "Players: %d"), 1 + (int)net.Peers().size()));
         cy += ch + 8 * s;
         auto row = [&](const std::string& name, bool isHost, uint32_t ping, bool me) {
             float rh = lh + 14 * s;
             g.Rect(cx, cy, cw, rh, 0xFF090C10);
-            g.Text(FONT_NORMAL, cx + 14 * s, cy + 7 * s, me ? name + TR(" (вы)", " (you)") : name, me ? 0xFFFFFFFF : kText,
+            g.Text(FONT_NORMAL, cx + 14 * s, cy + 7 * s, me ? name + TR(" (tú)", " (you)") : name, me ? 0xFFFFFFFF : kText,
                    TEXT_SHADOW);
-            g.Text(FONT_MENU_SMALL, cx + cw * 0.55f, cy + (rh - ch) * 0.5f, isHost ? TR("хост", "host") : TR("напарник", "partner"),
+            g.Text(FONT_MENU_SMALL, cx + cw * 0.55f, cy + (rh - ch) * 0.5f, isHost ? TR("host", "host") : TR("compañero", "partner"),
                    isHost ? kSaBlue : kSaGreen);
-            g.Text(FONT_SMALL, cx + cw - 14 * s, cy + (rh - sh) * 0.5f, Format(TR("%u мс", "%u ms"), ping), kSaMuted, TEXT_RIGHT);
+            g.Text(FONT_SMALL, cx + cw - 14 * s, cy + (rh - sh) * 0.5f, Format(TR("%u ms", "%u ms"), ping), kSaMuted, TEXT_RIGHT);
             cy += rh + 4 * s;
         };
         row(Cfg().nickname, host, net.Rtt(), true);
         for (auto& [id, p] : net.Peers()) row(p.name, p.isHost, p.ping, false);
-        if (host && net.Peers().empty()) para(TR("Ждём друга...", "Waiting for your friend..."), kSaMuted);
+        if (host && net.Peers().empty()) para(TR("Esperando a tu amigo...", "Waiting for your friend..."), kSaMuted);
         // the colour of our own mark on the other players' radar (also /blip in the chat), saved and sent at once
         if (Cfg().partnerBlip) {
             static const char* const kColours[] = {"", "white", "red", "green", "yellow"};
-            const char* names[] = {TR("обычный (синий)", "default (blue)"), TR("белый", "white"), TR("красный", "red"),
-                                   TR("зелёный", "green"), TR("жёлтый", "yellow")};
+            const char* names[] = {TR("normal (azul)", "default (blue)"), TR("blanco", "white"), TR("rojo", "red"),
+                                   TR("verde", "green"), TR("amarillo", "yellow")};
             int i = 0;
             while (i < 5 && Cfg().markColour != kColours[i]) ++i;  // 5: a colour of one's own (RRGGBB)
             cy += 18 * s;
-            caption(cx, TR("Цвет вашей метки у напарника", "Your mark's colour for your partner"));
+            caption(cx, TR("Color de tu marca para el compañero", "Your mark's colour for your partner"));
             cy += ch + 6 * s;
             if (int d = w::Selector("blip", cx, cy, 360 * s, rowH, i < 5 ? names[i] : Cfg().markColour))
                 Players::Instance().SetMarkColour(kColours[((i < 5 ? i : 0) + d + 5) % 5]);
@@ -333,16 +333,16 @@ void RenderConnectMenu() {
         nat::Endpoint ep;
         uint8_t key = 0;
         if (phase == flow::Phase::Connecting && nat::ParseInviteCode(Trim(Narrow(g_addr)), ep, key))
-            para(TR("Подключение по коду может занять до 20 секунд.", "Connecting by code can take up to 20 seconds."), kSaMuted,
+            para(TR("Conectar por código puede tardar hasta 20 segundos.", "Connecting by code can take up to 20 seconds."), kSaMuted,
                  FONT_SMALL, true);
         if (phase == flow::Phase::WaitingWorld && p < 0)
-            para(TR("Хост сохраняет мир. Скоро он загрузится у вас.", "The host is saving the world. It will load for you soon."),
+            para(TR("El host está guardando el mundo. Enseguida se cargará en tu juego.", "The host is saving the world. It will load for you soon."),
                  kSaMuted, FONT_SMALL, true);
     } else {
         // ---- the form: the tabs are menu items, the active one lit
         float tx = cx;
         for (int t = 0; t < 2; ++t) {
-            const char* label = t ? TR("Создать игру", "Host a game") : TR("Подключиться", "Join a game");
+            const char* label = t ? TR("Crear partida", "Host a game") : TR("Unirse a una partida", "Join a game");
             float tw = g.TextWidth(FONT_MENU, label);
             if (w::Tab(t ? "tab1" : "tab0", tx - room, cy, tw + 2 * room, rowH, label, g_tab == t)) {
                 g_tab = t;
@@ -354,29 +354,29 @@ void RenderConnectMenu() {
         g.Rect(cx, cy, cw, std::max(1.0f, s), kSaLine);
         cy += 16 * s;
 
-        caption(cx, TR("Ник", "Nickname"));
+        caption(cx, TR("Nick", "Nickname"));
         cy += ch + 6 * s;
         bool enter = w::TextBox("nick", cx, cy, 320 * s, rowH, g_nick, 20);
         cy += rowH + 14 * s;
 
         int hostSlot = 0;
         if (g_tab == 0) {
-            caption(cx, TR("Код приглашения или IP-адрес", "Invite code or IP address"));
+            caption(cx, TR("Código de invitación o dirección IP", "Invite code or IP address"));
             cy += ch + 6 * s;
-            const char* paste = TR("Вставить", "Paste");
+            const char* paste = TR("Pegar", "Paste");
             float pw = g.TextWidth(FONT_MENU, paste) + room * 1.9f;
             enter |= w::TextBox("addr", cx, cy, cw - pw, rowH, g_addr, 64, false, false,
-                                TR("например, 2QMY-7KAP-JR8Y", "for example, 2QMY-7KAP-JR8Y"));
+                                TR("por ejemplo, 2QMY-7KAP-JR8Y", "for example, 2QMY-7KAP-JR8Y"));
             if (item("paste", cx + cw - g.TextWidth(FONT_MENU, paste), cy, paste)) {
                 std::wstring clip = Widen(Trim(Narrow(w::ClipboardText())));
                 if (!clip.empty()) g_addr = clip.substr(0, 64);
             }
         } else {
-            caption(cx, TR("Сохранение", "Save"));
+            caption(cx, TR("Partida guardada", "Save"));
             cy += ch + 6 * s;
             if (inGame) {
                 g.Rect(cx, cy, cw, rowH, 0xFF090C10);
-                g.Text(FONT_NORMAL, cx + 12 * s, cy + (rowH - lh) * 0.5f, TR("Текущая игра", "Current game"), kText, TEXT_SHADOW);
+                g.Text(FONT_NORMAL, cx + 12 * s, cy + (rowH - lh) * 0.5f, TR("Partida actual", "Current game"), kText, TEXT_SHADOW);
             } else {
                 int d = w::Selector("slot", cx, cy, cw, rowH, g_slots[g_slotIndex].title);
                 if (d) g_slotIndex = (g_slotIndex + d + (int)g_slots.size()) % (int)g_slots.size();
@@ -385,14 +385,14 @@ void RenderConnectMenu() {
         }
         cy += rowH + 14 * s;
 
-        caption(cx, TR("Порт", "Port"));
-        caption(cx + 170 * s, TR("Пароль", "Password"));
+        caption(cx, TR("Puerto", "Port"));
+        caption(cx + 170 * s, TR("Contraseña", "Password"));
         float playersW = g_tab == 1 ? 170 * s : 0.0f;  // beside the password, for the host: the window keeps its height
-        if (g_tab == 1) caption(cx + cw - playersW, TR("Игроков", "Players"));
+        if (g_tab == 1) caption(cx + cw - playersW, TR("Jugadores", "Players"));
         cy += ch + 6 * s;
         enter |= w::TextBox("port", cx, cy, 150 * s, rowH, g_port, 5, false, true);
         enter |= w::TextBox("pass", cx + 170 * s, cy, cw - 170 * s - (g_tab == 1 ? playersW + 20 * s : 0.0f), rowH, g_password, 32, true, false,
-                            TR("необязательно", "optional"));
+                            TR("opcional", "optional"));
         if (g_tab == 1) {
             int& players = Cfg().maxPlayers;
             if (int d = w::Selector("players", cx + cw - playersW, cy, playersW, rowH, std::to_string(players)))
@@ -400,18 +400,18 @@ void RenderConnectMenu() {
         }
         cy += rowH + 22 * s;
         if (g_tab == 1) {  // the host decides for the whole game; saved with the other settings when the server starts
-            w::Checkbox("ff", cx, cy, TR("Урон по напарнику", "Friendly fire"), Cfg().friendlyFire);
-            w::Checkbox("life", cx + cw * 0.5f, cy, TR("Общая жизнь", "Shared life"), Cfg().sharedLife);
+            w::Checkbox("ff", cx, cy, TR("Daño entre compañeros", "Friendly fire"), Cfg().friendlyFire);
+            w::Checkbox("life", cx + cw * 0.5f, cy, TR("Vida compartida", "Shared life"), Cfg().sharedLife);
             cy += lh * 0.8f + 22 * s;
             bool noTeleport = !Cfg().partnerTeleport;
-            if (w::Checkbox("tp", cx, cy, TR("Запретить напарникам /tp и /tphere", "No /tp and /tphere for partners"), noTeleport))
+            if (w::Checkbox("tp", cx, cy, TR("Prohibir /tp y /tphere a los compañeros", "No /tp and /tphere for partners"), noTeleport))
                 Cfg().partnerTeleport = !noTeleport;
             cy += lh * 0.8f + 22 * s;
         }
 
         // the main action: a big menu item in the middle, lit like the selected entry of the game's menus
         bool can = g_tab == 0 ? !Trim(Narrow(g_addr)).empty() : inGame || hostSlot != 0;
-        if ((w::Button("go", cx, cy, cw, bh + 10 * s, g_tab == 0 ? TR("Подключиться", "Connect") : TR("Создать сервер", "Start the server"),
+        if ((w::Button("go", cx, cy, cw, bh + 10 * s, g_tab == 0 ? TR("Unirse a una partida", "Connect") : TR("Iniciar el servidor", "Start the server"),
                        can, true, true) ||
              (enter && can)) &&
             ApplyNick()) {
@@ -423,13 +423,13 @@ void RenderConnectMenu() {
         std::string error = !g_formError.empty() ? g_formError : flow::LastError();
         if (!error.empty()) para(error, kSaRed, FONT_NORMAL, true);
         else if (g_tab == 0 && inGame)
-            para(TR("Текущая игра закроется. Вместо неё загрузится мир друга.",
+            para(TR("Tu partida actual se cerrará y se cargará el mundo de tu amigo.",
                     "Your current game will close, and your friend's world will load instead."),
                  kSaMuted, FONT_SMALL, true);
         else if (g_tab == 1 && !inGame && !hostSlot)
-            para(TR("В этом слоте нет сохранения.", "This slot has no save."), kSaMuted, FONT_SMALL, true);
+            para(TR("Este slot no tiene partida guardada.", "This slot has no save."), kSaMuted, FONT_SMALL, true);
         else if (g_tab == 1 && !inGame && hostSlot < 0)
-            para(TR("Пролог вы пройдёте сами, а друг появится рядом, когда CJ сядет на велосипед.",
+            para(TR("El prólogo lo juegas tú solo, y tu amigo aparecerá a tu lado cuando CJ se suba a la bicicleta.",
                     "You play the prologue alone, and your friend appears next to you when CJ gets on the bike."),
                  kSaMuted, FONT_SMALL, true);
     }
@@ -438,12 +438,12 @@ void RenderConnectMenu() {
     g.Rect(cx, bodyBottom, cw, std::max(1.0f, s), kSaLine);
     float fx = cx;
     if (online || busy) {
-        const char* leave = online ? TR("Отключиться", "Disconnect") : TR("Отмена", "Cancel");
+        const char* leave = online ? TR("Desconectar", "Disconnect") : TR("Cancelar", "Cancel");
         if (item("leave", fx, by, leave)) flow::Leave();
         fx += g.TextWidth(FONT_MENU, leave) + room * 2.2f;
     }
-    if (item("keys", fx, by, g_keysPage ? TR("Назад", "Back") : TR("Клавиши", "Keys"))) g_keysPage = !g_keysPage, g_capture = -1;
-    std::string close = online || busy || inGame ? TR("Закрыть", "Close") : TR("Одиночная игра", "Single player");
+    if (item("keys", fx, by, g_keysPage ? TR("Atrás", "Back") : TR("Teclas", "Keys"))) g_keysPage = !g_keysPage, g_capture = -1;
+    std::string close = online || busy || inGame ? TR("Cerrar", "Close") : TR("Un jugador", "Single player");
     if (item("close", cx + cw - g.TextWidth(FONT_MENU, close), by, close)) SetConnectMenuVisible(false);
     w::EndFrame();
     w::DrawCursor();

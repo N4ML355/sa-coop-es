@@ -1455,7 +1455,7 @@ void Players::HandleTeleport(uint8_t from, Reader& r) {
     Cmd(0x00A1).I(handle).F(pos.x).F(pos.y).F(pos.z).Run();  // SET_CHAR_COORDINATES
     LightArea(area, pos);
     if (const RemotePlayer* rp = Get(from)) UseStreetDoor(area, pos, rp->streetPos.x != 0.0f ? rp->streetPos : was);
-    ui::TheChat().AddSystem(Format(TR("Игрок %s переместил вас к себе.", "%s brought you over."), Net().PeerName(from).c_str()));
+    ui::TheChat().AddSystem(Format(TR("%s te ha traído a su lado.", "%s brought you over."), Net().PeerName(from).c_str()));
 }
 
 // The copy in a script person's place (RemotePlayer::avatar): where that one stands and faces, and the animation it
@@ -2358,7 +2358,7 @@ void Players::FollowHost() {
         if (!ModelReady(370)) return;  // the jetpack's model, in a frame or two
         m_jetpackGiven = true;
         Cmd(0x07A7).I(GetPedRef(me)).Run();  // TASK_JETPACK
-        ui::TheChat().AddSystem(TR("У вас тоже реактивный ранец. Летите за хостом.", "You have a jetpack too. Fly after the host."));
+        ui::TheChat().AddSystem(TR("Tú también tienes jetpack. Vuela siguiendo al host.", "You have a jetpack too. Fly after the host."));
         LOGI("The host flies with a jetpack (%s): one for the partner too", mission.c_str());
         return;
     }
@@ -2393,11 +2393,11 @@ void Players::FollowHost() {
     m_bikeFor = GetVehicleRef(hv);  // once it stands: a failed try (no room, the model loading) tries again
     Cmd(0x036A).I(GetPedRef(me)).I(car).Run();  // WARP_CHAR_INTO_CAR
     Cmd(0x01C3).I(car).Run();                   // MARK_CAR_AS_NO_LONGER_NEEDED: an ordinary vehicle from now on
-    ui::TheChat().AddSystem(type == VEHICLE_TYPE_PLANE ? TR("У хоста нет места. Вот ваш самолёт.", "No seat with the host. Here is your plane.")
-                            : type == VEHICLE_TYPE_HELI ? TR("У хоста нет места. Вот ваш вертолёт.", "No seat with the host. Here is your helicopter.")
-                            : type == VEHICLE_TYPE_BMX ? TR("У хоста нет места. Вот ваш велосипед.", "No seat with the host. Here is your bicycle.")
-                            : hv->IsBike()           ? TR("У хоста нет места. Вот ваш мотоцикл.", "No seat with the host. Here is your motorbike.")
-                                                     : TR("У хоста нет места. Вот ваша машина.", "No seat with the host. Here is your vehicle."));
+    ui::TheChat().AddSystem(type == VEHICLE_TYPE_PLANE ? TR("El host no tiene sitio. Aquí está tu avión.", "No seat with the host. Here is your plane.")
+                            : type == VEHICLE_TYPE_HELI ? TR("El host no tiene sitio. Aquí está tu helicóptero.", "No seat with the host. Here is your helicopter.")
+                            : type == VEHICLE_TYPE_BMX ? TR("El host no tiene sitio. Aquí está tu bicicleta.", "No seat with the host. Here is your bicycle.")
+                            : hv->IsBike()           ? TR("El host no tiene sitio. Aquí está tu moto.", "No seat with the host. Here is your motorbike.")
+                                                     : TR("El host no tiene sitio. Aquí está tu vehículo.", "No seat with the host. Here is your vehicle."));
     LOGI("The host is in a vehicle with no seat for us (model %d): one for the partner too, we sit in it", model);
 }
 
@@ -2487,13 +2487,13 @@ bool Players::OnCommand(const std::string& cmd, const std::vector<std::string>& 
         std::string colour = args.empty() ? "" : ToLower(args[0]);
         if (colour == "default" || colour == "off") colour.clear();
         if (!colour.empty() && BlipColour(colour) < 0) {
-            ui::TheChat().AddError(TR("Цвет метки: white, red, green, blue, yellow, RRGGBB или default.",
+            ui::TheChat().AddError(TR("Color de la marca: white, red, green, blue, yellow, RRGGBB o default.",
                                       "The mark's colour: white, red, green, blue, yellow, RRGGBB or default."));
             return true;
         }
         SetMarkColour(colour);
-        ui::TheChat().AddSystem(colour.empty() ? TR("Ваша метка у напарника снова обычного цвета.", "Your mark has its usual colour for your partner again.")
-                                               : Format(TR("Ваша метка у напарника теперь %s.", "Your mark is %s for your partner now."), colour.c_str()));
+        ui::TheChat().AddSystem(colour.empty() ? TR("Tu marca vuelve a tener el color normal para tu compañero.", "Your mark has its usual colour for your partner again.")
+                                               : Format(TR("Tu marca ahora es %s para tu compañero.", "Your mark is %s for your partner now."), colour.c_str()));
         return true;
     }
     return false;  // /tp and /tphere: requests (Teleport.cpp), carried out here once the other player says yes
@@ -2506,23 +2506,23 @@ bool Players::TeleportAllowed(const RemotePlayer& other, bool bring) {
     // takes the host to places with no door at all (a plane's hold in "Stowaway"), and the partner belongs there.
     if (!bring && other.state.area != 0) {
         if (other.id != Net().HostId() || !HostMissionRecent(0)) {
-            ui::TheChat().AddError(TR("Нельзя переместиться к напарнику, пока он в здании.",
+            ui::TheChat().AddError(TR("No puedes ir donde tu compañero mientras esté dentro de un edificio.",
                                       "You cannot go over to your partner while they are inside a building."));
             return false;
         }
         if (me->InVehicle()) {
-            ui::TheChat().AddError(TR("Выйдите из машины, чтобы переместиться к напарнику в здание.",
+            ui::TheChat().AddError(TR("Sal del vehículo para entrar donde tu compañero en el edificio.",
                                       "Get out of the vehicle to go over to your partner inside a building."));
             return false;
         }
     }
     if (bring && me->AreaCode() != 0) {
-        ui::TheChat().AddError(TR("Нельзя позвать напарника к себе, пока вы в здании.",
+        ui::TheChat().AddError(TR("No puedes traer a tu compañero mientras estés dentro de un edificio.",
                                   "You cannot bring your partner over while you are inside a building."));
         return false;
     }
     if (bring && OwnCarFrozen()) {
-        ui::TheChat().AddError(TR("Сейчас позвать напарника к себе нельзя: миссия держит вас на месте.",
+        ui::TheChat().AddError(TR("Ahora no puedes traer a tu compañero: la misión te mantiene en el sitio.",
                                   "You cannot bring your partner over now: the mission holds you in place."));
         return false;
     }
@@ -2537,7 +2537,7 @@ bool OwnCarFrozen() {
 
 void Players::GoToPlayer(const RemotePlayer& other) {
     GoTo(other, other.state.pos + CVector{1.0f, Net().Peers().size() > 1 ? (float)Net().MyId() : 0.0f, 0});  // two going at once
-    ui::TheChat().AddSystem(Format(TR("Вы переместились к %s.", "You went over to %s."), Net().PeerName(other.id).c_str()));
+    ui::TheChat().AddSystem(Format(TR("Te has movido junto a %s.", "You went over to %s."), Net().PeerName(other.id).c_str()));
 }
 
 void Players::Bring(uint8_t id) {
@@ -2550,7 +2550,7 @@ void Players::Bring(uint8_t id) {
     w.F32(p.z - 1.0f);
     w.I8(me->AreaCode());
     Net().Send(proto::CH_RELIABLE, w);
-    ui::TheChat().AddSystem(Format(TR("Игрок %s перемещён к вам.", "%s was brought over to you."), Net().PeerName(id).c_str()));
+    ui::TheChat().AddSystem(Format(TR("%s se ha movido a tu lado.", "%s was brought over to you."), Net().PeerName(id).c_str()));
 }
 
 void UseStreetDoor(int area, const CVector& inside, const CVector& from) {

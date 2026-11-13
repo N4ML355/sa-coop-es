@@ -908,7 +908,7 @@ public:
             if (from != Net().HostId() || Net().IsHost() || !Instance().m_applied || !core::IsPlayerReady()) return;
             Instance().SaveNow(true);
             Instance().KeepWeaponsOfSave();
-            ui::TheChat().AddSystem(TR("Хост сохранил игру. Ваши деньги, навыки и внешность тоже сохранены.",
+            ui::TheChat().AddSystem(TR("El host guardó la partida. Tu dinero, habilidades y aspecto también quedan guardados.",
                                        "The host saved the game. Your money, skills and look are saved too."));
         });
     }
@@ -989,16 +989,16 @@ public:
             // its own single player game went on as on a first visit, and the old CJ came into the new game (31.10).
             bool fresh = m_profile.empty() && (m_reset || flow::IsFollower());
             if (m_profile.empty()) {
-                ui::TheChat().AddSystem(fresh ? TR("Хост начал новую игру. Деньги, оружие, навыки и внешность у вас тоже начинаются заново.",
+                ui::TheChat().AddSystem(fresh ? TR("El host empezó una partida nueva. Tu dinero, armas, habilidades y aspecto también empiezan de cero.",
                                                    "The host started a new game. Your money, weapons, skills and look start over too.")
-                                              : TR("Вы здесь впервые. Дальше деньги, навыки и внешность у вас будут свои.",
+                                              : TR("Es tu primera vez. A partir de ahora tu dinero, habilidades y aspecto serán los tuyos.",
                                                    "You are here for the first time. From now on your money, skills and look "
                                                    "are your own."));
                 m_reset = false;
             } else if (ApplyProfile(m_profile, own, boughtOwn)) {
                 LOGI("Profile applied (%zu bytes)", m_profile.size());
                 m_quietUntil = now + 5000;
-                ui::TheChat().AddSystem(TR("Загружены ваши деньги, навыки и внешность.", "Your money, skills and look are loaded."));
+                ui::TheChat().AddSystem(TR("Se cargaron tu dinero, habilidades y aspecto.", "Your money, skills and look are loaded."));
             } else {
                 LOGW("Profile rejected (bad format), starting from the world's state");
             }
@@ -1129,7 +1129,7 @@ public:
         WriteFileBytes(path, &s, sizeof s);
         GiveWeapons(GetPedRef(FindPlayerPed(0)), s.slots);
         SaveNow(true);
-        ui::TheChat().AddSystem(TR("Хост загрузил игру. Ваше оружие снова как при его сохранении.",
+        ui::TheChat().AddSystem(TR("El host cargó una partida. Tus armas vuelven a ser como en ese guardado.",
                                    "The host loaded a game. Your weapons are back as they were at that save."));
     }
 
@@ -1167,7 +1167,7 @@ private:
 void PartnerSaved() {
     if (!flow::InHostWorld()) return;
     Progress::Instance().SaveNow(true);
-    ui::TheChat().AddSystem(TR("Ваши деньги, навыки и внешность сохранены и у хоста.",
+    ui::TheChat().AddSystem(TR("Tu dinero, habilidades y aspecto también quedan guardados en el host.",
                                "Your money, skills and look are saved on the host's side too."));
 }
 

@@ -1,0 +1,130 @@
+  En la carrera conjunta, incluida la de la historia, el segundo también compite. Tiene sus propios
+  puntos de control, a la derecha en pantalla se ven su puesto y el de quien invitó, y en la meta su
+  puesto sale en el chat. Si simplemente vas con el corredor o cerca de él, a la derecha se ve su
+  puesto.
+
+  A dúo se juegan también los estadios (Kickstart, Blood Ring, las carreras 8-Track y Dirt Track), el
+  trabajo de la cantera, el turno de aparcacoches del hotel y el polígono. En el estadio el segundo
+  aparece en la arena junto a quien invitó, en su moto o en un coche igual. Las coronas y los puntos
+  de control que coja suman a la puntuación común. En la cantera el segundo recibe una bulldozer o un
+  dumper igual cuando quien invitó se suba al suyo, y las rocas y bombas que empuje también cuentan.
+  En el turno del aparcacoches, el coche del cliente lo puede llevar cualquiera de los dos. Al polígono
+  se entra poniéndose en su marcador: el segundo se coloca en la misma cabina con la misma arma, y sus
+  aciertos a los blancos justo delante de la cabina suman a la puntuación común.
+
+  El reparto de Smoke en el campo (César llama por él los lunes y viernes de día, los miércoles y
+  sábados de noche) existe solo para el host. El amigo cerca ve su coche, sus marcas y los sacos de
+  dinero. Él también puede embestir el coche del repartidor o dispararle y recoger los sacos caídos
+  y el paquete. El dinero de cada saco y del paquete lo cobran los dos, si el amigo está a menos de
+  300 m del host.
+
+  Muchas actividades se pueden convertir en competición: el reto de puntos del baloncesto (con el
+  balón en las manos pulsa "Mirar atrás", normalmente el botón central del ratón), el billar,
+  el blackjack, la ruleta y la rueda de la fortuna del casino (las máquinas tragaperras y el video
+  póquer no cuentan), el baile del club, el concurso del encuentro de lowriders, Kickstart, Blood
+  Ring, 8-Track y Dirt Track de los estadios, las carreras y el triatlón «Beat the Cock!». En los
+  primeros 20 segundos desde que empieza pulsa U, y al segundo jugador le llegará el reto: Y lo
+  acepta, N lo rechaza. Quien acepte juega lo mismo en su juego y debe empezar en 3 minutos. Para el
+  baile y el baloncesto, a quien aceptó desde lejos el juego lo lleva enseguida junto a quien retó:
+  en la pista el baile empieza solo, los dos bailan al lado. Durante la competición, arriba de la
+  pantalla se ve el marcador con la puntuación de ambos. Mientras tu partida no haya empezado, allí
+  mismo se lee cuánto queda de los 3 minutos y cómo empezar. Al final el marcador mostrará el
+  resultado en grande, y el ganador aparecerá también en el chat. En el baloncesto, el baile, los
+  lowriders y el Kickstart se comparan los puntos; en las mesas de juego, lo ganado; en las carreras,
+  el triatlón y Blood Ring, el tiempo.
+  Si no pulsas U, juegas como siempre, en solitario. En la carrera y el triatlón, en la misma ventana
+  sigue habiendo Y para jugarlos juntos.
+
+  Al billar se puede jugar a dúo en una misma mesa. Acércate a la mesa y, mientras en pantalla está
+  la elección de apuesta, pulsa U. No hagas la apuesta hasta que tu amigo responda. Cuando tu amigo
+  pulse Y, elige la apuesta y confírmala. Tu amigo se pondrá en la mesa como segundo jugador, y
+  golpearéis por turnos. Quien pierde le da la apuesta al ganador. Si tu amigo tiene menos dinero,
+  la apuesta será todo lo que tenga. Cada uno hace su golpe
+  con su ratón o mando, y mira con la cámara de la mesa. Los dos estáis en la mesa con los tacos y
+  veis cómo el otro apunta y golpea. El ganador de la partida se ve en el chat.
+  Si la apuesta ya está hecha, tu amigo juega su propia partida en otra mesa, como competición.
+
+  El copiloto puede disparar desde la ventanilla. Mantén el botón derecho del ratón para asomarte con
+  el arma y dispara con el izquierdo. En las manos queda el arma de fuego con la que entraste. Si
+  entraste sin ella, llevarás una micro SMG, Tec-9 o MP5, si tienes alguna. Al conducir, el juego, como
+  siempre, da él mismo la pistola ametralladora. Se puede disparar desde la ventanilla con cualquier
+  arma de fuego: pistolas, escopetas, subfusiles, fusiles y rifles. El copiloto dispara también con
+  el RPG y el lanzador teledirigido, solo que sin apuntado automático. El conductor también apunta
+  y dispara donde quiera mientras mantiene el botón derecho del ratón, incluso en moto. Con el mando,
+  así solo dispara el copiloto. Mientras estás asomado como copiloto,
+  la rueda del ratón (en el mando, la cruceta arriba y abajo) cambia de arma entre las que tienen
+  balas. La radio del coche es una para los dos: la estación la cambia el conductor, y el copiloto
+  oye la misma canción desde el mismo sitio. Tu propia música (User Track Player) la oye cada uno la
+  suya. Si entraste de copiloto al compañero, tus acompañantes (la gente de la misión, por ejemplo
+  Denise, y tu banda) se sientan a los pocos segundos en los asientos libres, y cuando sales, salen
+  ellos también. La tabla del techo y el techo del descapotable del coche son iguales para los dos
+  jugadores.
+
+  La marca que pones en el mapa del menú de pausa la ve el compañero en su radar y en su mapa. Cuando
+  vas en coche, moto o bici, conduciendo o de copiloto, el radar muestra el camino por las carreteras:
+  línea roja hasta tu marca, y si no tienes marca propia, hasta la del compañero, y línea amarilla
+  hasta el objetivo de la misión. El camino se apaga en coop\coop.ini, sección [game]: gps = 0.
+  La casa que compra uno de vosotros aparece para los dos. El coche del garaje de la casa lo puede
+  dejar y coger cualquiera de vosotros. Sobre la cabeza del compañero se ven su salud,
+  su chaleco, su arma y sus estrellas de búsqueda, y mientras conduce el juguete de radiocontrol, todo
+  eso se ve sobre el juguete. Al compañero lo muestra el radar y el mapa con una flecha girada hacia
+  donde camina o conduce. El color de tu flecha lo eliges tú, en la ventana F9 o con el comando /blip
+  del chat (white, red, green, yellow, un color propio como RRGGBB, default): con ese color te ve el
+  compañero. La marca del compañero en el radar y
+  el rótulo sobre su cabeza se pueden quitar en el archivo coop\coop.ini, sección [game]: las líneas
+  partner_blip = 0 y name_tags = 0. Para volver al punto en lugar de la flecha: partner_arrow = 0.
+
+  Las armas, los botiquines y el dinero del suelo son comunes: lo que coge uno desaparece también
+  para el segundo. Las herraduras, las ostras, las fotos y los grafitis cuentan para los dos. Los
+  objetos de misión, el fuego, los territorios de banda, los chasis de los aviones, la hidráulica y
+  los remolques los ven los dos. Las explosiones, los cohetes, las granadas, los cañonazos de tanque,
+  el agua del camión de bomberos, los trenes y los juguetes de radiocontrol también se ven para los
+  dos. En un tren que no conduzca ninguno de los jugadores puede subir cualquiera de vosotros y
+  llevarlo él. Mientras el host tiene una misión de historia, los trenes ajenos están cerrados. La
+  guerra por el territorio junto al host la lleva el host, y provocarla matando bandidos se puede
+  a dúo. El amigo a más de 100 m del host puede empezar su propia guerra, y el host lo verá en el
+  chat. Para los dos se ven la gente dentro de los edificios, las puertas de Pay 'n' Spray y de los
+  talleres, el foco del helicóptero de policía, el coche del gancho de la grúa y los NPC que disparan
+  desde los coches, y la bocina la oyen los dos. La cúpula del paracaídas el segundo jugador todavía
+  no la ve, solo las animaciones.
+  El fuego que apagó el amigo se apaga también en el juego del host. El arma que la misión le da a CJ
+  la recibe también el amigo, así que con el spray de pintura para grafitis también puede ayudar. Si
+  la historia le quita a CJ todas las armas, el amigo junto al host también las pierde. Las estrellas
+  de búsqueda que da la misión las recibe también él junto al host.
+
+  Los trucos de clima, tráfico, peatones y velocidad del juego funcionan para los dos. Los trucos de
+  armas, dinero, salud y coches funcionan solo para quien los escribió.
+
+  La cinemática se salta entre los dos. Uno pulsa Enter, al segundo le aparece la pregunta, y acepta
+  con el mismo Enter o se niega con la tecla Esc.
+
+
+6. SI ALGO FALLA
+----------------
+  * No hay código de invitación. El host no tiene internet, o el firewall bloquea el servidor. Prueba
+    el método A o B del punto 4.
+  * El amigo ve "El servidor no responde", incluso por red local. Lo más habitual es que el firewall
+    o el antivirus del host lo impidan. El host crea la partida de nuevo y pulsa "Sí" en la ventana de
+    Windows (punto 5 de la instalación). Si la ventana no aparece y el amigo aún no entra, comprueba
+    que el antivirus no haya borrado o bloqueado coop\coop-server.exe.
+  * La ventana SA:COOP no aparece y F9 no funciona. Lo más probable es que no se ejecutó install.bat
+    o que los archivos no están junto a gta_sa.exe.
+  * El juego se cierra enseguida con el error «ASI Loader: This library isn't supported». Pasa cuando
+    el juego ya tenía Widescreen Fix u otro mod con su propio cargador vorbisFile.dll, y el install.bat
+    de la versión 0.3.1 o anterior renombró ese cargador a vorbisHooked.dll. Ejecuta el install.bat de
+    esta versión: devolverá el cargador a su sitio. A mano: borra vorbisFile.dll y renombra
+    vorbisHooked.dll a vorbisFile.dll.
+  * Las estrellas de búsqueda no desaparecen. Una estrella se apaga sola si no hay policía cerca. Dos
+    o más en la ciudad no se apagan solas en el juego normal: hace falta Pay 'n' Spray, un soborno o
+    guardar la partida.
+  * El mundo del host no se carga al amigo. Tenéis versiones distintas del juego o de los mods. Si el
+    chat habla de main.scm, difiere vuestro archivo de historia data\script\main.scm. Toma la carpeta
+    del juego del host.
+  * No se oye al amigo. Hay que hablar con la tecla B pulsada. Mientras está pulsada, a la izquierda
+    de la pantalla se enciende "Micrófono", y el amigo ve allí mismo que estás hablando. Si el
+    micrófono no se abrió o transmite silencio, el juego lo escribirá en el chat. Entonces en Windows
+    abre Configuración > Privacidad > Micrófono, permite el acceso a las aplicaciones de escritorio y
+    comprueba que el micrófono correcto sea el dispositivo de grabación predeterminado.
+  * El juego se cerró de golpe. Cuéntalo en github.com/Karimov-Akbar/sa-coop/issues y adjunta los
+    archivos coop.log y crash.log de la carpeta coop. Si tras el cierre ya volviste a iniciar el
+    juego, adjunta también coop.old.log: en él está el log del arranque anterior.

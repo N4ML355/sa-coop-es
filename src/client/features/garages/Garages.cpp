@@ -375,7 +375,7 @@ void Handle(uint8_t from, Reader& r) {
             Cmd(0x00A6).I(h).Run();  // DELETE_CAR: the vehicle sync tells the host's game it is gone
             ++gone;
         }
-        if (full) ui::TheChat().AddSystem(TR("Гараж хоста полон: машина осталась снаружи.", "The host's garage is full: the car stays outside."));
+        if (full) ui::TheChat().AddSystem(TR("El garaje del host está lleno: el coche se queda fuera.", "The host's garage is full: the car stays outside."));
         LOGI("Garage %s: the host keeps %d car(s) of ours now%s", NameOf(g).c_str(), gone, full ? ", no room for more" : "");
     } else if (op == GARAGE_BRING_OUT && Net().IsHost()) {  // every car kept here goes to its game, ours too: out of our store
         uint8_t* store = StoreOf(g);

@@ -215,8 +215,8 @@ void HandleTurf(uint8_t from, Reader& r) {
         g_partnerWar.owner = from, g_partnerWar.zone = zone;
         g_partnerWar.sent = ReadZone(zone);
         std::string name = ZoneName(zone);
-        ui::TheChat().AddSystem(name.empty() ? Format(TR("%s начинает войну банд за район.", "%s starts a gang war for a district."), who.c_str())
-                                             : Format(TR("%s начинает войну банд за район %s.", "%s starts a gang war for %s."),
+        ui::TheChat().AddSystem(name.empty() ? Format(TR("%s empieza una guerra de bandas por un territorio.", "%s starts a gang war for a district."), who.c_str())
+                                             : Format(TR("%s empieza una guerra de bandas por %s.", "%s starts a gang war for %s."),
                                                       who.c_str(), name.c_str()));
         LOGI("%s's gang war for zone %d starts", who.c_str(), zone);
     } else if (op == TURF_ZONE) {
@@ -233,8 +233,8 @@ void HandleTurf(uint8_t from, Reader& r) {
         if (!r.Ok() || from != g_partnerWar.owner || zone != g_partnerWar.zone) return;
         std::string name = ZoneName(zone);
         if (result == TURF_WON)
-            ui::TheChat().AddSystem(name.empty() ? Format(TR("%s отбивает район у врагов.", "%s takes the district from the enemy."), who.c_str())
-                                                 : Format(TR("%s отбивает у врагов район %s.", "%s takes %s from the enemy."), who.c_str(),
+            ui::TheChat().AddSystem(name.empty() ? Format(TR("%s toma el territorio a los enemigos.", "%s takes the district from the enemy."), who.c_str())
+                                                 : Format(TR("%s toma %s a los enemigos.", "%s takes %s from the enemy."), who.c_str(),
                                                           name.c_str()));
         EndPartnerWar(result == TURF_WON ? "won" : result == TURF_LEFT ? "left" : "called off");
     }
@@ -277,14 +277,14 @@ void HandleGangWar(uint8_t from, Reader& r) {
         g_hostWarShown = fought;
         std::string who = Net().PeerName(from), name = zone < Count() ? ZoneName(zone) : std::string();
         if (!fought)
-            ui::TheChat().AddSystem(Format(TR("Война банд у игрока %s закончилась.", "%s's gang war is over."), who.c_str()));
+            ui::TheChat().AddSystem(Format(TR("La guerra de bandas de %s terminó.", "%s's gang war is over."), who.c_str()));
         else if (flags & WAR_DEFENCE)
-            ui::TheChat().AddSystem(name.empty() ? Format(TR("%s отбивает нападение банд на свой район.", "%s fights off a gang attack."), who.c_str())
-                                                 : Format(TR("%s отбивает нападение банд на район %s.", "%s fights off a gang attack on %s."),
+            ui::TheChat().AddSystem(name.empty() ? Format(TR("%s repelen el ataque de bandas a su territorio.", "%s fights off a gang attack."), who.c_str())
+                                                 : Format(TR("%s repelen el ataque de bandas a %s.", "%s fights off a gang attack on %s."),
                                                           who.c_str(), name.c_str()));
         else
-            ui::TheChat().AddSystem(name.empty() ? Format(TR("%s начинает войну банд за район.", "%s starts a gang war for a district."), who.c_str())
-                                                 : Format(TR("%s начинает войну банд за район %s.", "%s starts a gang war for %s."),
+            ui::TheChat().AddSystem(name.empty() ? Format(TR("%s empieza una guerra de bandas por un territorio.", "%s starts a gang war for a district."), who.c_str())
+                                                 : Format(TR("%s empieza una guerra de bandas por %s.", "%s starts a gang war for %s."),
                                                           who.c_str(), name.c_str()));
         LOGI("The host's gang war%s: %s", (flags & WAR_DEFENCE) ? " (a defence)" : "", fought ? "fought" : "over");
     }

@@ -33,28 +33,28 @@ static BOOL WINAPI CtrlHandler(DWORD type) {
 
 static void WriteDefaultConfig(const std::wstring& path) {
     const char* text =
-        "; Настройки сервера SA:COOP\r\n"
+        "; Ajustes del servidor de SA:COOP\r\n"
         "[server]\r\n"
         "name = SA:COOP server\r\n"
         "port = 7788\r\n"
-        "; Оставьте пустым, если пароль не нужен.\r\n"
+        "; Déjalo vacío si no quieres contraseña.\r\n"
         "password =\r\n"
-        "; Сколько игроков в игре: от 2 до 4.\r\n"
+        "; Cuántos jugadores hay en la partida: de 2 a 4.\r\n"
         "max_players = 2\r\n"
-        "; Ник игрока, который всегда будет хостом. Если пусто, хостом становится тот, кто зашёл первым.\r\n"
+        "; Nick del jugador que siempre será el host. Si está vacío, será el host quien entre primero.\r\n"
         "host =\r\n"
-        "motd = Добро пожаловать! Чтобы увидеть список команд, напишите /help.\r\n"
-        "; Поставьте 1, чтобы игроки могли ранить и убивать друг друга.\r\n"
+        "motd = ¡Bienvenido! Para ver la lista de comandos, escribe /help.\r\n"
+        "; Pon 1 para que los jugadores puedan herir y matarse entre ellos.\r\n"
         "friendly_fire = 0\r\n"
-        "; Поставьте 0, чтобы напарники не могли перемещаться командами /tp и /tphere.\r\n"
+        "; Pon 0 para que los compañeros no puedan moverse con los comandos /tp y /tphere.\r\n"
         "partner_teleport = 1\r\n"
-        "; Поставьте 1, чтобы гибель напарника проваливала сюжетную миссию хоста.\r\n"
+        "; Pon 1 para que la muerte de un compañero haga fallar la misión de historia del host.\r\n"
         "shared_life = 0\r\n"
-        "; Игра через интернет (UPnP, код приглашения, пробивка NAT). Если поставить 0, останется только локальная сеть.\r\n"
+        "; Juego por internet (UPnP, código de invitación, apertura de NAT). Si pones 0, quedará solo la red local.\r\n"
         "internet = 1\r\n"
-        "; Ретранслятор на случай, если друг не может подключиться по коду.\r\n"
-        "; С бесплатным аккаунтом metered.ca:   turn = metered:<имя приложения>:<API-ключ>\r\n"
-        "; С любым TURN-сервером:               turn = turn:<адрес>:<порт>:<логин>:<пароль>\r\n"
+        "; Relé para cuando tu amigo no pueda conectar por código.\r\n"
+        "; Con una cuenta gratuita de metered.ca:   turn = metered:<nombre de la aplicación>:<clave API>\r\n"
+        "; Con cualquier servidor TURN:              turn = turn:<dirección>:<puerto>:<usuario>:<contraseña>\r\n"
         "turn =\r\n";
     WriteFileBytes(path, text, strlen(text));
 }
@@ -132,7 +132,7 @@ int wmain(int argc, wchar_t** argv) {
     if (!Writable(dataDir))
         if (std::wstring own = UserDataDir(dataDir); !own.empty()) dataDir = own;
     log::Open(dataDir + L"server.log", true);
-    if (dataDir != wantedDir) LOGW("Нет записи в %s: данные сервера в %s", WideToUtf8(wantedDir).c_str(), WideToUtf8(dataDir).c_str());
+    if (dataDir != wantedDir) LOGW("No hay registro en %s: datos del servidor en %s", WideToUtf8(wantedDir).c_str(), WideToUtf8(dataDir).c_str());
 
     if (!FileExists(configPath)) WriteDefaultConfig(configPath);
     Ini ini;
@@ -167,14 +167,14 @@ int wmain(int argc, wchar_t** argv) {
         else if (a == L"--config" || a == L"--data") ++i;
     }
 
-    LOGI("%s сервер %s (протокол %u)", COOP_NAME, COOP_VERSION_STR, kProtocolVersion);
+    LOGI("%s servidor %s (protocolo %u)", COOP_NAME, COOP_VERSION_STR, kProtocolVersion);
     if (!g_server.Start(cfg)) {
-        LOGE("Сервер не запущен. Нажмите Enter для выхода.");
+        LOGE("El servidor no arrancó. Pulsa Enter para salir.");
         getchar();
         return 1;
     }
     SetConsoleCtrlHandler(CtrlHandler, TRUE);
-    LOGI("Команды консоли: players, kick <ник или номер> [причина], say <текст>, quit");
+    LOGI("Comandos de consola: players, kick <nick o número> [motivo], say <texto>, quit");
 
     std::thread input([] {
         HANDLE in = GetStdHandle(STD_INPUT_HANDLE);

@@ -76,5 +76,5 @@ ClientConfig& Cfg();
 
 }  // namespace coop
 
-// A text of the interface in both languages, where it is used: TR("Подключиться", "Connect").
-#define TR(ru, en) (::coop::Cfg().english ? (en) : (ru))
+// A text of the interface in both languages, where it is used: TR("Conectar", "Connect").
+#define TR(es, en) (::coop::Cfg().english ? (en) : (es))

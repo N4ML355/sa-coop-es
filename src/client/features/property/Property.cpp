@@ -147,7 +147,7 @@ public:
             }  // a story purchase of the host comes to the partner with the host's world
             LOGI("Property %d bought by player %d: %s", k, from, applied ? "applied" : "not applied here");
             if (applied)
-                ui::TheChat().AddSystem(Format(TR("Недвижимость, купленная %s, теперь есть и у вас.",
+                ui::TheChat().AddSystem(Format(TR("La propiedad que compró %s ahora también es tuya.",
                                                   "The property %s bought is yours too now."),
                                                Net().PeerName(from).c_str()));
             it = g_pending.erase(it);

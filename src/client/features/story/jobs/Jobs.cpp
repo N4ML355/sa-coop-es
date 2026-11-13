@@ -633,8 +633,8 @@ std::vector<Tell> Update(const std::string& joined, const std::string& owned) {
 
 std::string LootText(std::string& hint) {
     if (!g_atVan || g_stashed != -1) return "";
-    hint = TR("F - положить", "F: put it in");
-    return TR("Положить вещь в фургон?", "Put the thing into the van?");
+    hint = TR("F: dejarlo", "F: put it in");
+    return TR("¿Dejar la cosa en la furgoneta?", "Put the thing into the van?");
 }
 
 int Stashed() {
