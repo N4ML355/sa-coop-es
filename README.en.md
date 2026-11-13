@@ -15,6 +15,16 @@
 
 <p align="center"><a href="README.md">Español</a> · <b>English</b></p>
 
+> [!IMPORTANT]
+> **This is a translation, not the original project.** This repository is a personal fork of the
+> [SA:COOP](https://github.com/Karimov-Akbar/sa-coop) mod by **Karimov-Akbar**, made to play it in Spanish.
+>
+> - All credit for the mod belongs to the original author: its features, its code and its development.
+> - The Spanish translation was produced with the help of **generative AI** and adapted for the game.
+> - This fork is not affiliated with the original author. Bugs in the mod itself belong in
+>   [his repository](https://github.com/Karimov-Akbar/sa-coop/issues); translation issues belong in this fork.
+> - The original project's [MIT](LICENSE) license is kept unchanged.
+
 SA:COOP is a mod for GTA San Andreas that lets two, three or four players go through the story together over the
 network. One player is the host: the game runs on their save, and they start the missions. The others connect to them
 and play in the same world as characters of their own, with their own money, skills and look.
