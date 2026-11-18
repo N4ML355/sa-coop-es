@@ -101,8 +101,11 @@ ven los demás jugadores.
 
 ### Coches
 
-Cada uno conduce o va de copiloto con otro. El copiloto dispara desde la ventanilla: el botón derecho del ratón lo
-asoma con el arma, y el izquierdo dispara. El copiloto dispara así también con el RPG y el lanzacohetes
+Cada uno conduce o va de copiloto con otro. En el Shamal y otros aviones sin asientos de pasajero, y en
+helicópteros y barcos sin sitio libre, la tecla G te sube a bordo con el conductor: en un barco te sientas en sus
+asientos y te levantas para disparar con la vista del arma (la tecla de cambiar cámara), en un avión el primero se
+sienta junto al piloto, y la tecla de entrar te baja, fuera de un avión en el aire con paracaídas. El copiloto
+dispara desde la ventanilla: el botón derecho del ratón lo asoma con el arma, y el izquierdo dispara. El copiloto dispara así también con el RPG y el lanzacohetes
 teledirigido, solo que sin apuntado automático. El conductor también apunta y dispara donde quiera mientras mantiene
 el botón derecho del ratón, incluso en moto. La radio del coche es una para todos: la estación la cambia el
 conductor, y los copilotos oyen la misma canción desde el mismo sitio. El tuning y los daños los ven los demás
@@ -154,17 +157,38 @@ y cada uno elige el suyo: el host puede tener el español y el compañero el ing
 
 ### Animaciones
 
-La tecla U abre la ventana de animaciones. Tiene 250 animaciones: emociones, poses, acciones y bailes del juego,
-16 animaciones a dúo (apretones de manos, saludos de banda, mano en el hombro, trato, regalo, discusión, beso) y 88
-animaciones de packs de otros autores, entre ellas bailes de Fortnite, breakdance y parkour. En las pestañas están
-las animaciones básicas, como en los servidores RP de SA-MP: sentarse, tumbarse, fumar, comer, teléfono, gestos. La
-animación elegida se muestra enseguida en la ventana sobre una copia de tu CJ, y los demás la ven en tu personaje.
-La animación a dúo la acepta el compañero con Y, y su CJ se pone enfrente del tuyo. Las poses, posturas, bailes y
-sentados se mantienen hasta que pulses espacio o F. Las animaciones cortas las detiene cualquier movimiento. Tus
-animaciones propias de archivos .ifp se ponen en la carpeta `coop/anims`: el otro las ve si tiene el mismo archivo.
-Las animaciones de los packs las trae el propio mod, se cargan aparte y no sustituyen nada del juego.
+La tecla U abre la ventana de animaciones. Tiene 234 animaciones: emociones, poses, acciones y bailes del juego,
+16 animaciones a dúo (apretones de manos, saludos de banda, mano en el hombro, trato, regalo, discusión, beso) y 72
+animaciones de packs de otros autores, entre ellas bailes, breakdance y parkour. En las pestañas están las
+animaciones básicas de los servidores RP de SA-MP: sentarse, tumbarse, fumar, comer, teléfono, gestos. Fumar, beber,
+comer, el teléfono y la cámara ponen a CJ en la mano un cigarro, una botella, una lata, una hamburguesa, un teléfono
+o una cámara. La animación elegida se muestra enseguida en la ventana sobre una copia de tu CJ, y los demás la ven en
+tu personaje. La animación a dúo la acepta el compañero con Y, y su CJ se pone enfrente del tuyo. Las poses,
+posturas, bailes y sentados se mantienen hasta que pulses espacio o F. Las animaciones cortas las detiene cualquier
+movimiento. Tus animaciones propias de archivos .ifp se ponen en la carpeta `coop/anims`: el otro las ve si tiene el
+mismo archivo. Las animaciones de los packs las trae el propio mod, se cargan aparte y no sustituyen nada del juego.
+Cuando escribes en el chat, CJ gesticula un momento, como si hablara.
 
 <p align="center"><img src="docs/images/animations.gif" alt="La ventana de animaciones con una copia de CJ; después CJ baila en Grove Street"></p>
+
+### Skins
+
+La tecla F4 abre la ventana de skins. Tiene la gente normal del juego en pestañas (hombres, mujeres, bandas,
+servicio), packs de skins de otros autores que trae el mod (nuevos miembros de Families, Ballas, Vagos y Aztecas, las
+bandas de San Fierro y Las Venturas, motoristas, peatones beta y peatones recortados del juego) y tus skins propios.
+El skin elegido se muestra enseguida en la ventana, y todos los jugadores ven el que llevas. Se mantiene tras cargar
+un guardado y en las cinemáticas, donde el host hace de CJ con su skin para todos y mueve los labios mientras CJ
+habla, y los compañeros están al lado en los suyos. «Volver a CJ» devuelve a CJ con su ropa. Tus skins propios van a
+la carpeta `coop/skins` como un .dff y un .txd del mismo nombre. Otro jugador ve ese skin si tiene los mismos
+archivos. Un skin habla con la voz de su persona y camina como ella. Para tu skin propio, una línea del `peds.ide`
+del juego en `coop/skins/peds.ide` se la da. En las cinemáticas y los diálogos de la historia el héroe con skin
+tiene voz propia, femenina o masculina según el skin, y el nombre de CJ no suena ni en el habla ni en los
+subtítulos. Estas voces van en la carpeta `coop/voices` del archivo; sin ella suena la voz de CJ.
+
+<p align="center">
+  <img src="docs/images/skins.gif" width="49%" alt="La ventana F4 de skins: vistas previas de los packs y después el skin de Families elegido sobre CJ en su casa">
+  <img src="docs/images/skin-cutscene.gif" width="49%" alt="Una cinemática con Big Smoke: el host hace de CJ con un skin de mujer y los compañeros están al lado en los suyos">
+</p>
 
 ### Trabajos y actividades juntos
 
@@ -203,13 +227,17 @@ estadios, carreras y triatlón.
 ### Lo demás
 
 Hay chat de texto y de voz, y cuanto más lejos está el compañero, más bajo se oye. La marca del mapa la ven los
-demás en su radar, y la casa comprada aparece para todos. Sobre la cabeza del compañero se ven su salud, su chaleco,
-su arma y sus estrellas de búsqueda, y cuando conduce el juguete de radiocontrol, todo eso se ve sobre el juguete.
-La guerra por el territorio junto al host la lleva el host, y provocarla matando bandidos se puede juntos. El
-compañero a más de 100 m del host puede empezar su propia guerra, y el host verá en el chat por qué territorio va y
-cómo acabó. Los trucos de clima, tráfico, peatones y velocidad del juego funcionan para todos, y los de armas,
-dinero y salud solo para quien los escribió. Los códigos temáticos como la fiesta de la playa cambian los peatones
-de todos, pero la ropa y la katana las recibe solo quien escribió el código.
+demás en su radar (con más de un compañero, la de un compañero en el color de su flecha), y la casa comprada aparece
+para todos. Cada uno elige el color de su flecha en la ventana F9 o con `/blip`, también el host. Los demás ven ese
+nick en el chat y sobre su cabeza, y su marca del mapa con ese color, también con dos jugadores, y el camino del
+radar hasta esa marca en ese color. La marca propia y el camino hasta ella van en el color propio. Sobre la cabeza
+del compañero se ven su salud, su chaleco, su arma y sus estrellas de búsqueda, y cuando vuela el juguete de
+radiocontrol, se ven sobre el juguete. La guerra por el territorio junto al host la lleva el host, y matar bandidos
+de la banda rival los provoca entre todos. Un compañero a más de 100 m del host puede empezar su propia guerra, y el
+host verá en el chat por qué territorio va y cómo acabó. Los trucos de clima, tráfico, peatones y velocidad del juego
+funcionan para todos, y los de armas, dinero y salud solo para quien los escribió. El host puede prohibir los códigos
+de trucos a los compañeros con la casilla de la ventana F9. Los códigos temáticos como la fiesta de la playa cambian
+los peatones de todos, pero la ropa y la katana las recibe solo quien escribió el código.
 
 ![El chat de los jugadores y el rótulo sobre otro jugador con su salud y su arma](docs/images/chat.jpg)
 
@@ -228,14 +256,15 @@ Launcher, primero hay que volver a la 1.0 US, por ejemplo con GTA SA Downgrader.
 La guía detallada para jugadores va en el archivo `Instrucciones.txt` del archivo comprimido.
 
 Para actualizar, descomprime el archivo nuevo sobre los archivos viejos. Los ajustes y el progreso de los
-compañeros se quedan, y no hace falta ejecutar `install.bat` otra vez. Todos los jugadores deben actualizar:
-versiones distintas del mod no se conectan entre sí.
+compañeros se quedan, y no hace falta ejecutar `install.bat` otra vez. El archivo `coop\packs\fortnite.ifp` de la
+versión anterior ya no hace falta y se puede borrar. Las versiones 0.3.3 y 0.3.4 no se conectan entre sí, así que
+deben actualizar todos los jugadores.
 
 ## Cómo jugar
 
 El host pulsa F9, abre la pestaña «Crear partida», elige un guardado y pulsa «Iniciar el servidor». Si ya está dentro
 del juego, el servidor se crea con la partida actual. Junto a la contraseña el host elige cuántos jugarán: 2, 3 o 4.
-La casilla «Daño entre compañeros» sobre el botón permite herirse entre jugadores. A los pocos segundos la ventana
+La casilla «Daño entre compañeros» sobre el botón permite herirse entre jugadores, y la de los códigos de trucos se los prohibe a los compañeros. A los pocos segundos la ventana
 mostrará un código tipo `XXXX-XXXX-XXXX`. Hay que enviárselo a los amigos. El código lleva dentro la IP externa del
 host, así que envíaselo solo a quienes jueguen contigo.
 
@@ -264,15 +293,18 @@ Sin eso el amigo ve «El servidor no responde», incluso por red local. Si el an
 | Tecla | Qué hace |
 |---|---|
 | F9 | la ventana SA:COOP |
-| T | chat: Enter envía el mensaje, Esc cierra |
+| T | chat: Enter envía el mensaje, Esc cierra el chat |
 | B | chat de voz mientras la tecla está pulsada (el modo se cambia en la ventana F9) |
 | G | entrar de copiloto en el coche más cercano por la puerta más cercana |
 | Triángulo (mantener) | en el mando: entrar de copiloto |
-| Botón derecho del ratón | en un coche con arma: asomarse y apuntar, disparar con el izquierdo |
-| F2 | jugadores: dinero, transferencias de dinero y armas; con más de dos jugadores, sus números y /tp y /tphere con botones |
+| Y / N | sí o no a una pregunta del centro de la pantalla (/tp, una invitación, un reto). En un marcador de misión el host empieza la misión enseguida con Y |
+| Derecha / izquierda de la cruceta | en el mando: lo mismo que Y y N |
+| Botón derecho del ratón | en un vehículo con arma: asomarse y apuntar, disparar con el botón izquierdo |
+| F2 | jugadores: dinero, dar dinero y armas, y con más de dos jugadores sus números y /tp y /tphere con un clic |
 | U | animaciones: emociones, poses, acciones, bailes, animaciones a dúo y propias |
+| F4 | skins: la gente normal del juego y los tuyos propios |
 | F7 | ocultar la interfaz y recuperarla |
-| Enter / Esc | en cinemática: proponer el salto y aceptar / rechazar |
+| Enter / Esc | en cinemática: proponer el salto, aceptar / rechazar |
 
 En el chat funcionan los comandos `/help`, `/players`, `/tp` (ir donde el compañero, si no está en un edificio) y
 `/tphere` (traer al compañero a tu lado). Con más de dos jugadores, tras el comando va el número del jugador:
@@ -323,6 +355,8 @@ y las ventanas.
   y sin la suya la radio le queda apagada.
 - Los mods por modloader funcionan. Modelos, texturas y efectos los ve cada uno suyos. Un coche que un mod añade con
   un número nuevo solo lo ve quien tenga ese mod.
+- CLEO, SilentPatch, el limitador de límites de fastman92 y el mod de primera persona (First Person Mod 3.0 de
+  BoPoH) funcionan, también con skins propios. Cuando SA-MP inicia el juego, el mod se apaga solo y no se mete con él.
 
 ## Errores y sugerencias
 
@@ -389,12 +423,22 @@ Cómo funciona el mod por dentro y por qué está hecho así está descrito en
   ([LibertyCity](https://libertycity.net/files/gta-san-andreas/132610-new-static-animations.html)), las poses en el suelo de Ruslan Konorov
   ([LibertyCity](https://libertycity.net/files/gta-san-andreas/132637-static-animations.html)), las acciones de GTA LCS en la versión de Mystertv y Junior_Djjr
   ([LibertyCity](https://libertycity.net/files/gta-san-andreas/140391-new-idle-animations-from-gta-lcs.html)), los bailes disco de GRAF MC
-  ([1](https://libertycity.net/files/gta-san-andreas/119882-anim-dance.html), [2](https://libertycity.net/files/gta-san-andreas/127294-anim-dance-v2.html)), los bailes de Fortnite de Sergio Persson
-  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/168251-dances-from-fortnite-music-v.2.html)), los bailes de fiesta de ATField02_GR
+  ([1](https://libertycity.net/files/gta-san-andreas/119882-anim-dance.html), [2](https://libertycity.net/files/gta-san-andreas/127294-anim-dance-v2.html)), los bailes de fiesta de ATField02_GR
   ([LibertyCity](https://libertycity.net/files/gta-san-andreas/242533-new-dance-animations.html)), el breakdance y los trucos de Arch
   ([LibertyCity](https://libertycity.net/files/gta-san-andreas/26294-new-moves-breakdance-somersaults-and-more.html)), la acrobacia de Spirit
   ([LibertyCity](https://libertycity.net/files/gta-san-andreas/34680-acrostreet-and-tricking-mod-v1.html)), el parkour de Paul_Cortez
   ([wiki de MTA](https://wiki.multitheftauto.com/wiki/EngineLoadIFP)).
+- Los skins de la pestaña «Packs» de la ventana F4 (`package/coop/skinpacks`) vienen de mods de otros autores con su
+  permiso; de cada uno solo sus modelos nuevos: las bandas Families, Ballas, Vagos y Aztecas de CemeteryBlunts con
+  assets de Endochronic, Cleon77, INNOCENT KILLAZ, Flaqko, Vados, Qube, Thiago555aug y Junior_Djjr ([1](https://libertycity.net/files/gta-san-andreas/207900-hq-families-pack-rosa-quality.html),
+  [2](https://libertycity.net/files/gta-san-andreas/206135-hq-ballas-pack-rosa-quality.html), [3](https://libertycity.net/files/gta-san-andreas/203021-hq-vagos-pack-rosa-quality.html),
+  [4](https://libertycity.net/files/gta-san-andreas/210958-hq-aztecas-pack-rosa-quality.html)), los peatones recortados del juego por
+  Jéssica Natália, Junior_Djjr y falsenail ([LibertyCity](https://libertycity.net/files/gta-san-andreas/179162-restored-unused-peds-unoffical-update.html)),
+  los peatones beta de Camel, Shiro_Mori, Babayka, Felo23, lk_1997_kl, Pobeda1945X2, Artur$MD, Cleoude y badboy_zay reunidos por Elmos
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/231970-beta-peds-restored.html)), las bandas San Fierro Rifa, Da Nang Boys,
+  Tríadas, Mafia italiana y rusa y Angels of Death MC del pack de wizvich con assets de CemeteryBlunts, SlingShot753,
+  TylerNixon, DannyMODS, OgGato, DanXVII, MinnieMan121249, Persh, Stacks, Exocemetry, Jeansowaty y Thiago555aug
+  ([LibertyCity](https://libertycity.net/files/gta-san-andreas/240761-criminal-peds-vary.html)).
 - Las direcciones y estructuras del motor se comprobaron con los proyectos
   [gta-reversed](https://github.com/gta-reversed/gta-reversed) y [plugin-sdk](https://github.com/DK22Pac/plugin-sdk).
 

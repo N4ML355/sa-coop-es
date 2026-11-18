@@ -19,6 +19,7 @@
 #include "shared/config/Config.h"
 #include "shared/lib/core/Core.h"
 #include "shared/ui/chat/Chat.h"
+#include "shared/ui/input/Input.h"
 
 namespace coop::teleport {
 
@@ -168,7 +169,7 @@ bool Key(bool yes) {
 std::string Text(std::string& hint) {
     DropStale();
     if (g_asking.empty()) return "";
-    hint = TR("Y: sí, N: no", "Y: yes, N: no");
+    hint = ui::AnswerHint(TR("sí", "yes"), TR("no", "no"));
     return Format(g_asking.front().bring ? TR("%s te llama a su lado", "%s asks you over") : TR("%s pide moverse a tu lado", "%s asks to come over"),
                   Net().PeerName(g_asking.front().who).c_str());
 }

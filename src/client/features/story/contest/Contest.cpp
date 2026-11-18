@@ -26,6 +26,7 @@
 #include "shared/game/Game.h"
 #include "shared/lib/core/Core.h"
 #include "shared/ui/chat/Chat.h"
+#include "shared/ui/input/Input.h"
 
 namespace coop::contest {
 
@@ -62,7 +63,7 @@ Metric MetricOf(uint8_t kind) {
     }
 }
 
-// what the texts call it ("Соревнование: бильярд"), picked when shown: the language can be switched in the menu
+// what the texts call it ("Competición: billar"), picked when shown: the language can be switched in the menu
 std::string KindName(uint8_t kind, int32_t variant) {
     switch (kind) {
         case BASKET: return TR("baloncesto", "basketball");
@@ -154,7 +155,7 @@ bool StoryRuns() {
 }
 
 std::string Who(uint8_t id) { return Net().PeerName(id); }
-// "игрока %s" with one other player, "других игроков" with more
+// "del jugador %s" with one other player, "de otros jugadores" with more
 std::string Others() {
     if (Net().Peers().size() == 1) return Format(TR("%s", "%s"), Who(Net().Peers().begin()->first).c_str());
     return TR("los otros jugadores", "the other players");
@@ -543,7 +544,7 @@ std::string Text(std::string& hint) {
     hint.clear();
     if (!Net().Online()) return "";
     if (g_c.phase == Phase::CALLED) {
-        hint = TR("Y: aceptar, N: rechazar", "Y: accept, N: decline");
+        hint = ui::AnswerHint(TR("aceptar", "accept"), TR("rechazar", "decline"));
         return Format(TR("%s te reta a una competición: %s", "%s challenges you: %s"), Who(g_c.with).c_str(),
                       KindName(g_c.kind, g_c.variant).c_str());
     }
@@ -642,7 +643,7 @@ void Drop() {
 
 // A basketball court's script (BBALL, near its player):
 //  * It makes its ball only while the ball's spot is off the screen (NOT IS_POINT_ON_SCREEN), not to show it pop up. A
-//    player watching the other one play at the same hoop had no ball until he looked away (03.11: "мяча нету",
+//    player watching the other one play at the same hoop had no ball until he looked away (03.11: "there is no ball",
 //    20 s). In a session the spot counts as off the screen.
 //  * Who took a basketball challenge starts the points challenge as soon as the ball is in his hands (the user's word,
 //    03.11: the partner did not know he had to press Look Behind). BBALL asks for Look Behind then (IS_BUTTON_PRESSED 0
