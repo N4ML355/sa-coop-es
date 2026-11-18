@@ -290,7 +290,6 @@ void HandleChatSubmit(const std::string& text) {
     if (Net().Online()) Net().SendChat(text), anims::ChatGesture();
     else ui::TheChat().AddError(TR("No estás conectado. Pulsa F9 para abrir la ventana de SA:COOP.",
                                    "You are not connected. Press F9 to open the SA:COOP window."));
-                                   "You are not connected. Press F9 to open the SA:COOP window."));
 }
 
 void CommonFrame() {
