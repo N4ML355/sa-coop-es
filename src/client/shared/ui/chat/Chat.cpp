@@ -65,9 +65,10 @@ static std::wstring ReadClipboard() {
 }
 
 void Chat::ProcessInput() {
+    Input::Typed typed = In().TakeTyped();  // taken while closed too: no old keys when it opens
     if (!m_open) return;
     auto& st = In().State();
-    for (int vk : st.keyDowns) {
+    for (int vk : typed.keyDowns) {
         switch (vk) {
             case VK_RETURN: {
                 std::wstring text = m_input;
@@ -159,7 +160,7 @@ void Chat::ProcessInput() {
         }
     }
     bool charsTyped = false;
-    for (wchar_t c : st.chars) {
+    for (wchar_t c : typed.chars) {
         if (st.ctrl) continue;  // Ctrl+V etc. produce control chars; already filtered
         if (m_input.size() >= kMaxInput) break;
         m_input.insert(m_input.begin() + (ptrdiff_t)m_cursor, c);
@@ -167,8 +168,8 @@ void Chat::ProcessInput() {
         charsTyped = true;
     }
     if (charsTyped) Suggest::Update(m_input);
-    if (st.wheel) {
-        m_scroll = std::clamp(m_scroll + st.wheel, 0, std::max<int>(0, (int)m_lines.size() - kVisibleLines));
+    if (typed.wheel) {
+        m_scroll = std::clamp(m_scroll + typed.wheel, 0, std::max<int>(0, (int)m_lines.size() - kVisibleLines));
     }
 }
 

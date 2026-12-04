@@ -55,4 +55,4 @@ body:
       description: >-
         Arrastra aquí el archivo `coop\coop.log` de la carpeta del juego de quien tuvo el error. Si el juego se cerró
         de golpe, hace falta también `coop\crash.log`, y si no se logra conectar, el `coop\server-data\server.log`
-        del host.
+        del host. Los archivos serán visibles para quienes abran esta página.

@@ -1,3 +1,26 @@
+SA:COOP 0.3.5 — actualización del fork en español
+================================================
+
+  Descomprime el mod en la carpeta del juego, junto a gta_sa.exe, no en modloader.
+  Para una primera instalación ejecuta install.bat. Para actualizar, sobrescribe los
+  archivos anteriores: los ajustes y el progreso se conservan.
+  Todos los jugadores deben actualizar: 0.3.4 y 0.3.5 no se conectan entre sí.
+
+  El código de invitación tiene ahora el formato XXXXX-XXXXX-XXXXX-XXXXX.
+  En la ventana F9, el host puede copiarlo y enviarlo a sus amigos. Si compartís
+  router, podéis usar la dirección de «En la misma red» que aparece bajo el código.
+
+  En coop\coop.ini, sección [voice], proximity = 2 silencia al compañero a más
+  de 60 metros o en otro interior. proximity = 1 reduce el volumen con la distancia
+  sin silenciarlo del todo, y proximity = 0 mantiene el volumen.
+
+  En el objetivo de una misión, el host ve a quién espera y puede continuar con Y.
+  Con un skin, peluqueros, vendedores, novias y bandas tampoco te llaman CJ:
+  las nuevas frases están en coop\voices\speech.pak.
+
+Actividades y consejos
+----------------------
+
   En la carrera conjunta, incluida la de la historia, el segundo también compite. Tiene sus propios
   puntos de control, a la derecha en pantalla se ven su puesto y el de quien invitó, y en la meta su
   puesto sale en el chat. Si simplemente vas con el corredor o cerca de él, a la derecha se ve su

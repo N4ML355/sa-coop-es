@@ -1,51 +1,63 @@
 Mod para GTA San Andreas 1.0 US con el que la historia se puede pasar entre dos, tres o cuatro jugadores por red.
 
-## Qué hay de nuevo
+## Qué hay de nuevo en 0.3.5
 
-- **Skins, tecla F4.** La ventana de skins tiene la gente normal del juego por pestañas, 266 skins de packs de otros autores (los nuevos miembros de Families, Ballas, Vagos y Aztecas, las bandas de San Fierro y Las Venturas, motoristas, peatones beta y peatones recortados del juego) y tus skins propios de la carpeta `coop\skins`. El skin puesto lo ven todos los jugadores. Se mantiene tras cargar un guardado y en las cinemáticas: el host hace el papel de CJ con su skin y mueve los labios, y los compañeros están al lado en los suyos. Con un skin tu personaje camina como su persona y habla con su voz.
-- **La voz del héroe con skin.** En las cinemáticas y los diálogos de la historia el héroe con skin tiene voz propia, femenina o masculina según el skin, y el nombre de CJ no suena ni en el habla ni en los subtítulos. Las voces van en la carpeta `coop\voices` del archivo, por eso el archivo pesa unos 520 MB. Sin esa carpeta suena la voz de CJ.
-- **A bordo sin sitios, tecla G.** En el Shamal y otros aviones sin asientos de pasajero, y en helicópteros y barcos sin sitio libre, la tecla G te sube a bordo con el conductor. En un barco cada uno tiene su asiento, y con la vista del arma el jugador se levanta y dispara. En un avión el primero se sienta junto al piloto. La vista se cambia con la tecla de cambiar cámara.
-- **A quién espera la misión.** En el marcador de la misión el host ve los nicks de quienes espera, y la tecla Y empieza la misión enseguida y trae a los rezagados a su lado. Si el compañero se puso en el marcador primero, con Y el host aparece enseguida a su lado.
-- **Color del jugador.** El color de la flecha que el jugador elige en la ventana F9 o con `/blip` colorea ahora también su nick en el chat y sobre la cabeza, su marca del mapa y el camino hasta ella en el radar.
-- **Mando.** La cruceta responde a la pregunta del centro de la pantalla (`/tp`, una invitación, un reto): derecha como Y, izquierda como N.
-- **Códigos de trucos.** El host puede prohibírselos a los compañeros con la casilla de la ventana F9 (#118).
-- **Objetos en las animaciones.** Al fumar, beber, comer, hablar por teléfono o hacer una foto CJ lleva en la mano un cigarro, una botella, una lata, una hamburguesa, un teléfono o una cámara, y los demás jugadores lo ven. Cuando escribes en el chat, CJ gesticula un momento.
-- **Carreras de César.** Corren todos los que estén junto al host en la salida: cada uno con su coche igual, sus puntos de control y su puesto (#139).
-- **Tres o cuatro en un coche.** Si el host no tiene sitio libre, el primer compañero recibe un vehículo propio y los demás suben con él (#137). En «Reuniting the Families» los compañeros tienen su coche detrás del de Sweet: el primero lo conduce, los demás disparan desde él y no se hieren entre sí.
-- **Ametralladoras.** Las ráfagas del Hunter, el Sea Sparrow y el Rustler las ven y oyen los otros jugadores.
-- **Compatibilidad.** Si SA-MP u open.mp inicia el juego, el mod se apaga solo. Con el mod de vista en primera persona (First Person Mod 3.0 de BoPoH) funcionan también los skins propios.
-- **Esquina de la pantalla.** La línea «SA:COOP · host · ping» de la esquina inferior derecha ya no está. El ping de cada jugador se ve en la ventana F2.
+- **Voz por distancia.** Con `proximity = 2` en la sección `[voice]` de `coop\coop.ini`, no se oye al compañero a más de 60 metros ni en otro interior (#155). Por defecto, la voz sigue bajando con la distancia.
+- **Juego en la misma red.** Bajo el código de invitación, la ventana F9 muestra «En la misma red» con la dirección del host. Un amigo en esa red puede introducirla en lugar del código, también con puerto. La conexión por código encuentra mejor al host en la red local.
+- **Códigos de invitación más seguros.** Ahora tienen 20 caracteres e incluyen un secreto. Tras tres contraseñas incorrectas, el servidor bloquea esa dirección durante un minuto. Los logs no incluyen el código ni las direcciones completas de los jugadores.
+- **Armas de mods.** Las armas con número superior a 46 ya no desaparecen al cargar un guardado. Los demás las ven y reciben su daño si tienen el mismo mod (#143, #157).
+- **Rostros en escenas de misión.** El compañero ve moverse los labios de los personajes que hablan en las escenas sobre el motor del juego.
+- **Diálogos sin el nombre de CJ.** Peluqueros, vendedores, novias y miembros de bandas no llaman por su nombre al héroe con skin. Estas frases están en el nuevo `coop\voices\speech.pak`. «Grove Street - Home» suena con la voz del skin.
+- **Avión del host en el aire.** El compañero puede subir a bordo de su avión monoplaza en vuelo, como en «Freefall», y baja si una misión lo traslada a un interior.
+- **Grúas y cabrestante.** Las partes de la grúa del host se mueven igual para el compañero. Los demás ven el cable y el cabrestante del helicóptero.
+- **Dos en moto.** Si el conductor sale despedido, el pasajero también. El pasajero ya no agarra el manillar.
+- **Trabajos a dúo.** RS Haul funciona entre dos sin dejar la pantalla negra a quien se une. En Blood Ring, el segundo jugador puede reparar con la llave inglesa y ganar tiempo en los puntos de control.
+- **Cuchillo por la espalda.** El compañero puede matar sigilosamente a personajes de las misiones del host, como los guardias de «Madd Dogg's Rhymes».
+- **Trenes y cajas.** El tren del compañero se mueve con suavidad. Las cajas de «Catalyst» y «Robbing Uncle Sam» acompañan al tren y a la carretilla.
+- **Instalación en modloader.** Si el mod está allí, pide moverlo a la carpeta del juego y cierra el juego para evitar el fallo al cargar.
+- **Informes de cierres.** Ante un bloqueo, `coop\crash.log` registra las pilas de todos los hilos. `coop.log` identifica el script CLEO que lee memoria con un puntero nulo.
 
 ## Correcciones
 
-- Si el guardado del host se hizo con otro `data\script\main.scm`, la ventana F9 lo dice en vez de cerrarse de golpe.
-- Quitados los cierres al cargar el mundo durante una cinemática, en el conductor de un coche al azar tras la ventana F4, cuando un peatón se sube a un coche borrado, al cerrar el juego con skins propios, en las animaciones de la gente (#116) y con comandos de script dañados (#120).
-- Tras «Air Raid» el compañero ya no se queda con la minigun.
-- El host ya no oye una minigun sin fin después de que el compañero dispare desde un coche o un barco.
-- En las misiones de Zero el avioncito y el helicóptero del compañero se manejan como los del host: gas con W, atrás con S.
-- Mientras el host baila en el club, el reloj del compañero ya no salta a medianoche y vuelve.
-- Tras comprar la tienda de Zero, Wang Cars o el aeródromo, al compañero se le va enseguida el cartel de venta. No le hace falta comprarlo: el ingreso es común.
-- Pay 'n' Spray quita las estrellas también al pasajero del conductor (#135).
-- El código de invitación ya no deja de funcionar a los pocos minutos de arrancar el servidor (#133, #138).
-- El compañero puede comprar el billete de avión en el aeropuerto (#119).
-- El límite diario del gimnasio del compañero ya no viene del mundo del host (#132).
-- La novia en la cita la ve también el otro jugador.
-- El coche del otro jugador en la sala del taller ya no se ve y no estorba.
-- El apuñalamiento por la espalda lo ven los dos jugadores.
-- Un compañero con mods de mapa ya no se queda con las barreras de los puentes.
-- Tras cargar el mundo del host, el compañero sale de Binco y de las otras tiendas en su ciudad, no en Los Santos.
-- En «Life's a Beach» y «555 We Tip» los compañeros salen del garaje cerrado. Si el host va de pasajero y la misión lleva el coche sola, el host se pone al volante.
-- Si la misión traslada al host junto con su coche, el coche del compañero ya no aparece justo dentro de él.
+- Eliminada la pantalla negra al conectarse por ropa del host ausente en el `player.img` del compañero (#163).
+- Corregidos cierres en garajes con coches de mods, al llenarse el pool de scripts, al faltar texturas de ropa y al consultar personajes que ya no existen (#96, #97, #145).
+- Las lecturas de punteros nulos de CLEO devuelven 0 y las escrituras se omiten, evitando cierres.
+- Menos desconexiones en redes inestables: los paquetes perdidos se reenvían antes.
+- Reconectarse tras morir o ser detenido ya no devuelve las armas perdidas (#164).
+- El chat ya no pierde letras con mods de alta frecuencia de fotogramas (#167).
+- Los sobornos quitan una estrella a todos los ocupantes del coche (#149).
+- La cámara del pasajero tiembla menos (#84).
+- Sin daño entre compañeros, el fuego de molotov y lanzallamas no incendia al compañero.
+- Los enemigos vuelven a atacar al host después de que se levante.
+- Al cargar otro guardado, el compañero recibe ese mundo. Sus armas solo retroceden al volver al mismo guardado.
+- Los regalos de dinero y armas durante la carga del mundo ya no se pierden.
+- Los coches del garaje de los Johnson entregados al compañero vuelven al host si este se marcha.
+- No se confunden las puertas superpuestas de la casa de CJ, la mansión de Madd Dogg y otras nueve casas.
+- El compañero conserva el jetpack tras un traslado de misión («Green Goo»).
+- Desaparece correctamente el icono rojo de propiedades compradas por el host, como el aeródromo.
+- En «Home Invasion», el ruido cuenta solo los sonidos del propio jugador.
+- En «Are You Going to San Fierro?», la hierba no se quema de inmediato al repetir la misión.
+- En la cinemática `FARL_5A`, el compañero no queda dentro del mueble del televisor.
+- La espera en el objetivo ignora a compañeros en otro interior. El host ve a quién espera y puede continuar con Y.
+- «Vida compartida» cuenta las muertes dentro de vehículos.
+- La copia del otro jugador se queda sin aliento al mismo tiempo que él.
+- Los objetos creados por el mod no se incluyen en los guardados.
+- Salir con MixSets (`SkipShutdown`) guarda el perfil del compañero y detiene el servidor.
+- Las ventanas F4 y U muestran el personaje con Proper Shaders y mantienen sus efectos.
+- Se usa la misma ruta de guardados que el juego (#144). Funcionan carpetas con caracteres ajenos al idioma del sistema.
+- AltGr ya no se interpreta como Ctrl en el chat.
+- El micrófono y los auriculares vuelven a funcionar tras desconectarlos y conectarlos.
+- Una versión antigua no sobrescribe perfiles guardados por una versión más nueva.
 
 ## Instalación
 
-Descomprime `SA-COOP.zip` en la carpeta del juego, de modo que `coop.asi`, `install.bat` y la carpeta `coop` queden junto a `gta_sa.exe`, y ejecuta `install.bat`. La guía detallada va en el archivo `Instrucciones.txt` del archivo comprimido, y la descripción del mod en el README del repositorio.
+Descomprime `SA-COOP.zip` en la carpeta del juego, de modo que `coop.asi`, `install.bat` y la carpeta `coop` queden junto a `gta_sa.exe`, y ejecuta `install.bat`. El mod debe estar en la carpeta del juego, no en modloader. La guía en español está en `Instrucciones.txt`.
 
-Para actualizar desde la versión anterior, descomprime el archivo sobre los archivos viejos. Los ajustes y el progreso de los compañeros se quedan, y no hace falta ejecutar `install.bat` otra vez. El archivo `coop\packs\fortnite.ifp` de la versión anterior ya no hace falta y se puede borrar.
+Para actualizar, descomprime el archivo sobre los archivos viejos. Los ajustes y el progreso se conservan y no hace falta ejecutar `install.bat` otra vez.
 
-Las versiones 0.3.3 y 0.3.4 no se conectan entre sí, así que deben actualizar todos los jugadores.
+**Las versiones 0.3.4 y 0.3.5 no se conectan entre sí: deben actualizar todos los jugadores.**
 
 ---
 
-**Nota de este fork:** esto es una traducción al español del mod SA:COOP de Karimov-Akbar, con ayuda de IA. El original está en
+**Nota de este fork:** esto es una traducción al español del mod SA:COOP de Karimov-Akbar, con ayuda de IA. Se conserva el autocompletado de comandos del chat. El original está en
 [su repositorio](https://github.com/Karimov-Akbar/sa-coop); los fallos del mod en sí se reportan allí y los de la traducción, en este fork.

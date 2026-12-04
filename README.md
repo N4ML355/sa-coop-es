@@ -30,6 +30,9 @@ SA:COOP es un mod para GTA San Andreas con el que la historia se puede pasar ent
 red. Un jugador es el host: la partida va según su guardado, y él inicia las misiones. Los demás se conectan a él y
 juegan en el mismo mundo con sus propios personajes, con su propio dinero, habilidades y aspecto.
 
+Para teléfonos existe [SA:COOP para Android](https://github.com/Karimov-Akbar/sa-coop-android), el mismo mod para GTA
+San Andreas en Android. Teléfonos y ordenadores pueden jugar juntos.
+
 ![CJ y el compañero con chaqueta verde junto a una pared que acaban de pintar con grafiti](docs/images/hero.jpg)
 
 ## Qué hace el mod
@@ -64,7 +67,10 @@ Toreno además su jetpack. En las misiones de Zero el compañero tiene su ametra
 su juguete de radiocontrol: con ametralladora o, en «New Model Army», con imán. Si el compañero está lejos de la
 tienda de Zero, el juguete lo recibe en su puerta. Cuando el host dispara desde el helicóptero o el coche, como en
 «The Da Nang Thang» y «Reuniting the Families», el compañero dispara al otro lado. Si el host llegó al objetivo de la
-misión y el compañero sigue de camino, la misión lo espera hasta 45 segundos.
+misión y el compañero sigue de camino, la misión lo espera hasta 45 segundos. El host ve a quién espera y puede
+dejar de esperar con Y. Con tres o cuatro jugadores, el primer compañero recibe el vehículo y los demás suben con
+él mientras haya asientos. En «Reuniting the Families», los compañeros reciben un coche como el de Sweet: el primero
+lo conduce detrás de Sweet y los demás disparan desde él.
 
 <p align="center">
   <img src="docs/images/jetpack.gif" width="49%" alt="El host y el compañero suben por el pozo con jetpacks en «Black Project»">
@@ -183,7 +189,8 @@ la carpeta `coop/skins` como un .dff y un .txd del mismo nombre. Otro jugador ve
 archivos. Un skin habla con la voz de su persona y camina como ella. Para tu skin propio, una línea del `peds.ide`
 del juego en `coop/skins/peds.ide` se la da. En las cinemáticas y los diálogos de la historia el héroe con skin
 tiene voz propia, femenina o masculina según el skin, y el nombre de CJ no suena ni en el habla ni en los
-subtítulos. Estas voces van en la carpeta `coop/voices` del archivo; sin ella suena la voz de CJ.
+subtítulos. Peluqueros, vendedores, novias y miembros de bandas tampoco lo llaman por su nombre. Estas voces van en
+la carpeta `coop/voices` del archivo; sin ella suena la voz de CJ.
 
 <p align="center">
   <img src="docs/images/skins.gif" width="49%" alt="La ventana F4 de skins: vistas previas de los packs y después el skin de Families elegido sobre CJ en su casa">
@@ -239,6 +246,8 @@ funcionan para todos, y los de armas, dinero y salud solo para quien los escribi
 de trucos a los compañeros con la casilla de la ventana F9. Los códigos temáticos como la fiesta de la playa cambian
 los peatones de todos, pero la ropa y la katana las recibe solo quien escribió el código.
 
+Con `proximity = 2` en la sección `[voice]` de `coop.ini`, no se oye al compañero a más de 60 m ni en otro interior.
+
 ![El chat de los jugadores y el rótulo sobre otro jugador con su salud y su arma](docs/images/chat.jpg)
 
 ## Instalación
@@ -256,8 +265,7 @@ Launcher, primero hay que volver a la 1.0 US, por ejemplo con GTA SA Downgrader.
 La guía detallada para jugadores va en el archivo `Instrucciones.txt` del archivo comprimido.
 
 Para actualizar, descomprime el archivo nuevo sobre los archivos viejos. Los ajustes y el progreso de los
-compañeros se quedan, y no hace falta ejecutar `install.bat` otra vez. El archivo `coop\packs\fortnite.ifp` de la
-versión anterior ya no hace falta y se puede borrar. Las versiones 0.3.3 y 0.3.4 no se conectan entre sí, así que
+compañeros se quedan, y no hace falta ejecutar `install.bat` otra vez. Las versiones 0.3.4 y 0.3.5 no se conectan entre sí, así que
 deben actualizar todos los jugadores.
 
 ## Cómo jugar
@@ -265,11 +273,14 @@ deben actualizar todos los jugadores.
 El host pulsa F9, abre la pestaña «Crear partida», elige un guardado y pulsa «Iniciar el servidor». Si ya está dentro
 del juego, el servidor se crea con la partida actual. Junto a la contraseña el host elige cuántos jugarán: 2, 3 o 4.
 La casilla «Daño entre compañeros» sobre el botón permite herirse entre jugadores, y la de los códigos de trucos se los prohibe a los compañeros. A los pocos segundos la ventana
-mostrará un código tipo `XXXX-XXXX-XXXX`. Hay que enviárselo a los amigos. El código lleva dentro la IP externa del
+mostrará un código tipo `XXXXX-XXXXX-XXXXX-XXXXX`. Hay que enviárselo a los amigos. El código lleva dentro la IP externa del
 host, así que envíaselo solo a quienes jueguen contigo.
 
 El amigo, en la pestaña «Unirse a una partida», pega el código y pulsa «Unirse a una partida». Después se le carga
 el mundo del host. El idioma se cambia arriba de la ventana, donde pone ES y EN.
+
+Un amigo en la misma red puede introducir la dirección de la línea «En la misma red», bajo el código del host,
+en lugar del código.
 
 <p align="center"><img src="docs/images/menu.jpg" alt="La ventana SA:COOP: pestaña «Crear partida» con 4 jugadores elegidos" width="600"></p>
 
@@ -297,7 +308,7 @@ Sin eso el amigo ve «El servidor no responde», incluso por red local. Si el an
 | B | chat de voz mientras la tecla está pulsada (el modo se cambia en la ventana F9) |
 | G | entrar de copiloto en el coche más cercano por la puerta más cercana |
 | Triángulo (mantener) | en el mando: entrar de copiloto |
-| Y / N | sí o no a una pregunta del centro de la pantalla (/tp, una invitación, un reto). En un marcador de misión el host empieza la misión enseguida con Y |
+| Y / N | sí o no a una pregunta del centro de la pantalla (/tp, una invitación, un reto). En un marcador de misión el host empieza la misión enseguida con Y; en el objetivo, Y deja de esperar a los compañeros |
 | Derecha / izquierda de la cruceta | en el mando: lo mismo que Y y N |
 | Botón derecho del ratón | en un vehículo con arma: asomarse y apuntar, disparar con el botón izquierdo |
 | F2 | jugadores: dinero, dar dinero y armas, y con más de dos jugadores sus números y /tp y /tphere con un clic |
@@ -331,7 +342,7 @@ y las ventanas.
 ## Limitaciones
 
 - Las misiones de historia y las carreras de César van en la partida del host: sin el host en el marcador la misión
-  no empieza. Con tres o cuatro jugadores, empieza cuando todos estén en el marcador.
+  no empieza. Espera a los demás hasta que lleguen o el host pulse Y.
 - El billar y las competiciones son para dos. Los demás mientras tanto están en lo suyo o miran.
 - Durante la misión de historia del host, el compañero no puede subirse al tren del host. Fuera de misiones, a un
   tren que no conduzca otro jugador se puede subir y llevarlo.
@@ -357,6 +368,8 @@ y las ventanas.
   un número nuevo solo lo ve quien tenga ese mod.
 - CLEO, SilentPatch, el limitador de límites de fastman92 y el mod de primera persona (First Person Mod 3.0 de
   BoPoH) funcionan, también con skins propios. Cuando SA-MP inicia el juego, el mod se apaga solo y no se mete con él.
+- Instala el propio mod en la carpeta del juego, no en modloader: desde allí no arranca, pide mover sus archivos
+  y cierra el juego.
 
 ## Errores y sugerencias
 
